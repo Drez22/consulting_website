@@ -14,18 +14,18 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 border-b border-slate-100 bg-[#0a1628] md:bg-white/90 md:backdrop-blur-sm md:border-slate-100">
+    <header className="fixed top-0 inset-x-0 z-50 border-b border-slate-100 bg-[#0a1628] lg:bg-white/90 lg:backdrop-blur-sm lg:border-slate-100">
       <div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
         {/* Left: logo + LinkedIn */}
         <div className="flex items-center gap-3">
-          <Link href="/" className="font-semibold tracking-tight text-base text-white md:text-slate-900 hover:text-slate-300 md:hover:text-slate-600 transition-colors">
+          <Link href="/" className="font-semibold tracking-tight text-base text-white lg:text-slate-900 hover:text-slate-300 lg:hover:text-slate-600 transition-colors">
             Drezdan Analytics LLC
           </Link>
           <a
             href="https://www.linkedin.com/in/drezdan-dale/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-400 hover:text-white md:hover:text-slate-900 transition-colors"
+            className="text-slate-400 hover:text-white lg:hover:text-slate-900 transition-colors"
             aria-label="LinkedIn"
           >
             {linkedInIcon}
@@ -33,14 +33,14 @@ export default function Navbar() {
         </div>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8">
           <a
             href="/projects"
             className="text-sm text-slate-700 hover:text-slate-900 hover:underline underline-offset-4 transition-colors"
           >
             How I Create Value
           </a>
-          {[["How I Work", "/#process"], ["Contact", "/#contact"], ["Events", "/events"]].map(([label, href]) => (
+          {[["How I Work", "/#process"], ["Contact", "/#contact"], ["Events", "/events"], ["AI Outside the 9–5", "/ai-outside-the-9-to-5"]].map(([label, href]) => (
             <a
               key={label}
               href={href}
@@ -52,7 +52,7 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <a
             href="mailto:drez.data@gmail.com?subject=Consulting Inquiry"
             className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-700 transition-colors"
@@ -64,7 +64,7 @@ export default function Navbar() {
         {/* Mobile hamburger */}
         <button
           onClick={() => setOpen(!open)}
-          className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5"
+          className="lg:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5"
           aria-label="Toggle menu"
         >
           <span className={`block h-0.5 w-6 bg-white transition-all duration-200 ${open ? "rotate-45 translate-y-2" : ""}`} />
@@ -75,12 +75,13 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-[#0a1628] border-t border-slate-700 px-6 py-5 flex flex-col gap-1">
+        <div className="lg:hidden bg-[#0a1628] border-t border-slate-700 px-6 py-5 flex flex-col gap-1">
           {[
             ["How I Create Value", "/projects"],
             ["How I Work", "/#process"],
             ["Contact", "/#contact"],
             ["Events", "/events"],
+            ["AI Outside the 9–5", "/ai-outside-the-9-to-5"],
           ].map(([label, href]) => (
             <a
               key={label}
