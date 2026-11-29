@@ -22,8 +22,8 @@ export default function AiOutsideHub() {
               AI Outside the 9&ndash;5
             </h1>
             <p className="mx-auto max-w-2xl text-base sm:text-lg [color:#5a5852] leading-relaxed">
-              AI is useful well beyond the workplace. This series shows everyday people practical ways to use it in their
-              personal lives, with free, beginner-friendly resources you can put to work today.
+              AI is useful beyond the workplace. This series helps enable people to build useful, personalized AI systems so
+              they can become even more productive in their personal lives.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               {["No coding required", "No technical background", "Free to start"].map((t) => (
