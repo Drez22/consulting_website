@@ -1,26 +1,248 @@
 @import "tailwindcss";
 
+/*
+  Brand system: three core colors only.
+  Deep Ink #101820, Warm Ivory #F5F3ED, Signature Green #43876F.
+  Neutrals are opacity steps of Ink or Ivory, never new hues.
+  Green is for rules, diagrams, motion and large type. It is below 4.5:1 on
+  both surfaces, so it is never used for small body text.
+*/
+@theme {
+  --color-ink: #101820;
+  --color-ivory: #f5f3ed;
+  --color-brand: #43876f;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 1.0625rem; /* 17px */
+  }
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.surface-ink :focus-visible {
+  outline-color: var(--color-ivory);
+}
+
+@layer components {
+  /* Page container: 1,280px content max, 24/32px gutters. */
+  .wrap {
+    width: 100%;
+    max-width: 1344px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .section {
+    padding-block: 5rem;
+  }
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 8rem;
+    }
+  }
+
+  .surface-ink {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .surface-ivory {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  /* Technical label in Geist Mono. Plain text, not a pill. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+
+  .display {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    font-size: clamp(2.5rem, 1.6rem + 4.2vw, 5.25rem);
+    text-wrap: balance;
+  }
+  .h2 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    font-size: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
+    text-wrap: balance;
+  }
+  .h3 {
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .muted {
+    opacity: 0.74;
+  }
+
+  /* One clear primary CTA, one quiet secondary. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.75rem 1.375rem;
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+  .btn .arrow {
+    transition: transform 180ms var(--ease-out-soft);
+  }
+  .btn:hover .arrow {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--color-ink) 86%, var(--color-brand));
+  }
+  .surface-ink .btn-primary {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+  }
+  .surface-ink .btn-primary:hover {
+    background: color-mix(in srgb, var(--color-ivory) 88%, var(--color-brand));
+  }
+  .btn-secondary {
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  }
+  .btn-secondary:hover {
+    border-color: currentColor;
+  }
+
+  /* Text link with a 160ms underline. */
+  .link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 160ms ease;
+  }
+  .link:hover,
+  .link[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+  .link-underlined {
+    text-decoration: underline;
+    text-decoration-color: var(--color-brand);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 160ms ease;
+  }
+  .link-underlined:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .rule {
+    border-color: color-mix(in srgb, currentColor 16%, transparent);
+  }
+}
+
+/*
+  Section entry: 300ms-ish fade and 12px rise, driven by the scroll position
+  where the browser supports scroll-driven animations. Content is fully
+  visible without support, without JavaScript, and with reduced motion.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  padding: 0.75rem 1rem;
+}
+.skip-link:focus {
+  top: 1rem;
 }

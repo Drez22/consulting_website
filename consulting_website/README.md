@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Drezdan Analytics website
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router), React 19, TypeScript and Tailwind 4. Deployed on Vercel with this folder as the project root.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Brand tokens (Ink, Ivory, Green), type scale, buttons | `app/globals.css` |
+| Site name, email, Calendly, LinkedIn, navigation | `app/content/site.ts` |
+| Four practice areas | `app/content/practices.ts` |
+| Seven-stage lifecycle | `app/content/lifecycle.ts` |
+| Case studies and project collection | `app/content/work.ts` |
+| Operating principles | `app/content/principles.ts` |
+| Talks and slides | `app/events/data.ts` (set `draft: true` to hide a talk in production) |
+| Pages with header and footer | `app/(site)/` |
+| Full-screen slide viewer (no header) | `app/events/[slug]/slides/` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Routes
 
-## Learn More
+`/`, `/capabilities`, `/work`, `/work/financial-decision-intelligence`, `/assessment`, `/insights`, `/about`, `/contact`, `/events/[slug]`, `/events/[slug]/slides`.
 
-To learn more about Next.js, take a look at the following resources:
+Old URLs redirect in `next.config.ts`: `/projects` to `/work`, `/events` to `/insights#speaking`, `/consulting` to `/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Copy rules
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No em dashes. First person for the founder's work, "Drezdan Analytics" for the company. No unverified metrics, adoption or ROI claims. Clients stay anonymous unless they have approved otherwise.
