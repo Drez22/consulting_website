@@ -75,6 +75,8 @@ export type EventItem = {
   summary: string;
   slides: Slide[];
   draft?: boolean;
+  // How the item reads in the homepage feed. Falls back to title/summary.
+  listing?: { format: string; title: string; summary: string; cta?: string };
 };
 
 export const events: EventItem[] = [
@@ -373,6 +375,12 @@ export const events: EventItem[] = [
     venue: "Virtual Meeting",
     summary: "Guest speaking event for Dr. Banerjee's 400 level data course",
     draft: false,
+    listing: {
+      format: "Guest lecture",
+      title: "John Carroll University Guest Lecture",
+      summary: "Guest lecture for an upper-level university data course.",
+      cta: "View slides",
+    },
     slides: [
       { kind: "title", title: "JCU Data Guest Speaker Event", subtitle: "Drezdan Dale · Drezdan Analytics LLC", photo: { src: "/drez-title.jpg", alt: "Drezdan Dale" } },
       {
@@ -626,6 +634,27 @@ const showDrafts = process.env.NODE_ENV !== "production";
 
 export function getVisibleEvents(): EventItem[] {
   return events.filter((e) => showDrafts || !e.draft);
+}
+
+/*
+  Homepage feed: the most recent published items, newest first. Talks are the
+  only content type today; articles, workshops, podcasts or downloads can be
+  mapped into the same shape here as they are published.
+*/
+export type FeedItem = { href: string; date: string; format: string; title: string; summary: string; cta: string };
+
+export function getRecentItems(limit = 3): FeedItem[] {
+  return getVisibleEvents()
+    .map((e) => ({
+      href: `/events/${e.slug}`,
+      date: e.date,
+      format: e.listing?.format ?? e.venue,
+      title: e.listing?.title ?? e.title,
+      summary: e.listing?.summary ?? e.summary,
+      cta: e.listing?.cta ?? "View slides",
+    }))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, limit);
 }
 
 export function getEvent(slug: string): EventItem | undefined {

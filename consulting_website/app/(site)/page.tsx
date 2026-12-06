@@ -9,11 +9,12 @@ import PracticeBand from "../components/PracticeBand";
 import ScenarioChart from "../components/ScenarioChart";
 import SectionHead from "../components/SectionHead";
 import { practices } from "../content/practices";
-import { formatEventDate, getVisibleEvents } from "../events/data";
+import { formatEventDate, getRecentItems } from "../events/data";
+import { founderPhoto } from "../content/site";
 
 
 export default function Home() {
-  const latestEvent = [...getVisibleEvents()].sort((a, b) => b.date.localeCompare(a.date))[0];
+  const recent = getRecentItems(3);
 
   return (
     <>
@@ -137,15 +138,19 @@ export default function Home() {
             />
             <div className="lg:col-span-5 lg:pt-12">
               <p className="lede muted">
-                I assess how information moves through your business, where it breaks down and what should be built
-                first. You leave with a prioritized roadmap.
+                You know something needs to change. Perhaps your reporting is unreliable, your systems are disconnected
+                or you want to adopt AI but are unsure where to begin.
+              </p>
+              <p className="lede muted mt-5">
+                I assess how your business operates, where information breaks down and which technology investments
+                should come first.
               </p>
               <Link href="/assessment" className="btn btn-primary mt-8">
                 Discuss an Assessment <Arrow />
               </Link>
             </div>
           </div>
-          <AssessmentDiagram />
+          <AssessmentDiagram animate />
         </div>
       </section>
 
@@ -153,27 +158,37 @@ export default function Home() {
       <section className="surface-ink" aria-labelledby="philosophy-title">
         <div className="wrap section grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
           <div className="lg:col-span-4">
-            <Image
-              src="/drez-headshot.jpg"
-              alt="Drezdan Dale, founder of Drezdan Analytics"
-              width={320}
-              height={400}
-              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
-              className="w-full max-w-sm h-auto grayscale-[15%]"
-            />
+            <div className="relative aspect-[4/5] w-full max-w-[22rem] overflow-hidden bg-ivory/5">
+              <Image
+                src={founderPhoto.src}
+                alt={founderPhoto.alt}
+                fill
+                sizes="(min-width: 1024px) 22rem, (min-width: 640px) 22rem, 100vw"
+                className="object-cover"
+                style={{ objectPosition: founderPhoto.position }}
+              />
+            </div>
           </div>
           <div className="lg:col-span-7 lg:col-start-6 reveal">
             <p className="eyebrow">Founder-led</p>
             <h2 id="philosophy-title" className="h2 mt-5">
               Technology is only as valuable as the business problems it solves.
             </h2>
-            <p className="lede mt-6 muted">
-              I believe successful technology initiatives begin with understanding the business, not selecting tools. I
-              combine strategic thinking, data engineering, artificial intelligence and software development to turn
-              opportunities into functional enterprise solutions. My goal is to build lasting capabilities that improve
-              how businesses operate, make decisions and grow.
-            </p>
-            <p className="mt-8">
+            <div className="mt-8 max-w-2xl space-y-5">
+              <p className="lede muted">
+                I started Drezdan Analytics because I believe the best technology solutions come from understanding the
+                business first.
+              </p>
+              <p className="lede muted">
+                I enjoy sitting across the table from leadership, asking difficult questions, understanding how a
+                business operates and then getting my hands dirty building the solution.
+              </p>
+              <p className="lede muted">
+                I care about the organizations I work with, the relationships I develop and leaving businesses better
+                equipped than when I first started working with them.
+              </p>
+            </div>
+            <p className="mt-10">
               <span className="font-semibold">Drezdan Dale</span>
               <span className="muted">, Founder</span>
             </p>
@@ -192,21 +207,27 @@ export default function Home() {
             id="insights-title"
             eyebrow="Insights & Speaking"
             title="Practical perspectives from hands-on work."
+            lede="Lessons from building data infrastructure, implementing AI and solving real business problems."
           />
           <div className="lg:col-span-6 lg:col-start-7 lg:pt-12">
-            {latestEvent && (
-              <Link href={`/events/${latestEvent.slug}`} className="group block border-t border-ink/15 py-6">
-                <p className="eyebrow">
-                  {formatEventDate(latestEvent.date)} / {latestEvent.venue}
-                </p>
-                <p className="h3 mt-3 group-hover:underline decoration-brand decoration-2 underline-offset-4">
-                  John Carroll University Guest Lecture
-                </p>
-                <p className="mt-2 muted">{latestEvent.summary}</p>
-                <p className="mt-4 inline-flex items-center gap-2 font-semibold">
-                  View slides <Arrow />
-                </p>
-              </Link>
+            {recent.length > 0 && (
+              <ol>
+                {recent.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="group block border-t border-ink/15 py-6">
+                      <p className="eyebrow">
+                        {formatEventDate(item.date)} / {item.format}
+                      </p>
+                      <h3 className="h3 mt-3">{item.title}</h3>
+                      <p className="mt-2 muted">{item.summary}</p>
+                      <p className="mt-4 inline-flex items-center gap-2 font-semibold">
+                        <span className="link">{item.cta}</span>
+                        <Arrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-[3px]" />
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
             )}
             <div className="border-t border-ink/15 pt-6 flex flex-wrap gap-x-8 gap-y-3">
               <Link href="/insights" className="link-underlined font-semibold">
@@ -221,7 +242,10 @@ export default function Home() {
       </section>
 
       {/* 09 Contact */}
-      <ClosingCta />
+      <ClosingCta
+        title="Let's talk about your business."
+        body="Whether you have a defined initiative or are still figuring out where to begin, I'd love to hear what you're working through."
+      />
     </>
   );
 }

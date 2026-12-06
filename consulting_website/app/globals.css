@@ -307,7 +307,52 @@ body {
     opacity: 0.2;
   }
 }
-.pa:is([data-anim="ready"], [data-anim="reset"]) :is(.a-fade, .a-rise, .a-draw, .a-move, .a-dim) {
+/* Assessment diagram: green progression grows in; text stays put. */
+.pa .a-pulse {
+  opacity: 0;
+}
+.pa[data-anim] .a-pulse {
+  animation: pa-pulse 900ms ease-out var(--d, 0ms) both;
+}
+.pa[data-anim] .a-grow {
+  transform-origin: left center;
+  animation: pa-grow var(--dur, 600ms) var(--ease, var(--ease-out-soft)) var(--d, 0ms) both;
+}
+.pa[data-anim] .a-grow-y {
+  transform-origin: center top;
+  animation: pa-grow-y 450ms var(--ease-out-soft) var(--d, 0ms) both;
+}
+.pa[data-anim] .a-out {
+  transition: opacity 900ms var(--ease-out-soft);
+}
+.pa:is([data-anim="out"], [data-anim="reset"]) .a-out {
+  opacity: 0;
+}
+.pa[data-anim="reset"] .a-out {
+  transition: none;
+}
+@keyframes pa-pulse {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.16;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pa-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pa-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+.pa:is([data-anim="ready"], [data-anim="reset"]) :is(.a-fade, .a-rise, .a-draw, .a-move, .a-dim, .a-pulse, .a-grow, .a-grow-y) {
   animation-play-state: paused;
 }
 

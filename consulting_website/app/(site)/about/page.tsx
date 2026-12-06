@@ -53,8 +53,8 @@ export default function AboutPage() {
             <Image
               src="/drez-headshot.jpg"
               alt="Drezdan Dale"
-              width={320}
-              height={400}
+              width={360}
+              height={450}
               priority
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 100vw"
               className="w-full max-w-md h-auto"

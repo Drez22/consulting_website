@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { contactCta, nav, site } from "../content/site";
+import CurrentYear from "./CurrentYear";
 import Logo from "./Logo";
 
 export default function SiteFooter() {
@@ -8,9 +9,8 @@ export default function SiteFooter() {
       <div className="wrap py-14 md:py-16 grid gap-10 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo />
-          <p className="mt-4 max-w-sm text-[0.9375rem] muted">
-            A founder-led data, AI and technology consultancy. {site.tagline}
-          </p>
+          <p className="mt-4 max-w-sm text-[0.9375rem] muted">A founder-led data, AI and technology consultancy.</p>
+          <p className="mt-1 max-w-sm text-[0.9375rem] muted">{site.tagline}</p>
         </div>
         <nav aria-label="Footer" className="md:col-span-4">
           <ul className="grid grid-cols-2 gap-y-2.5 text-[0.9375rem]">
@@ -33,7 +33,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="wrap pb-10 text-xs muted font-mono">
-        &copy; {new Date().getFullYear()} {site.legalName}
+        &copy; <CurrentYear fallback={new Date().getFullYear()} /> {site.legalName}
       </div>
     </footer>
   );

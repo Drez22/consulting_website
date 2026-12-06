@@ -13,6 +13,15 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/drezdan-dale/",
 };
 
+// Founder portrait. To swap in new photography, replace the file (any size,
+// ideally 4:5 and at least 800px wide) and adjust position if the face is not
+// centered. The frame keeps a 4:5 crop, so layouts do not change.
+export const founderPhoto = {
+  src: "/drez-headshot.jpg",
+  alt: "Drezdan Dale, founder of Drezdan Analytics",
+  position: "50% 30%",
+};
+
 export const nav = [
   { label: "Capabilities", href: "/capabilities" },
   { label: "Selected Work", href: "/work" },

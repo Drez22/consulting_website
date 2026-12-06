@@ -13,7 +13,7 @@ export type Anim = "static" | "ready" | "reset" | "play" | "hold" | "out";
 const OUT_MS = 900; // matches the .pa svg opacity transition
 const RESET_MS = 80;
 
-export function useLifecycle(BUILD_MS: number, HOLD_MS = 4000) {
+export function useLifecycle(BUILD_MS: number, HOLD_MS = 4000, enabled = true) {
   const ref = useRef<HTMLDivElement>(null);
   const [anim, setAnim] = useState<Anim>("static");
   const [cycle, setCycle] = useState(0);
@@ -50,7 +50,7 @@ export function useLifecycle(BUILD_MS: number, HOLD_MS = 4000) {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!enabled || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hold at the first frame until in view
     setAnim("ready");
     const io = new IntersectionObserver(
@@ -74,7 +74,7 @@ export function useLifecycle(BUILD_MS: number, HOLD_MS = 4000) {
       io.disconnect();
       clear();
     };
-  }, []);
+  }, [enabled]);
 
   const toggle = () => {
     if (paused) {
