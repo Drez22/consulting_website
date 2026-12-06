@@ -57,7 +57,7 @@ function buildNodes(): { nodes: Node[]; edges: [number, number, boolean][] } {
   let i = 0;
   COL_COUNTS.forEach((count, col) => {
     for (let k = 0; k < count; k++) {
-      const fy = 0.1 + (0.8 * (k + 0.5)) / count;
+      const fy = 0.2 + (0.74 * (k + 0.5)) / count;
       nodes.push({
         sx: 0.05 + r() * 0.9,
         sy: 0.06 + r() * 0.88,
@@ -176,12 +176,27 @@ export default function HeroSystem() {
       COLS.forEach((cx) => {
         const x = cx * w;
         ctx.beginPath();
-        ctx.moveTo(x, h * 0.05);
-        ctx.lineTo(x, h * 0.95);
+        ctx.moveTo(x, h * 0.17);
+        ctx.lineTo(x, h * 0.97);
         ctx.setLineDash([2, 5]);
         ctx.stroke();
         ctx.setLineDash([]);
       });
+    }
+
+    // Wordmark: rises into view with the green path.
+    if (accentIn > 0.01) {
+      const size = Math.max(18, Math.min(40, w / 14));
+      const family = getComputedStyle(canvas).fontFamily || "sans-serif";
+      ctx.save();
+      ctx.globalAlpha = accentIn;
+      ctx.fillStyle = `rgb(${IVORY})`;
+      ctx.font = `700 ${size}px ${family}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      if ("letterSpacing" in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${-size * 0.03}px`;
+      ctx.fillText("Drezdan Analytics", ((COLS[0] + COLS[3]) / 2) * w, h * 0.08 + (1 - accentIn) * 10);
+      ctx.restore();
     }
 
     // Nodes.
@@ -281,7 +296,7 @@ export default function HeroSystem() {
         ref={wrapRef}
         className="relative aspect-[5/4] w-full"
         role="img"
-        aria-label="Animated diagram: scattered data points converge into organized streams, then form a structured, connected system."
+        aria-label="Animated diagram: scattered data points converge into organized streams, then form a structured, connected system labeled Drezdan Analytics."
       >
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
       </div>
