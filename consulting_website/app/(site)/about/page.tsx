@@ -51,10 +51,10 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-4 lg:order-1">
             <Image
-              src="/drez-title.jpg"
+              src="/drez-headshot.jpg"
               alt="Drezdan Dale"
-              width={720}
-              height={900}
+              width={320}
+              height={400}
               priority
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 100vw"
               className="w-full max-w-md h-auto"

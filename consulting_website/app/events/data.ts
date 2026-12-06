@@ -86,7 +86,7 @@ export const events: EventItem[] = [
     summary: "Guest speaking event for Dr. Banerjee's 400 level data course",
     draft: true,
     slides: [
-      { kind: "title", title: "JCU Data Guest Speaker Event", subtitle: "Drezdan Dale · Drezdan Analytics LLC", photo: { src: "/drez-title.jpg", alt: "Drezdan Dale" } },
+      { kind: "title", title: "JCU Data Guest Speaker Event", subtitle: "Drezdan Dale · Drezdan Analytics LLC", photo: { src: "/drez-headshot.jpg", alt: "Drezdan Dale" } },
       {
         kind: "statement",
         text: "I remember sitting in this class listening to guest speakers thinking, \"they are so far ahead of me, I wonder if I will ever get there?\"",
@@ -271,8 +271,8 @@ export const events: EventItem[] = [
         kind: "compare",
         tag: "Advice #1",
         photos: [
-          { src: "/drez-grad.jpg", label: "May '23", alt: "Drezdan at his graduation" },
-          { src: "/drez-title.jpg", label: "Now", alt: "Drezdan today" },
+          { src: "/drez-grad-headshot.jpg", label: "May '23", alt: "Drezdan at his graduation" },
+          { src: "/drez-headshot.jpg", label: "Now", alt: "Drezdan today" },
         ],
         callout: {
           bullets: ["- 54 lbs", "Better mental health", "Better focus", "Better sleep", "More confidence", "More creativity"],
@@ -374,7 +374,7 @@ export const events: EventItem[] = [
     summary: "Guest speaking event for Dr. Banerjee's 400 level data course",
     draft: false,
     slides: [
-      { kind: "title", title: "JCU Data Guest Speaker Event", subtitle: "Drezdan Dale · Drezdan Analytics LLC", photo: { src: "/drez-title.jpg", alt: "Drezdan Dale" } },
+      { kind: "title", title: "JCU Data Guest Speaker Event", subtitle: "Drezdan Dale · Drezdan Analytics LLC", photo: { src: "/drez-headshot.jpg", alt: "Drezdan Dale" } },
       {
         kind: "statement",
         text: "I remember sitting in this class listening to guest speakers thinking, \"they are so far ahead of me, I wonder if I will ever get there?\"",
@@ -522,8 +522,8 @@ export const events: EventItem[] = [
         kind: "compare",
         tag: "Advice #1",
         photos: [
-          { src: "/drez-grad.jpg", label: "May '23", alt: "Drezdan at his graduation" },
-          { src: "/drez-title.jpg", label: "Now", alt: "Drezdan today" },
+          { src: "/drez-grad-headshot.jpg", label: "May '23", alt: "Drezdan at his graduation" },
+          { src: "/drez-headshot.jpg", label: "Now", alt: "Drezdan today" },
         ],
         callout: {
           bullets: ["- 54 lbs", "Better mental health", "Better focus", "Better sleep", "More confidence", "More creativity"],

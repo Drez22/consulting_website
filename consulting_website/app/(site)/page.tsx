@@ -157,10 +157,10 @@ export default function Home() {
         <div className="wrap section grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
           <div className="lg:col-span-4">
             <Image
-              src="/drez-title.jpg"
+              src="/drez-headshot.jpg"
               alt="Drezdan Dale, founder of Drezdan Analytics"
-              width={720}
-              height={900}
+              width={320}
+              height={400}
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
               className="w-full max-w-sm h-auto grayscale-[15%]"
             />
