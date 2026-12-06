@@ -246,3 +246,67 @@ body {
 .skip-link:focus {
   top: 1rem;
 }
+
+.group:hover .link {
+  background-size: 100% 1px;
+}
+
+/*
+  Practice illustrations. Without JavaScript, or with reduced motion, the
+  SVGs render in their final, fully explained state. With motion allowed,
+  PracticeArt sets data-anim="ready" (held at the first frame) and then
+  "play" once the illustration scrolls into view. Each element carries its
+  own delay in --d.
+*/
+.pa[data-anim] .a-fade,
+.pa[data-anim] .a-rise,
+.pa[data-anim] .a-draw,
+.pa[data-anim] .a-move {
+  animation-duration: 600ms;
+  animation-timing-function: var(--ease-out-soft);
+  animation-delay: var(--d, 0ms);
+  animation-fill-mode: both;
+}
+.pa[data-anim] .a-fade {
+  animation-name: pa-fade;
+}
+.pa[data-anim] .a-rise {
+  animation-name: pa-rise;
+}
+.pa[data-anim] .a-draw {
+  animation-name: pa-draw;
+  animation-duration: 800ms;
+  stroke-dasharray: 1;
+}
+.pa[data-anim] .a-move {
+  animation-name: pa-move;
+  animation-duration: 900ms;
+}
+.pa[data-anim="ready"] :is(.a-fade, .a-rise, .a-draw, .a-move) {
+  animation-play-state: paused;
+}
+
+@keyframes pa-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pa-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes pa-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pa-move {
+  from {
+    transform: translate(var(--dx, 0px), var(--dy, 0px));
+  }
+}

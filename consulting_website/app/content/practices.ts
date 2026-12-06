@@ -5,6 +5,8 @@ export type Practice = {
   promise: string;
   capabilities: string[];
   work: { title: string; href: string }[];
+  // The case study linked as "See this capability in practice".
+  proof: { title: string; href: string };
 };
 
 export const practices: Practice[] = [
@@ -18,8 +20,9 @@ export const practices: Practice[] = [
       "AI readiness and adoption",
       "Data governance",
       "Technology roadmaps",
-      "Fractional leadership",
+      "Fractional Data & AI leadership",
     ],
+    proof: { title: "Enterprise Data Modernization", href: "/work#enterprise-data-modernization" },
     work: [
       { title: "Enterprise Data Modernization", href: "/work#enterprise-data-modernization" },
       { title: "Data & AI Readiness Assessment", href: "/assessment" },
@@ -32,11 +35,12 @@ export const practices: Practice[] = [
     promise: "I build trusted data foundations that power reporting, analytics and intelligent applications.",
     capabilities: [
       "Modern data ecosystems",
-      "Data warehouses",
+      "Data warehouses and pipelines",
       "System integrations",
-      "Semantic layers",
+      "Semantic layers and metric governance",
       "Data quality frameworks",
     ],
+    proof: { title: "Data Architecture & BI Modernization", href: "/work#data-architecture-bi-modernization" },
     work: [
       { title: "Data Architecture & BI Modernization", href: "/work#data-architecture-bi-modernization" },
       { title: "Marketing Attribution Ecosystem", href: "/work#marketing-attribution-ecosystem" },
@@ -46,14 +50,15 @@ export const practices: Practice[] = [
     id: "intelligence",
     n: "03",
     name: "AI & Decision Intelligence",
-    promise: "I turn data into automated workflows, predictive insights and better decisions.",
+    promise: "I turn data into automated workflows, predictive insights and better business decisions.",
     capabilities: [
-      "Intelligent automation",
-      "AI agents",
+      "Intelligent workflow automation",
+      "AI agents and applications",
       "Predictive modeling",
-      "Financial modeling",
+      "Financial and scenario modeling",
       "Business intelligence",
     ],
+    proof: { title: "Intelligent Servicing Automation", href: "/work#intelligent-servicing-automation" },
     work: [
       { title: "Intelligent Servicing Automation", href: "/work#intelligent-servicing-automation" },
       { title: "Lead Generation Engine", href: "/work#lead-generation-engine" },
@@ -63,14 +68,15 @@ export const practices: Practice[] = [
     id: "solutions",
     n: "04",
     name: "Custom Enterprise Solutions",
-    promise: "I engineer purpose-built applications around complex business needs.",
+    promise: "I design and engineer purpose-built applications around complex business needs.",
     capabilities: [
       "Full-stack applications",
       "Decision-support platforms",
       "APIs and backend services",
-      "Cloud deployment",
-      "Operational platforms",
+      "Enterprise cloud deployment",
+      "Custom operational systems",
     ],
+    proof: { title: "Financial Decision Intelligence Platform", href: "/work/financial-decision-intelligence" },
     work: [
       { title: "Financial Decision Intelligence Platform", href: "/work/financial-decision-intelligence" },
       { title: "Real Estate Portfolio Platform", href: "/work#real-estate-portfolio-platform" },

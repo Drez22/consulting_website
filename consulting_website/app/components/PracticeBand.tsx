@@ -35,6 +35,12 @@ export default function PracticeBand({
             ))}
           </ul>
 
+          <Link href={practice.proof.href} className="group mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-medium opacity-80 hover:opacity-100 transition-opacity duration-150">
+            <span className="link">See this capability in practice</span>
+            <span className="sr-only">: {practice.proof.title}</span>
+            <Arrow className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-[3px]" />
+          </Link>
+
           {detailed && (
             <div className="mt-8">
               <p className="eyebrow">Related work</p>
