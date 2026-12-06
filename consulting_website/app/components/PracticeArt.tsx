@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
+import { useLifecycle, type Anim } from "./useLifecycle";
 
 /*
   Four blueprint-style illustrations, one per practice, drawn as chapters of
@@ -22,112 +23,11 @@ const LABEL = {
   stroke: "none",
 } as const;
 
-/*
-  Lifecycle while in view: play the build, hold the finished picture, fade
-  out, reset to the first frame while invisible, fade back in and play again.
-  Off screen nothing runs; coming back starts from the beginning. Pausing
-  shows the finished state. Reduced motion never animates.
-*/
-type Anim = "static" | "ready" | "reset" | "play" | "hold" | "out";
-
-const BUILD_MS = 3700; // longest delay + duration across the four builds
-const HOLD_MS = 4000;
-const OUT_MS = 900; // matches the .pa svg opacity transition
-const RESET_MS = 80;
+// Longest delay + duration across the four builds.
+const BUILD_MS = 3700;
 
 // Per-element delay, plus optional start offset for .a-move.
 const d = (ms: number, extra: Record<string, string | number> = {}) => ({ "--d": `${ms}ms`, ...extra }) as CSSProperties;
-
-function useLifecycle() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [anim, setAnim] = useState<Anim>("static");
-  const [cycle, setCycle] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const inView = useRef(false);
-  const pausedRef = useRef(false);
-  const timer = useRef<number | undefined>(undefined);
-
-  const clear = () => window.clearTimeout(timer.current);
-  const after = (ms: number, fn: () => void) => {
-    clear();
-    timer.current = window.setTimeout(fn, ms);
-  };
-
-  // One full cycle; each step schedules the next.
-  const play = () => {
-    setAnim("play");
-    after(BUILD_MS, () => {
-      setAnim("hold");
-      after(HOLD_MS, () => {
-        setAnim("out");
-        after(OUT_MS, () => {
-          setCycle((c) => c + 1); // remount the drawing so CSS and SMIL restart
-          setAnim("reset");
-          after(RESET_MS, play);
-        });
-      });
-    });
-  };
-  const playRef = useRef(play);
-  useEffect(() => {
-    playRef.current = play;
-  });
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- hold at the first frame until in view
-    setAnim("ready");
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting && e.intersectionRatio >= 0.35 && !inView.current) {
-          inView.current = true;
-          if (!pausedRef.current) playRef.current();
-        } else if (!e.isIntersecting && inView.current) {
-          inView.current = false;
-          clear();
-          if (!pausedRef.current) {
-            setCycle((c) => c + 1);
-            setAnim("ready");
-          }
-        }
-      },
-      { threshold: [0, 0.35] },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      clear();
-    };
-  }, []);
-
-  const toggle = () => {
-    if (paused) {
-      setPaused(false);
-      pausedRef.current = false;
-      if (inView.current) {
-        setAnim("out");
-        after(OUT_MS, () => {
-          setCycle((c) => c + 1);
-          setAnim("reset");
-          after(RESET_MS, () => playRef.current());
-        });
-      } else {
-        setCycle((c) => c + 1);
-        setAnim("ready");
-      }
-    } else {
-      clear();
-      setPaused(true);
-      pausedRef.current = true;
-      setAnim("static");
-    }
-  };
-
-  // Motion is on once the client has set a first frame; pausing keeps the control.
-  const motion = anim !== "static" || paused;
-  return { ref, anim, cycle, paused, motion, toggle };
-}
 
 type FrameProps = { children: ReactNode; label: string; anim: Anim; cycle: number; paused: boolean; motion: boolean; toggle: () => void; innerRef: React.RefObject<HTMLDivElement | null>; className: string };
 
@@ -155,7 +55,7 @@ function Frame({ children, anim, cycle, paused, motion, toggle, innerRef, classN
 }
 
 export default function PracticeArt({ id, className = "" }: { id: string; className?: string }) {
-  const { ref, ...state } = useLifecycle();
+  const { ref, ...state } = useLifecycle(BUILD_MS);
   const common = { ...state, innerRef: ref, className };
   const flowing = state.anim === "play" || state.anim === "hold" || state.anim === "out";
 

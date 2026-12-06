@@ -6,6 +6,7 @@ import ClosingCta from "../components/ClosingCta";
 import HeroSystem from "../components/HeroSystem";
 import LifecycleTimeline from "../components/LifecycleTimeline";
 import PracticeBand from "../components/PracticeBand";
+import ScenarioChart from "../components/ScenarioChart";
 import SectionHead from "../components/SectionHead";
 import { practices } from "../content/practices";
 import { formatEventDate, getVisibleEvents } from "../events/data";
@@ -78,31 +79,40 @@ export default function Home() {
         ))}
       </div>
 
-      {/* 05 Flagship case study */}
+      {/* 05 Proof of work: flagship case study */}
       <section className="surface-ink border-t border-ivory/10" aria-labelledby="flagship-title">
         <div className="wrap section grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5 reveal">
-            <p className="eyebrow">Flagship case study</p>
+            <p className="eyebrow">Proof of work</p>
             <p className="mt-8 font-bold leading-none tracking-[-0.06em] text-[clamp(7rem,5rem+10vw,13rem)] text-brand" aria-hidden="true">
               28
             </p>
-            <p className="mt-4 text-xl font-semibold">financial scenarios evaluated per asset</p>
+            <p className="mt-4 text-xl font-semibold">Financial scenarios per asset</p>
+            <ScenarioChart className="mt-10 max-w-xl" />
           </div>
           <div className="lg:col-span-6 lg:col-start-7 self-end reveal">
             <h2 id="flagship-title" className="h2">
               Financial Decision Intelligence Platform
             </h2>
             <p className="lede mt-6 muted">
-              A private lender evaluated distressed assets with institutional knowledge and manual models. I designed and
-              engineered a decision-support platform that projects monthly cash flow, NPV and profitability across 28
-              scenarios per asset, turning judgment-led evaluation into a defined, repeatable decision framework.
+              A private lender relied on institutional knowledge and manual financial modeling to evaluate distressed
+              asset resolution strategies, without a standardized decision-making framework.
             </p>
-            <dl className="mt-10 grid grid-cols-2 gap-x-8 border-t border-ivory/15">
+            <p className="lede mt-5 muted">
+              I designed and engineered a centralized enterprise platform that evaluates 28 scenarios per asset, projects
+              monthly cash flow, NPV and profitability, governs financial assumptions and preserves historical decisions.
+            </p>
+            <p className="lede mt-8 font-semibold text-pretty">
+              From unstructured judgment to a defined, repeatable, data-driven decision-making process.
+            </p>
+            <dl className="mt-10 grid sm:grid-cols-2 gap-x-8">
               {[
-                ["Automated tests", "1,069"],
-                ["Versioned inputs", "Assumptions and rate cards"],
+                ["Financial projections", "Cash Flow, NPV & P&L"],
+                ["Scenario planning", "Base, Best & Worst Cases"],
+                ["Financial governance", "Versioned Assumptions"],
+                ["Historical intelligence", "Automated Month-End Snapshots"],
               ].map(([k, v]) => (
-                <div key={k} className="pt-4">
+                <div key={k} className="border-t border-ivory/15 pt-4 pb-5">
                   <dt className="eyebrow">{k}</dt>
                   <dd className="mt-2 font-semibold">{v}</dd>
                 </div>

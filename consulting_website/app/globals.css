@@ -292,7 +292,22 @@ body {
 .pa[data-anim="reset"] svg {
   transition: none;
 }
-.pa:is([data-anim="ready"], [data-anim="reset"]) :is(.a-fade, .a-rise, .a-draw, .a-move) {
+/* Scenario chart: the full set recedes once the three cases are picked out. */
+.pa .a-dim {
+  opacity: 0.2;
+}
+.pa[data-anim] .a-dim {
+  animation: pa-dim 700ms var(--ease-out-soft) var(--d, 0ms) both;
+}
+@keyframes pa-dim {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0.2;
+  }
+}
+.pa:is([data-anim="ready"], [data-anim="reset"]) :is(.a-fade, .a-rise, .a-draw, .a-move, .a-dim) {
   animation-play-state: paused;
 }
 
