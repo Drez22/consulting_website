@@ -110,7 +110,7 @@ export default function Home() {
                 ["Financial projections", "Cash Flow, NPV & P&L"],
                 ["Scenario planning", "Base, Best & Worst Cases"],
                 ["Financial governance", "Versioned Assumptions"],
-                ["Historical intelligence", "Automated Month-End Snapshots"],
+                ["Historical tracking", "Automated Month-End Snapshots"],
               ].map(([k, v]) => (
                 <div key={k} className="border-t border-ivory/15 pt-4 pb-5">
                   <dt className="eyebrow">{k}</dt>

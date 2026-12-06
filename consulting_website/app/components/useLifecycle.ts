@@ -10,11 +10,10 @@ import { useEffect, useRef, useState } from "react";
 */
 export type Anim = "static" | "ready" | "reset" | "play" | "hold" | "out";
 
-const HOLD_MS = 4000;
 const OUT_MS = 900; // matches the .pa svg opacity transition
 const RESET_MS = 80;
 
-export function useLifecycle(BUILD_MS: number) {
+export function useLifecycle(BUILD_MS: number, HOLD_MS = 4000) {
   const ref = useRef<HTMLDivElement>(null);
   const [anim, setAnim] = useState<Anim>("static");
   const [cycle, setCycle] = useState(0);

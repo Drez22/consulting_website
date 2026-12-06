@@ -14,7 +14,7 @@ import { useLifecycle } from "./useLifecycle";
 */
 
 const G = "#43876F";
-const W = 420;
+const W = 426;
 const H = 250;
 const X0 = 34;
 const X1 = 372;
@@ -88,7 +88,7 @@ const HIGHLIGHTS = [
 ];
 
 export default function ScenarioChart({ className = "" }: { className?: string }) {
-  const { ref, anim, cycle, paused, motion, toggle } = useLifecycle(BUILD_MS);
+  const { ref, anim, cycle, paused, motion, toggle } = useLifecycle(BUILD_MS, 5500);
 
   return (
     <figure className={className}>
@@ -140,7 +140,7 @@ export default function ScenarioChart({ className = "" }: { className?: string }
               />
             ))}
             {HIGHLIGHTS.map((h) => (
-              <text key={h.name} className="a-fade" style={{ ...dl(LABELS), fill: G }} {...LABEL} x={X1 + 4} y={y(SCENARIOS[h.i].final) + 3.5} opacity="1">
+              <text key={h.name} className="a-fade" style={dl(LABELS)} {...LABEL} x={X1 + 9} y={y(SCENARIOS[h.i].final) + 3.5} opacity="1">
                 {h.name}
               </text>
             ))}
