@@ -41,7 +41,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", fontSize: 30, fontWeight: 600, letterSpacing: -0.5 }}>Drezdan Analytics</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 72, fontWeight: 700, letterSpacing: -2.5, lineHeight: 1.04, maxWidth: 980 }}>
-            From complex business problems to enterprise-ready solutions.
+            Business strategy meets technical execution.
           </div>
           <div style={{ display: "flex", marginTop: 36, height: 6, width: 220, background: "#43876F" }} />
           <div style={{ display: "flex", marginTop: 28, fontSize: 28, opacity: 0.75 }}>Strategy. Engineering. Execution.</div>

@@ -24,15 +24,14 @@ export default function Home() {
       {/* 01 Hero */}
       <section className="surface-ink" aria-labelledby="hero-title">
         <div className="wrap pt-14 pb-20 md:pt-24 md:pb-28 grid gap-14 lg:grid-cols-12 lg:gap-8 items-center">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6 min-w-0">
             <p className="eyebrow">Strategy. Engineering. Execution.</p>
             <h1 id="hero-title" className="display mt-6">
-              From complex business problems to <span className="sm:whitespace-nowrap">enterprise-ready</span> solutions.
+              Business strategy meets technical execution.
             </h1>
             <p className="lede mt-8 max-w-2xl muted">
-              I work directly with business leaders to identify opportunities, architect solutions and build the data, AI
-              and software systems that bring them to life. From discovery through enterprise deployment, I connect
-              business strategy with technical execution.
+              I work directly with business leaders to identify the right problems, design the right solutions, and build
+              the data, AI and software systems that solve them.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
               <Link href="/work" className="btn btn-primary">
@@ -43,7 +42,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6 min-w-0">
             <HeroSystem />
           </div>
         </div>
