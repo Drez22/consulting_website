@@ -1,5 +1,16 @@
 export type Stage = { n: string; title: string; body: string; layer: string };
 
+// The three brand pillars group the seven stages.
+export type Pillar = { name: string; line: string; stages: string[] };
+
+export const pillars: Pillar[] = [
+  { name: "Strategy", line: "Identify the right problems.", stages: ["01", "02"] },
+  { name: "Engineering", line: "Build the right solutions.", stages: ["03", "04", "05"] },
+  { name: "Execution", line: "Deliver lasting capabilities.", stages: ["06", "07"] },
+];
+
+export const pillarOf = (n: string) => pillars.findIndex((p) => p.stages.includes(n));
+
 // The seven-stage approach. `layer` labels the part of the architecture
 // illustration that lights up for each stage.
 export const lifecycle: Stage[] = [

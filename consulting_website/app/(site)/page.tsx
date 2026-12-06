@@ -10,11 +10,6 @@ import SectionHead from "../components/SectionHead";
 import { practices } from "../content/practices";
 import { formatEventDate, getVisibleEvents } from "../events/data";
 
-const pillars = [
-  { name: "Strategy", line: "Identify the right problems." },
-  { name: "Engineering", line: "Build the right solutions." },
-  { name: "Execution", line: "Deliver lasting capabilities." },
-];
 
 export default function Home() {
   const latestEvent = [...getVisibleEvents()].sort((a, b) => b.date.localeCompare(a.date))[0];
@@ -48,24 +43,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 02 Three pillars */}
-      <section className="surface-ivory" aria-label="Strategy, Engineering, Execution">
-        <div className="wrap py-16 md:py-20">
-          <ol className="grid md:grid-cols-3 border-t border-ink/15">
-            {pillars.map((p, i) => (
-              <li key={p.name} className={`py-8 md:py-10 md:pr-8 border-b md:border-b-0 border-ink/15 ${i > 0 ? "md:pl-8 md:border-l" : ""} reveal`}>
-                <p className="font-mono text-xs opacity-70">0{i + 1}</p>
-                <p className="mt-4 text-3xl md:text-4xl font-bold tracking-[-0.03em]">{p.name}</p>
-                <p className="mt-2 text-lg muted">{p.line}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 03 Lifecycle */}
+      {/* 02 Lifecycle, grouped by Strategy / Engineering / Execution */}
       <section className="surface-ivory" aria-labelledby="lifecycle-title">
-        <div className="wrap pb-24 md:pb-36">
+        <div className="wrap section">
           <SectionHead
             id="lifecycle-title"
             eyebrow="How I work"

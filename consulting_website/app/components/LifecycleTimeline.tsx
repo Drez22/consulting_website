@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { lifecycle } from "../content/lifecycle";
+import { lifecycle, pillarOf, pillars } from "../content/lifecycle";
 
 /*
   Scroll-driven lifecycle. As the visitor scrolls, the connecting line fills,
@@ -11,7 +11,7 @@ import { lifecycle } from "../content/lifecycle";
 */
 
 export default function LifecycleTimeline() {
-  const listRef = useRef<HTMLOListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [progress, setProgress] = useState(1);
   const [active, setActive] = useState(lifecycle.length - 1);
@@ -63,51 +63,85 @@ export default function LifecycleTimeline() {
         <div className="sticky top-28">
           <Architecture active={active} />
           <p className="mt-4 font-mono text-[0.75rem] uppercase tracking-[0.12em] opacity-70" aria-live="polite">
-            {active >= 0 ? `${lifecycle[active].n} / ${lifecycle[active].title}` : "Scroll to build the system"}
+            {active >= 0
+              ? `${pillars[pillarOf(lifecycle[active].n)].name} / ${lifecycle[active].n} ${lifecycle[active].title}`
+              : "Scroll to build the system"}
           </p>
         </div>
       </div>
 
-      <ol ref={listRef} className="relative lg:col-span-6 lg:col-start-7">
-        {/* Track and progressive line */}
+      <div ref={listRef} className="relative lg:col-span-6 lg:col-start-7">
+        {/* One continuous track and progressive line across all three pillars */}
         <span aria-hidden="true" className="absolute left-[11px] top-2 bottom-2 w-px bg-ink/15" />
         <span
           aria-hidden="true"
           className="absolute left-[11px] top-2 w-px bg-brand origin-top"
           style={{ height: "calc(100% - 1rem)", transform: `scaleY(${progress})` }}
         />
-        {lifecycle.map((stage, i) => {
-          const on = !enhanced || i <= active;
-          const current = enhanced && i === active;
-          return (
-            <li
-              key={stage.n}
-              ref={(el) => {
-                itemRefs.current[i] = el;
-              }}
-              className="relative pl-12 pb-14 last:pb-0 lg:pb-24"
-            >
-              <span
-                aria-hidden="true"
-                className={`absolute left-0 top-1 flex h-[23px] w-[23px] items-center justify-center rounded-full border transition-colors duration-300 ${
-                  on ? "border-brand bg-ivory" : "border-ink/25 bg-ivory"
-                }`}
-              >
-                <span
-                  className={`h-[9px] w-[9px] rounded-full transition-[background-color,transform] duration-300 ${
-                    current ? "bg-brand scale-125" : on ? "bg-brand" : "bg-ink/20"
-                  }`}
-                />
-              </span>
-              <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] opacity-70">Stage {stage.n}</p>
-              <h3 className="h3 mt-2">{stage.title}</h3>
-              <p className={`mt-3 max-w-md transition-opacity duration-300 ${current || !enhanced ? "opacity-100" : "opacity-[0.78]"}`}>
-                {stage.body}
-              </p>
-            </li>
-          );
-        })}
-      </ol>
+        <ol>
+          {pillars.map((pillar, p) => {
+            const activePillar = enhanced && active >= 0 && pillarOf(lifecycle[active].n) === p;
+            const reached = !enhanced || (active >= 0 && pillarOf(lifecycle[active].n) >= p);
+            return (
+              <li key={pillar.name} className={p > 0 ? "pt-6 lg:pt-10" : ""}>
+                <div className="relative pl-12 pb-10 lg:pb-14">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-[7px] top-[9px] h-[9px] w-[9px] transition-colors duration-300 ${
+                      reached ? "bg-brand" : "bg-ivory border border-ink/30"
+                    }`}
+                  />
+                  <h3 className="text-xl md:text-[1.375rem] font-bold tracking-[-0.02em] text-brand">{pillar.name}</h3>
+                  <p
+                    className={`mt-1 transition-opacity duration-300 ${
+                      activePillar || !enhanced ? "opacity-100 font-medium" : "opacity-[0.74]"
+                    }`}
+                  >
+                    {pillar.line}
+                  </p>
+                </div>
+                <ol>
+                  {lifecycle
+                    .map((stage, i) => ({ stage, i }))
+                    .filter(({ stage }) => pillar.stages.includes(stage.n))
+                    .map(({ stage, i }) => {
+                      const on = !enhanced || i <= active;
+                      const current = enhanced && i === active;
+                      const lastInGroup = stage.n === pillar.stages[pillar.stages.length - 1];
+                      return (
+                        <li
+                          key={stage.n}
+                          ref={(el) => {
+                            itemRefs.current[i] = el;
+                          }}
+                          className={`relative pl-12 ${lastInGroup ? "pb-4" : "pb-12 lg:pb-20"}`}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`absolute left-0 top-1 flex h-[23px] w-[23px] items-center justify-center rounded-full border transition-colors duration-300 ${
+                              on ? "border-brand bg-ivory" : "border-ink/25 bg-ivory"
+                            }`}
+                          >
+                            <span
+                              className={`h-[9px] w-[9px] rounded-full transition-[background-color,transform] duration-300 ${
+                                current ? "bg-brand scale-125" : on ? "bg-brand" : "bg-ink/20"
+                              }`}
+                            />
+                          </span>
+                          <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] opacity-70">Stage {stage.n}</p>
+                          <h4 className="h3 mt-2">{stage.title}</h4>
+                          <p className={`mt-3 max-w-md transition-opacity duration-300 ${current || !enhanced ? "opacity-100" : "opacity-[0.78]"}`}>
+                            {stage.body}
+                          </p>
+                        </li>
+                      );
+                    })}
+                </ol>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </div>
   );
 }
