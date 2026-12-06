@@ -70,7 +70,8 @@ export default function LifecycleTimeline() {
         </div>
       </div>
 
-      <div ref={listRef} className="relative lg:col-span-6 lg:col-start-7">
+      <div className="lg:col-span-6 lg:col-start-7 lg:pb-[22vh]">
+      <div ref={listRef} className="relative">
         {/* One continuous track and progressive line across all three pillars */}
         <span aria-hidden="true" className="absolute left-[11px] top-2 bottom-2 w-px bg-ink/15" />
         <span
@@ -142,6 +143,7 @@ export default function LifecycleTimeline() {
           })}
         </ol>
       </div>
+      </div>
     </div>
   );
 }
@@ -168,10 +170,11 @@ function Architecture({ active }: { active: number }) {
         <rect x="30" y="80" width="360" height="330" fill="none" stroke={tone(1)} strokeDasharray="4 5" />
       </g>
 
-      {/* 06 Environment: enterprise boundary */}
+      {/* 06 Environment: enterprise boundary. The label sits in a gap in the
+          top edge, like a legend, so no line ever runs through it. */}
       <g style={layer(5)}>
-        <rect x="18" y="68" width="384" height="354" fill="none" stroke={tone(5)} strokeWidth="2" />
-        <text x="28" y="88" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(5)}>
+        <path d="M24 62H14V426H406V62H200" fill="none" stroke={tone(5)} strokeWidth="2" />
+        <text x="32" y="62" dominantBaseline="central" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(5)}>
           ENTERPRISE ENVIRONMENT
         </text>
       </g>
@@ -181,7 +184,7 @@ function Architecture({ active }: { active: number }) {
         {[0, 1, 2, 3, 4].map((k) => (
           <rect key={k} x={44 + k * 70} y="446" width="52" height="26" fill="none" stroke={tone(0)} strokeWidth="1.5" />
         ))}
-        <text x="44" y="492" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(0)}>
+        <text x="44" y="490" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(0)}>
           OPERATIONS
         </text>
       </g>
@@ -198,7 +201,7 @@ function Architecture({ active }: { active: number }) {
           );
         })}
         <path d="M70 446V400M140 446V385M210 446V400M280 446V385M350 446V400" stroke={tone(2)} strokeOpacity="0.5" />
-        <text x="44" y="322" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(2)}>
+        <text x="44" y="310" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(2)}>
           DATA
         </text>
       </g>
@@ -213,7 +216,7 @@ function Architecture({ active }: { active: number }) {
         ].map(([x, y]) => (
           <circle key={`${x}-${y}`} cx={x} cy={y} r="7" fill={tone(3)} />
         ))}
-        <text x="44" y="250" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(3)}>
+        <text x="44" y="240" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(3)}>
           MODELS
         </text>
       </g>
@@ -225,7 +228,7 @@ function Architecture({ active }: { active: number }) {
         <rect x="124" y="160" width="60" height="40" fill={tone(4)} fillOpacity="0.14" />
         <path d="M196 196l22-14 18 8 22-20 22 6" fill="none" stroke={tone(4)} strokeWidth="1.5" />
         <path d="M210 214V236" stroke={tone(4)} />
-        <text x="44" y="124" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(4)}>
+        <text x="44" y="118" fontFamily="var(--font-mono)" fontSize="10" letterSpacing="1.2" fill={tone(4)}>
           APPLICATION
         </text>
       </g>

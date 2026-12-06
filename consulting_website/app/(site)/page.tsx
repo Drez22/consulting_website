@@ -46,16 +46,24 @@ export default function Home() {
       {/* 02 Lifecycle, grouped by Strategy / Engineering / Execution */}
       <section className="surface-ivory" aria-labelledby="lifecycle-title">
         <div className="wrap section">
-          <SectionHead
-            id="lifecycle-title"
-            eyebrow="How I work"
-            title="One partner. The entire solution lifecycle."
-            lede="Most technology initiatives require coordination across business leaders, data teams, engineers and external vendors. I work directly with leaders and their teams across these disciplines, from discovery through deployment and ongoing improvement. That means continuity, fewer handoffs and direct accountability."
-            className="mb-16 md:mb-24"
-          />
+          <div className="mb-16 md:mb-24">
+            <SectionHead id="lifecycle-title" eyebrow="How I work" title="One partner. The entire solution lifecycle." />
+            <div className="lede mt-6 max-w-2xl">
+              <p className="muted">
+                Most technology initiatives require coordination across business strategists, data engineers, data
+                scientists, software developers and implementation teams.
+              </p>
+              <p className="muted mt-4">
+                I operate across these disciplines, working directly with leadership and technical teams from the initial
+                business conversation through enterprise deployment.
+              </p>
+              <p className="mt-6 font-semibold tracking-[-0.01em]">One relationship. Fewer handoffs. Direct accountability.</p>
+            </div>
+          </div>
           <LifecycleTimeline />
-          <p className="mt-16 max-w-xl text-sm muted">
-            Stages often overlap, and an engagement can start at whichever stage the business needs most.
+          <p className="mt-20 md:mt-24 lg:mt-20 max-w-2xl text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] leading-[1.45] tracking-[-0.01em] font-medium text-pretty">
+            Not every engagement requires the entire lifecycle. I meet businesses where they are, whether that means
+            defining a strategy, strengthening an existing foundation or building a complete enterprise solution.
           </p>
         </div>
       </section>
