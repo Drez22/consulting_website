@@ -22,59 +22,150 @@ const LABEL = {
   stroke: "none",
 } as const;
 
-type Anim = "static" | "ready" | "play";
+/*
+  Lifecycle while in view: play the build, hold the finished picture, fade
+  out, reset to the first frame while invisible, fade back in and play again.
+  Off screen nothing runs; coming back starts from the beginning. Pausing
+  shows the finished state. Reduced motion never animates.
+*/
+type Anim = "static" | "ready" | "reset" | "play" | "hold" | "out";
+
+const BUILD_MS = 3700; // longest delay + duration across the four builds
+const HOLD_MS = 4000;
+const OUT_MS = 900; // matches the .pa svg opacity transition
+const RESET_MS = 80;
 
 // Per-element delay, plus optional start offset for .a-move.
 const d = (ms: number, extra: Record<string, string | number> = {}) => ({ "--d": `${ms}ms`, ...extra }) as CSSProperties;
 
-function useReveal() {
+function useLifecycle() {
   const ref = useRef<HTMLDivElement>(null);
   const [anim, setAnim] = useState<Anim>("static");
+  const [cycle, setCycle] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const inView = useRef(false);
+  const pausedRef = useRef(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  const clear = () => window.clearTimeout(timer.current);
+  const after = (ms: number, fn: () => void) => {
+    clear();
+    timer.current = window.setTimeout(fn, ms);
+  };
+
+  // One full cycle; each step schedules the next.
+  const play = () => {
+    setAnim("play");
+    after(BUILD_MS, () => {
+      setAnim("hold");
+      after(HOLD_MS, () => {
+        setAnim("out");
+        after(OUT_MS, () => {
+          setCycle((c) => c + 1); // remount the drawing so CSS and SMIL restart
+          setAnim("reset");
+          after(RESET_MS, play);
+        });
+      });
+    });
+  };
+  const playRef = useRef(play);
+  useEffect(() => {
+    playRef.current = play;
+  });
 
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hold at the first frame until in view
+    setAnim("ready");
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          setAnim("play");
-          io.disconnect();
+        if (e.isIntersecting && e.intersectionRatio >= 0.35 && !inView.current) {
+          inView.current = true;
+          if (!pausedRef.current) playRef.current();
+        } else if (!e.isIntersecting && inView.current) {
+          inView.current = false;
+          clear();
+          if (!pausedRef.current) {
+            setCycle((c) => c + 1);
+            setAnim("ready");
+          }
         }
       },
-      { threshold: 0.35 },
+      { threshold: [0, 0.35] },
     );
-    const r = el.getBoundingClientRect();
-    const inView = r.top < window.innerHeight * 0.85 && r.bottom > 0;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- hold at the first frame until scrolled into view
-    setAnim(inView ? "play" : "ready");
-    if (!inView) io.observe(el);
-    return () => io.disconnect();
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      clear();
+    };
   }, []);
 
-  return { ref, anim };
+  const toggle = () => {
+    if (paused) {
+      setPaused(false);
+      pausedRef.current = false;
+      if (inView.current) {
+        setAnim("out");
+        after(OUT_MS, () => {
+          setCycle((c) => c + 1);
+          setAnim("reset");
+          after(RESET_MS, () => playRef.current());
+        });
+      } else {
+        setCycle((c) => c + 1);
+        setAnim("ready");
+      }
+    } else {
+      clear();
+      setPaused(true);
+      pausedRef.current = true;
+      setAnim("static");
+    }
+  };
+
+  // Motion is on once the client has set a first frame; pausing keeps the control.
+  const motion = anim !== "static" || paused;
+  return { ref, anim, cycle, paused, motion, toggle };
 }
 
-function Frame({ children, anim, innerRef, className, label }: { children: ReactNode; anim: Anim; innerRef: React.RefObject<HTMLDivElement | null>; className: string; label: string }) {
+type FrameProps = { children: ReactNode; label: string; anim: Anim; cycle: number; paused: boolean; motion: boolean; toggle: () => void; innerRef: React.RefObject<HTMLDivElement | null>; className: string };
+
+function Frame({ children, anim, cycle, paused, motion, toggle, innerRef, className, label }: FrameProps) {
   return (
-    <div ref={innerRef} className={`pa ${className}`} data-anim={anim === "static" ? undefined : anim} role="img" aria-label={label}>
-      <svg viewBox="0 0 360 280" className="w-full h-auto" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-        {children}
-      </svg>
+    <div ref={innerRef} className={`pa relative ${className}`} data-anim={anim === "static" ? undefined : anim}>
+      <div role="img" aria-label={label}>
+        <svg key={cycle} viewBox="0 0 360 280" className="w-full h-auto" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+          {children}
+        </svg>
+      </div>
+      {motion && (
+        <button
+          type="button"
+          onClick={toggle}
+          aria-pressed={paused}
+          className="link absolute right-0 top-full font-mono text-[0.6875rem] uppercase tracking-[0.12em] min-h-[44px] px-1 opacity-60 hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-150"
+        >
+          {paused ? "Play" : "Pause"}
+          <span className="sr-only"> illustration animation</span>
+        </button>
+      )}
     </div>
   );
 }
 
 export default function PracticeArt({ id, className = "" }: { id: string; className?: string }) {
-  const { ref, anim } = useReveal();
-  const common = { anim, innerRef: ref, className };
+  const { ref, ...state } = useLifecycle();
+  const common = { ...state, innerRef: ref, className };
+  const flowing = state.anim === "play" || state.anim === "hold" || state.anim === "out";
 
   if (id === "strategy") return <Strategy {...common} />;
-  if (id === "engineering") return <Engineering {...common} flowing={anim === "play"} />;
+  if (id === "engineering") return <Engineering {...common} flowing={flowing} />;
   if (id === "intelligence") return <Intelligence {...common} />;
   return <Solutions {...common} />;
 }
 
-type ArtProps = { anim: Anim; innerRef: React.RefObject<HTMLDivElement | null>; className: string };
+type ArtProps = Omit<FrameProps, "children" | "label">;
 
 /* 01 Strategy: initiatives start unranked on one line, are evaluated, then
    sorted by value and effort. Quick wins and one strategic bet stand out;

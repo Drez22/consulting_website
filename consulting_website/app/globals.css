@@ -282,7 +282,17 @@ body {
   animation-name: pa-move;
   animation-duration: 900ms;
 }
-.pa[data-anim="ready"] :is(.a-fade, .a-rise, .a-draw, .a-move) {
+.pa[data-anim] svg {
+  transition: opacity 900ms var(--ease-out-soft);
+}
+.pa[data-anim="out"] svg,
+.pa[data-anim="reset"] svg {
+  opacity: 0;
+}
+.pa[data-anim="reset"] svg {
+  transition: none;
+}
+.pa:is([data-anim="ready"], [data-anim="reset"]) :is(.a-fade, .a-rise, .a-draw, .a-move) {
   animation-play-state: paused;
 }
 
