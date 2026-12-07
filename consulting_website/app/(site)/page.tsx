@@ -20,7 +20,7 @@ export default function Home() {
     <>
       {/* 01 Hero */}
       <section className="surface-ink" aria-labelledby="hero-title">
-        <div className="wrap pt-14 pb-20 md:pt-24 md:pb-28 grid gap-14 lg:grid-cols-12 lg:gap-8 items-center">
+        <div className="wrap pt-14 pb-12 md:pt-20 lg:pt-14 grid gap-14 lg:grid-cols-12 lg:gap-8 items-center">
           <div className="lg:col-span-6 min-w-0">
             <p className="eyebrow">Strategy. Engineering. Execution.</p>
             <h1 id="hero-title" className="display mt-6">
@@ -38,7 +38,7 @@ export default function Home() {
                 Start with an Assessment
               </Link>
             </div>
-            <div className="mt-10 max-w-2xl">
+            <div className="mt-8 max-w-2xl">
               <span aria-hidden="true" className="block w-3/4 border-t border-ivory/12 mb-6" />
               <p className="eyebrow">Industry Expertise</p>
               <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.9375rem] md:text-base opacity-90">
