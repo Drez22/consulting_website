@@ -30,6 +30,7 @@ export const featured: Featured[] = [
     id: "enterprise-data-modernization",
     title: "Enterprise Data Modernization",
     subtitle: "Building the foundation for a scalable, trustworthy enterprise data ecosystem.",
+    industry: "Financial Services",
     context:
       "Critical reporting depended on fragmented sources and legacy logic, departments defined the same metrics differently, and leadership could not see how key numbers were produced.",
     solution:
@@ -42,6 +43,7 @@ export const featured: Featured[] = [
     id: "marketing-attribution-ecosystem",
     title: "Marketing Attribution & Data Foundation",
     subtitle: "Connecting marketing investment to measurable business outcomes.",
+    industry: "Private Lending",
     context:
       "Advertising, website, CRM and loan origination data sat in separate platforms, so no one could trace which marketing activity led to applications and funded loans.",
     solution:
@@ -67,6 +69,7 @@ export const featured: Featured[] = [
     id: "enterprise-performance-reporting",
     title: "Enterprise Performance Reporting",
     subtitle: "Turning fragmented business metrics into actionable operational intelligence.",
+    industry: "Financial Services",
     context:
       "Teams reported performance with inconsistent metric definitions and manual, disconnected processes, so leadership meetings were spent reconciling competing numbers.",
     solution:
