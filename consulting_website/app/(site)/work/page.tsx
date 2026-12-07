@@ -14,14 +14,40 @@ export const metadata: Metadata = {
 export default function WorkPage() {
   return (
     <>
-      <section className="surface-ivory">
-        <div className="wrap pt-16 pb-16 md:pt-24 md:pb-20">
-          <SectionHead
-            as="h1"
-            eyebrow="Selected Work"
-            title="Proof, not a list of tools."
-            lede="Each project starts with a business problem. Here is what I built and what changed. Client names are withheld."
-          />
+      {/* Featured enterprise work */}
+      <section className="surface-ivory" aria-labelledby="featured-title">
+        <div className="wrap pt-16 pb-20 md:pt-24 md:pb-32">
+          <p className="lede muted max-w-2xl">
+            Each project starts with a business problem. Here is what I built and what changed. Client names are withheld.
+          </p>
+          <div className="mt-14 md:mt-20 mb-14">
+            <p className="eyebrow">Featured</p>
+            <h1 id="featured-title" className="h2 mt-5">
+              Enterprise work
+            </h1>
+          </div>
+          <div className="border-t border-ink/15">
+            {featured.map((f, i) => (
+              <article key={f.id} id={f.id} className="scroll-mt-24 grid gap-6 lg:grid-cols-12 lg:gap-8 border-b border-ink/15 py-10 md:py-12 reveal">
+                <div className="lg:col-span-4">
+                  <p className="font-mono text-xs opacity-70">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="h3 mt-3">{f.title}</h3>
+                  <p className="mt-3 text-sm muted">{f.summary}</p>
+                </div>
+                <div className="lg:col-span-7 lg:col-start-6 grid gap-6 md:grid-cols-2 md:gap-8">
+                  <div>
+                    <p className="eyebrow">Context</p>
+                    <p className="mt-2">{f.challenge}</p>
+                  </div>
+                  <div>
+                    <p className="eyebrow">Solution</p>
+                    <p className="mt-2">{f.built}</p>
+                  </div>
+                  <p className="md:col-span-2 font-mono text-xs uppercase tracking-[0.1em] opacity-70">{f.tags.join(" / ")}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -51,37 +77,8 @@ export default function WorkPage() {
         </Link>
       </section>
 
-      {/* Featured enterprise work */}
-      <section className="surface-ivory" aria-labelledby="featured-title">
-        <div className="wrap section">
-          <SectionHead id="featured-title" eyebrow="Featured" title="Enterprise work" className="mb-14" />
-          <div className="border-t border-ink/15">
-            {featured.map((f, i) => (
-              <article key={f.id} id={f.id} className="scroll-mt-24 grid gap-6 lg:grid-cols-12 lg:gap-8 border-b border-ink/15 py-10 md:py-12 reveal">
-                <div className="lg:col-span-4">
-                  <p className="font-mono text-xs opacity-70">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="h3 mt-3">{f.title}</h3>
-                  <p className="mt-3 text-sm muted">{f.summary}</p>
-                </div>
-                <div className="lg:col-span-7 lg:col-start-6 grid gap-6 md:grid-cols-2 md:gap-8">
-                  <div>
-                    <p className="eyebrow">Context</p>
-                    <p className="mt-2">{f.challenge}</p>
-                  </div>
-                  <div>
-                    <p className="eyebrow">Solution</p>
-                    <p className="mt-2">{f.built}</p>
-                  </div>
-                  <p className="md:col-span-2 font-mono text-xs uppercase tracking-[0.1em] opacity-70">{f.tags.join(" / ")}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Curated collection */}
-      <section className="surface-ink" aria-labelledby="collection-title">
+      <section className="surface-ivory" aria-labelledby="collection-title">
         <div className="wrap section">
           <SectionHead
             id="collection-title"
@@ -94,9 +91,9 @@ export default function WorkPage() {
             {collection.map((group) => (
               <div key={group.practice} className="grid gap-6 lg:grid-cols-12 lg:gap-8">
                 <h3 className="lg:col-span-3 eyebrow !opacity-100 pt-1">{group.practice}</h3>
-                <ul className="lg:col-span-9 border-t border-ivory/15">
+                <ul className="lg:col-span-9 border-t border-ink/15">
                   {group.items.map((item) => (
-                    <li key={item.id} id={item.id} className="scroll-mt-24 border-b border-ivory/15 py-8 grid gap-4 md:grid-cols-9 md:gap-8">
+                    <li key={item.id} id={item.id} className="scroll-mt-24 border-b border-ink/15 py-8 grid gap-4 md:grid-cols-9 md:gap-8">
                       <h4 className="md:col-span-3 text-lg font-semibold tracking-[-0.01em]">{item.title}</h4>
                       <div className="md:col-span-6 grid gap-3">
                         <p className="muted">{item.context}</p>
