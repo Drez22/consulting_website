@@ -28,8 +28,8 @@ const narrative = [
 
 const stats = [
   { value: "28", label: "Comparable financial scenarios per asset, so every strategy is weighed on the same basis." },
-  { value: "1,069", label: "Automated tests guarding calculation logic and software reliability as the platform changes." },
-  { value: "~30", label: "Database tables supporting the platform's financial, operational, and governance requirements." },
+  { value: "1,050+", label: "Automated tests guarding calculation logic and software reliability as the platform changes." },
+  { value: "34", label: "Database tables supporting the platform's financial, operational, and governance requirements." },
   { value: "3", label: "Standardized assumption cases, best, base, and worst, applied consistently across assets." },
 ];
 
