@@ -17,14 +17,16 @@ export default function WorkPage() {
       {/* Featured enterprise work */}
       <section className="surface-ivory" aria-labelledby="featured-title">
         <div className="wrap pt-16 pb-20 md:pt-24 md:pb-32">
-          <p className="lede muted max-w-2xl">
-            Each project starts with a business problem. Here is what I built and what changed. Client names are withheld.
-          </p>
-          <div className="mt-14 md:mt-20 mb-14">
-            <p className="eyebrow">Featured</p>
-            <h1 id="featured-title" className="h2 mt-5">
-              Enterprise work
-            </h1>
+          <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:gap-8 lg:items-end">
+            <div className="lg:col-span-6">
+              <p className="eyebrow">Featured</p>
+              <h1 id="featured-title" className="h2 mt-5">
+                Enterprise work
+              </h1>
+            </div>
+            <p className="lede muted lg:col-span-5 lg:col-start-8">
+              Each project starts with a business problem. Here is what I built and what changed. Client names are withheld.
+            </p>
           </div>
           <div className="border-t border-ink/15">
             {featured.map((f, i) => (
