@@ -10,10 +10,15 @@ export const metadata: Metadata = {
 };
 
 const career = [
-  { when: "2021", what: "Data Analyst Intern, Upright Lending" },
-  { when: "2023", what: "Data Analyst, Upright Lending" },
-  { when: "2023", what: "Product Data Analyst, Huntington Bank" },
   { when: "2026", what: "Founded Drezdan Analytics" },
+  { when: "2023", what: "Product Data Analyst, Huntington Bank" },
+  { when: "2023", what: "Data Analyst, Upright Lending" },
+  { when: "2021", what: "Data Analyst Intern, Upright Lending" },
+];
+
+const education = [
+  { label: "Education", what: "John Carroll University" },
+  { label: "Masters", what: "YouTube & pursuit of self-learning" },
 ];
 
 const clients = ["Private lenders", "Banks", "Go-to-market teams", "Legal services and litigation support"];
@@ -88,6 +93,14 @@ export default function AboutPage() {
                 <div key={c.what} className="flex gap-6 border-b border-ink/15 py-3">
                   <dt className="font-mono text-sm opacity-70 w-12 shrink-0">{c.when}</dt>
                   <dd>{c.what}</dd>
+                </div>
+              ))}
+            </dl>
+            <dl className="mt-8 grid gap-2">
+              {education.map((e) => (
+                <div key={e.label}>
+                  <dt className="inline font-semibold">{e.label}: </dt>
+                  <dd className="inline">{e.what}</dd>
                 </div>
               ))}
             </dl>
