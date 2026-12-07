@@ -19,9 +19,9 @@ export const featured: Featured[] = [
     subtitle: "Turning a document-intensive servicing process into an intelligent, repeatable workflow.",
     industry: "Private Lending",
     context:
-      "Servicing staff read every incoming email by hand, opened the attached loan documents, checked them against business requirements, keyed the key data points into systems and wrote each reply.",
+      "Servicing staff did not have enough time to read through loan documents and check them against business requirements for a particular workflow.",
     solution:
-      "I designed and built a multi-stage AI workflow: it ingests incoming email, classifies the attached documents, evaluates them against business rules, captures the extracted data in structured form, drafts the response and routes exceptions to a person for review.",
+      "Designed and built a multi-stage AI workflow: it ingests incoming email, classifies the attached documents, evaluates them against business rules, captures the extracted data in structured form, drafts the response and routes exceptions to a person for review.",
     value:
       "Designed to increase servicing capacity without proportionally increasing manual document review.",
     tags: ["Applied AI", "Document Intelligence", "Workflow Automation", "Human-in-the-Loop"],
@@ -33,7 +33,7 @@ export const featured: Featured[] = [
     context:
       "Critical reporting depended on fragmented sources and legacy logic, departments defined the same metrics differently, and leadership could not see how key numbers were produced.",
     solution:
-      "I ran discovery across departments, assessed data maturity, standardized business definitions with stakeholders and planned the enterprise data architecture and strategic reporting that will replace the legacy logic.",
+      "Ran discovery across departments, assessed data maturity, standardized business definitions with stakeholders and planned the enterprise data architecture and strategic reporting that will replace the legacy logic.",
     value:
       "Establishing the data foundation needed for reliable enterprise reporting, automation, and AI adoption.",
     tags: ["Data Strategy", "Data Architecture", "Governance", "Strategic Leadership"],
@@ -45,7 +45,7 @@ export const featured: Featured[] = [
     context:
       "Advertising, website, CRM and loan origination data sat in separate platforms, so no one could trace which marketing activity led to applications and funded loans.",
     solution:
-      "I designed a unified data foundation that connects advertising platforms, website analytics, the CRM and operational loan origination data, resolving customer identities across systems so marketing activity can be followed through to downstream outcomes.",
+      "Designed a unified data foundation that connects advertising platforms, website analytics, the CRM and operational loan origination data, resolving customer identities across systems so marketing activity can be followed through to downstream outcomes.",
     value:
       "Designed to connect advertising spend to customer acquisition and downstream business outcomes.",
     tags: ["Marketing Attribution", "Identity Resolution", "Data Engineering", "Cross-System Integration"],
@@ -58,7 +58,7 @@ export const featured: Featured[] = [
     context:
       "Leadership needed to know which borrower and loan characteristics were associated with delinquency, and how strongly, before using them in lending decisions.",
     solution:
-      "I ran statistical analysis of borrower credit scores, leverage, loan terms and delinquency outcomes, quantified which factors were significant risk drivers and translated the results into recommendations for the business.",
+      "Ran statistical analysis of borrower credit scores, leverage, loan terms and delinquency outcomes, quantified which factors were significant risk drivers and translated the results into recommendations for the business.",
     value:
       "Identify which loan and borrower characteristics should receive greater attention in underwriting and portfolio monitoring.",
     tags: ["Predictive Analytics", "Statistical Modeling", "Credit Risk", "Decision Intelligence"],
@@ -70,7 +70,7 @@ export const featured: Featured[] = [
     context:
       "Teams reported performance with inconsistent metric definitions and manual, disconnected processes, so leadership meetings were spent reconciling competing numbers.",
     solution:
-      "I centralized KPI definitions with business stakeholders, engineered historical metric snapshots and automated reporting, built operational dashboards and presented the results and recommendations to leadership.",
+      "Centralized KPI definitions with business stakeholders, engineered historical metric snapshots and automated reporting, built operational dashboards and presented the results and recommendations to leadership.",
     value:
       "Give leadership a consistent view of business performance without repeatedly reconciling competing reports.",
     tags: ["Business Intelligence", "Metric Standardization", "Reporting Infrastructure", "Operational Analytics"],
@@ -98,7 +98,7 @@ export const collection: CollectionGroup[] = [
         context:
           "A real estate owner lacked a central, professional platform to showcase properties, capture leads and manage listings.",
         solution:
-          "I built a responsive property portfolio platform with a CMS, interactive maps, listing pages and lead capture, designed for the client to own and extend.",
+          "Built a responsive property portfolio platform with a CMS, interactive maps, listing pages and lead capture, designed for the client to own and extend.",
         link: { label: "View the live platform", href: "https://rent-quade-jet.vercel.app/" },
       },
     ],
@@ -112,7 +112,7 @@ export const collection: CollectionGroup[] = [
         context:
           "An outdated BI tool was hard to maintain at a fast-growing organization, and reports were scattered across departments.",
         solution:
-          "I led the data team through the migration, moving reporting infrastructure to a new tool and rolling out a standardized metric layer.",
+          "Led the data team through the migration, moving reporting infrastructure to a new tool and rolling out a standardized metric layer.",
         outcome: "One unified source of truth that executives could rely on.",
       },
       {
@@ -121,7 +121,7 @@ export const collection: CollectionGroup[] = [
         context:
           "Critical KPIs were calculated separately across dashboards and reports, creating inconsistent definitions and duplicated logic.",
         solution:
-          "I built a centralized metric layer and an automated pipeline that standardizes business logic and stores historical KPI snapshots.",
+          "Built a centralized metric layer and an automated pipeline that standardizes business logic and stores historical KPI snapshots.",
         outcome: "One governed source for business-critical metrics.",
       },
       {
@@ -130,7 +130,7 @@ export const collection: CollectionGroup[] = [
         context:
           "Customer data was fragmented across several third-party platforms, which made targeted campaigns slow to execute.",
         solution:
-          "I built an automated pipeline that ingests data from multiple APIs, standardizes it and delivers a unified, campaign-ready dataset.",
+          "Built an automated pipeline that ingests data from multiple APIs, standardizes it and delivers a unified, campaign-ready dataset.",
         outcome: "Consistent, data-driven targeting from a single dataset.",
       },
     ],
@@ -144,7 +144,7 @@ export const collection: CollectionGroup[] = [
         context:
           "A regional bank's product team needed to understand how customer behavior varied across regions before a pricing change.",
         solution:
-          "I built a clustering model on behavioral data and pricing elasticity that segmented customers into distinct cohorts.",
+          "Built a clustering model on behavioral data and pricing elasticity that segmented customers into distinct cohorts.",
         outcome: "Six customer groups identified, enabling targeted pricing instead of one broad change.",
       },
       {
@@ -152,7 +152,7 @@ export const collection: CollectionGroup[] = [
         title: "Lead Generation Engine",
         context: "An organization searched for leads by hand across fragmented sources and lost hours every week.",
         solution:
-          "I built a pipeline that aggregates lead data, enriches eligibility and scores relevance with embeddings and LLM classification.",
+          "Built a pipeline that aggregates lead data, enriches eligibility and scores relevance with embeddings and LLM classification.",
         outcome: "About 25 high-fit opportunities surfaced each week from 1,800 active leads.",
       },
       {
@@ -161,7 +161,7 @@ export const collection: CollectionGroup[] = [
         context:
           "A regional bank built and refreshed a marketing campaign by hand, which limited targeting precision and slowed iteration.",
         solution:
-          "I built an automated campaign system that refreshes every six weeks, using predictive segmentation to update targeting and offers.",
+          "Built an automated campaign system that refreshes every six weeks, using predictive segmentation to update targeting and offers.",
         outcome: "A self-refreshing campaign aimed at high-propensity customers.",
       },
     ],
