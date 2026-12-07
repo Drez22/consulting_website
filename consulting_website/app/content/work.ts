@@ -19,11 +19,11 @@ export const featured: Featured[] = [
     subtitle: "Turning a document-intensive servicing process into an intelligent, repeatable workflow.",
     industry: "Private Lending",
     context:
-      "Servicing employees manually reviewed incoming loan documents, extracted critical information, evaluated findings against business requirements, and prepared responses.",
+      "Servicing staff read every incoming email by hand, opened the attached loan documents, checked them against business requirements, keyed the key data points into systems and wrote each reply.",
     solution:
-      "I designed and built a multi-stage AI workflow that processes incoming documents, extracts structured information, evaluates findings, generates responses, and routes exceptions for human review.",
+      "I designed and built a multi-stage AI workflow: it ingests incoming email, classifies the attached documents, evaluates them against business rules, captures the extracted data in structured form, drafts the response and routes exceptions to a person for review.",
     value:
-      "Designed to reduce manual processing, improve evaluation consistency, increase servicing capacity, and establish a structured audit trail.",
+      "Designed to increase servicing capacity without proportionally increasing manual document review.",
     tags: ["Applied AI", "Document Intelligence", "Workflow Automation", "Human-in-the-Loop"],
   },
   {
@@ -31,10 +31,11 @@ export const featured: Featured[] = [
     title: "Enterprise Data Modernization",
     subtitle: "Building the foundation for a scalable, trustworthy enterprise data ecosystem.",
     context:
-      "Critical reporting depended on fragmented data sources, legacy reporting logic, and inconsistent definitions. Leadership lacked visibility into how key business metrics were produced.",
+      "Critical reporting depended on fragmented sources and legacy logic, departments defined the same metrics differently, and leadership could not see how key numbers were produced.",
     solution:
-      "I assessed existing reporting logic, validated business definitions with stakeholders, and designed a path toward centralized data architecture, standardized metrics, and clearly defined data ownership.",
-    value: "A foundation for trustworthy reporting, stronger data governance, scalable analytics, and future AI adoption.",
+      "I ran discovery across departments, assessed data maturity, standardized business definitions with stakeholders and planned the enterprise data architecture and strategic reporting that will replace the legacy logic.",
+    value:
+      "Establishing the data foundation needed for reliable enterprise reporting, automation, and AI adoption.",
     tags: ["Data Strategy", "Data Architecture", "Governance", "Strategic Leadership"],
   },
   {
@@ -42,11 +43,11 @@ export const featured: Featured[] = [
     title: "Marketing Attribution & Data Foundation",
     subtitle: "Connecting marketing investment to measurable business outcomes.",
     context:
-      "Marketing, customer, and transaction data lived across disconnected platforms, making it difficult to determine which marketing activities contributed to business outcomes.",
+      "Advertising, website, CRM and loan origination data sat in separate platforms, so no one could trace which marketing activity led to applications and funded loans.",
     solution:
-      "I designed a unified data foundation to integrate advertising, website, CRM, and operational data, resolve customer identities across systems, and connect marketing activity to downstream outcomes.",
+      "I designed a unified data foundation that connects advertising platforms, website analytics, the CRM and operational loan origination data, resolving customer identities across systems so marketing activity can be followed through to downstream outcomes.",
     value:
-      "Designed to provide greater visibility into marketing effectiveness, customer acquisition, and return on marketing investment.",
+      "Designed to connect advertising spend to customer acquisition and downstream business outcomes.",
     tags: ["Marketing Attribution", "Identity Resolution", "Data Engineering", "Cross-System Integration"],
   },
   {
@@ -55,10 +56,11 @@ export const featured: Featured[] = [
     subtitle: "Understanding the factors contributing to lending portfolio risk.",
     industry: "Private Lending",
     context:
-      "Leadership needed to understand which borrower, loan, and portfolio characteristics contributed to delinquency and how those relationships could inform lending decisions.",
+      "Leadership needed to know which borrower and loan characteristics were associated with delinquency, and how strongly, before using them in lending decisions.",
     solution:
-      "I developed statistical and predictive analyses to quantify the relationship between loan characteristics and delinquency, identify significant risk drivers, and translate the findings into actionable business insights.",
-    value: "A more informed foundation for credit decisions, portfolio monitoring, and risk management.",
+      "I ran statistical analysis of borrower credit scores, leverage, loan terms and delinquency outcomes, quantified which factors were significant risk drivers and translated the results into recommendations for the business.",
+    value:
+      "Identify which loan and borrower characteristics should receive greater attention in underwriting and portfolio monitoring.",
     tags: ["Predictive Analytics", "Statistical Modeling", "Credit Risk", "Decision Intelligence"],
   },
   {
@@ -66,11 +68,11 @@ export const featured: Featured[] = [
     title: "Enterprise Performance Reporting",
     subtitle: "Turning fragmented business metrics into actionable operational intelligence.",
     context:
-      "Teams reported business performance using inconsistent metric definitions and disconnected reporting processes, making it difficult for leadership to confidently evaluate results.",
+      "Teams reported performance with inconsistent metric definitions and manual, disconnected processes, so leadership meetings were spent reconciling competing numbers.",
     solution:
-      "I partnered with business stakeholders to standardize metric definitions, engineer reporting infrastructure, build performance dashboards, and translate results into leadership-level recommendations.",
+      "I centralized KPI definitions with business stakeholders, engineered historical metric snapshots and automated reporting, built operational dashboards and presented the results and recommendations to leadership.",
     value:
-      "More consistent performance measurement, clearer operational visibility, and less time spent reconciling competing numbers.",
+      "Give leadership a consistent view of business performance without repeatedly reconciling competing reports.",
     tags: ["Business Intelligence", "Metric Standardization", "Reporting Infrastructure", "Operational Analytics"],
   },
 ];

@@ -49,8 +49,8 @@ export default function WorkPage() {
                 Financial Decision Intelligence Platform
               </h2>
               <p className="lede mt-6 muted max-w-2xl">
-                A custom financial decision-support platform that helps a private lender evaluate distressed asset
-                resolution strategies using a consistent, repeatable financial framework.
+                I designed and engineered a custom financial platform that enables a private lender to compare distressed
+                asset resolution strategies, evaluate projected financial outcomes, and make more informed decisions.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <span className="btn btn-primary">
@@ -110,7 +110,7 @@ export default function WorkPage() {
                     <p className="eyebrow">Business value</p>
                     <p className="mt-2 font-semibold text-pretty">{f.value}</p>
                   </div>
-                  <p className="mt-8 font-mono text-[0.6875rem] uppercase tracking-[0.12em] opacity-60">{f.tags.join(" / ")}</p>
+                  <p className="mt-8 font-mono text-xs uppercase tracking-[0.1em] opacity-75">{f.tags.join(" / ")}</p>
                 </div>
               </article>
             ))}
@@ -134,9 +134,9 @@ export default function WorkPage() {
             </p>
           </div>
           <div className="border-t border-ink/15">
-            {collection.map((group, gi) => (
-              <details key={group.practice} open={gi === 0} className="group/practice border-b border-ink/15">
-                <summary className="flex cursor-pointer list-none items-center gap-4 py-6 md:py-7 [&::-webkit-details-marker]:hidden">
+            {collection.map((group) => (
+              <details key={group.practice} open={group.practice === "Data Engineering & Architecture"} className="group/practice border-b border-ink/15">
+                <summary className="flex cursor-pointer list-none items-center gap-4 py-6 md:py-7 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand [&::-webkit-details-marker]:hidden [&:hover_.h3]:opacity-80">
                   <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-brand" />
                   <span className="h3 flex-1">{group.practice}</span>
                   <span className="font-mono text-xs uppercase tracking-[0.12em] opacity-70">
