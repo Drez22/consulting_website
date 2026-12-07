@@ -25,27 +25,50 @@ export default function AboutPage() {
         <div className="wrap pt-16 pb-20 md:pt-24 md:pb-28 grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7 lg:order-2 lg:col-start-6">
             <p className="eyebrow">About</p>
-            <h1 className="display mt-6">You work directly with me.</h1>
+            <h1 className="display mt-6">Tell me your business problems!</h1>
             <div className="lede mt-8 grid gap-5 max-w-2xl">
               <p>
-                I am Drezdan Dale, and Drezdan Analytics is my founder-led data, AI and technology consultancy. I take
-                business problems from the first conversation through enterprise deployment, and I stay accountable for
-                the result.
+                I&apos;m Drezdan Dale, and I genuinely love listening to people talk about their business problems and
+                figuring out how to solve them with technology. Seriously, it&apos;s like chess to me!
               </p>
               <p className="muted">
-                I started as a data analyst intern at a private lender, and within months I was the only data person in the
-                company. I built most of the reporting logic its underwriting, sales and servicing teams relied on, then
-                rebuilt that foundation in a new warehouse and BI tool with business leaders signing off on every
-                definition.
+                In 2026, I founded Drezdan Analytics, a founder-led data, AI, and technology consultancy, to do exactly
+                that. I wanted to work with businesses that need someone who understands both the problem and the build,
+                from the first conversation through implementation.
+              </p>
+            </div>
+            <h2 className="h3 mt-14">How did I get here?</h2>
+            <div className="lede mt-6 grid gap-5 max-w-2xl">
+              <p className="muted">
+                I started as a data analyst intern at a private lender, and within months, I was the only data person in
+                the company. I built much of the reporting logic its underwriting, sales, and servicing teams relied on,
+                then helped rebuild that foundation in a new data warehouse and BI platform, working directly with
+                business leaders to validate the definitions behind their metrics.
               </p>
               <p className="muted">
-                At Huntington Bank I worked on deposit and digital products: sizing campaigns, supporting a large account
-                migration framework and owning the metrics behind a digital product launch, presented to leadership every
-                week. In 2026 I started Drezdan Analytics to do that work end to end, for businesses that need someone who
-                understands both the problem and the build.
+                At Huntington Bank, I worked across deposit and digital products, sizing marketing campaigns, supporting a
+                large account migration initiative, and owning the performance metrics behind a digital product launch
+                that I presented to leadership each week.
               </p>
               <p className="muted">
-                When a project needs specialized support, I tell you who is involved and why before they start.
+                These experiences taught me that the most interesting challenges rarely begin with technology. They
+                begin with people, processes, and business problems that technology can help solve.
+              </p>
+            </div>
+            <h2 className="h3 mt-14">What I believe</h2>
+            <div className="lede mt-6 grid gap-5 max-w-2xl">
+              <p>I believe the best solutions start with listening.</p>
+              <p className="muted">
+                Before recommending a tool, building a model, or writing a line of code, I want to understand your
+                business, your people, and what you&apos;re trying to accomplish.
+              </p>
+              <p className="muted">
+                I believe in leading with humility, approaching problems with curiosity, and being transparent throughout
+                the process. I don&apos;t pretend to have every answer, but I genuinely enjoy the process of finding them.
+              </p>
+              <p className="muted">
+                When you work with Drezdan Analytics, you work directly with me. I&apos;m invested in understanding your
+                business and building solutions that make a meaningful difference.
               </p>
             </div>
           </div>
