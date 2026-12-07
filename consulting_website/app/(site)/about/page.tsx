@@ -44,7 +44,7 @@ export default function AboutPage() {
             <div className="lede mt-8 grid gap-5 max-w-2xl">
               <p>
                 I&apos;m Drezdan Dale, and I genuinely love listening to people talk about their business problems and
-                figuring out how to solve them with technology. Seriously, it&apos;s like chess to me!
+                figuring out how to solve them with technology. It&apos;s like chess to me!
               </p>
               <p className="muted">
                 In 2026, I founded Drezdan Analytics, a data, AI, and technology consultancy, to do exactly
