@@ -17,18 +17,28 @@ const career = [
 ];
 
 const education = [
-  { label: "Education", what: "John Carroll University" },
-  { label: "Masters", what: "YouTube & pursuit of self-learning" },
+  { label: "Education", what: "B.S. in Data Science, John Carroll University" },
+  { label: "Ongoing Education", what: "YouTube, relentless curiosity, and the pursuit of self-learning." },
 ];
 
-const clients = ["Private lenders", "Banks", "Go-to-market teams", "Legal services and litigation support"];
+const philosophy = ["Lead with humility.", "Listen with empathy.", "Execute with intention."];
+
+const industries = ["Private Lending", "Banking & Financial Services", "Legal Services & Litigation Support"];
+
+const functions = [
+  "Executive Leadership",
+  "Operations & Servicing",
+  "Sales & Marketing",
+  "Data & Technology",
+  "Credit & Risk",
+];
 
 export default function AboutPage() {
   return (
     <>
       <section className="surface-ivory">
-        <div className="wrap pt-16 pb-20 md:pt-24 md:pb-28 grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7 lg:order-2 lg:col-start-6">
+        <div className="wrap pt-16 pb-20 md:pt-24 md:pb-28 grid gap-12 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0">
+          <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">
             <p className="eyebrow">About</p>
             <h1 className="display mt-6">Tell me your business problems!</h1>
             <div className="lede mt-8 grid gap-5 max-w-2xl">
@@ -37,7 +47,7 @@ export default function AboutPage() {
                 figuring out how to solve them with technology. Seriously, it&apos;s like chess to me!
               </p>
               <p className="muted">
-                In 2026, I founded Drezdan Analytics, a founder-led data, AI, and technology consultancy, to do exactly
+                In 2026, I founded Drezdan Analytics, a data, AI, and technology consultancy, to do exactly
                 that. I wanted to work with businesses that need someone who understands both the problem and the build,
                 from the first conversation through implementation.
               </p>
@@ -77,7 +87,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="lg:col-span-4 lg:order-1">
+          <div className="lg:col-span-4 lg:col-start-1 lg:row-start-1">
             <Image
               src="/drez-headshot.jpg"
               alt="Drezdan Dale"
@@ -88,7 +98,8 @@ export default function AboutPage() {
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 100vw"
               className="w-full max-w-md h-auto"
             />
-            <dl className="mt-8 border-t border-ink/15">
+            <p className="eyebrow mt-12">Career Journey</p>
+            <dl className="mt-4 border-t border-ink/15">
               {career.map((c) => (
                 <div key={c.what} className="flex gap-6 border-b border-ink/15 py-3">
                   <dt className="font-mono text-sm opacity-70 w-12 shrink-0">{c.when}</dt>
@@ -96,33 +107,62 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
-            <dl className="mt-8 grid gap-2">
+            <dl className="mt-10 grid gap-6">
               {education.map((e) => (
                 <div key={e.label}>
-                  <dt className="inline font-semibold">{e.label}: </dt>
-                  <dd className="inline">{e.what}</dd>
+                  <dt className="eyebrow">{e.label}</dt>
+                  <dd className="mt-2">{e.what}</dd>
                 </div>
               ))}
             </dl>
+          </div>
+          <div className="lg:col-span-4 lg:col-start-1 lg:row-start-2 lg:pt-24 pb-4">
+            <span aria-hidden="true" className="block h-1 w-12 bg-brand mb-6" />
+            <p className="eyebrow">My Philosophy</p>
+            <p className="mt-5 text-[clamp(1.75rem,1.3rem+1.1vw,2.25rem)] font-bold leading-[1.15] tracking-[-0.03em]">
+              {philosophy.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </p>
           </div>
         </div>
       </section>
 
       <section className="surface-ivory border-t border-ink/10" aria-labelledby="clients-title">
-        <div className="wrap py-16 md:py-20 grid gap-8 lg:grid-cols-12 lg:gap-8 items-baseline">
-          <h2 id="clients-title" className="lg:col-span-4 eyebrow !opacity-100">
-            Who I work with
-          </h2>
-          <ul className="lg:col-span-8 flex flex-wrap gap-x-10 gap-y-3 text-[clamp(1.25rem,1.1rem+0.8vw,1.75rem)] font-semibold tracking-[-0.02em]">
-            {clients.map((c) => (
-              <li key={c}>{c}</li>
+        <div className="wrap py-16 md:py-24 grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">Who I work with</p>
+            <h2 id="clients-title" className="h2 mt-5">
+              Across industries. Across business functions.
+            </h2>
+            <p className="lede muted mt-6 max-w-md">
+              Different industries. Different challenges. The same curiosity about how businesses can operate better.
+            </p>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7 grid gap-12 sm:grid-cols-2 sm:gap-8 content-start">
+            {[
+              { label: "Industries", items: industries },
+              { label: "Business Functions", items: functions },
+            ].map((group) => (
+              <div key={group.label}>
+                <h3 className="eyebrow">{group.label}</h3>
+                <ul className="mt-4 border-t border-ink/15">
+                  {group.items.map((item) => (
+                    <li key={item} className="border-b border-ink/15 py-3 text-lg font-semibold tracking-[-0.01em]">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
       <section className="surface-ink" aria-labelledby="principles-title">
-        <div className="wrap section">
+        <div className="wrap section !pb-12 md:!pb-16">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-8 mb-14 md:mb-20">
             <div className="lg:col-span-6">
               <p className="eyebrow">Operating principles</p>
@@ -150,7 +190,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ClosingCta />
+      <ClosingCta
+        title="Enough about me. Tell me about you."
+        body="I'd love to hear about your business, the challenges you're facing, and what you're working toward. We can figure out the technology together."
+      />
     </>
   );
 }
