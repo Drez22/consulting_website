@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { track } from "../lib/analytics";
 import Arrow from "./Arrow";
 
 /*
@@ -40,6 +41,8 @@ export default function ContactForm({ email }: { email: string }) {
     const subject = `${topicLabel}${company ? ` / ${company}` : ""}`;
     const body = [message, "", `${name}${company ? `, ${company}` : ""}`].join("\n");
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // Topic only: never send what the visitor typed to analytics.
+    track("contact_form_submit", { topic });
     setSent(true);
   };
 

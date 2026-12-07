@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import Link from "next/link";
 import Arrow from "../../components/Arrow";
 import SectionHead from "../../components/SectionHead";
 import { site } from "../../content/site";
 import { formatEventDate, getVisibleEvents, isUpcoming, type EventItem } from "../../events/data";
 
-export const metadata: Metadata = {
-  title: "Insights & Speaking",
-  description:
-    "Practical perspectives on data, AI and technology, drawn from hands-on work with businesses. Speaking engagements and presentation slides.",
-};
+export const metadata: Metadata = pageMetadata("insights");
 
 // Re-render hourly so an event moves from Upcoming to Past on its own.
 export const revalidate = 3600;

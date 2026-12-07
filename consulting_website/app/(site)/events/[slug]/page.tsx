@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { buildMetadata } from "../../../lib/metadata";
 import Arrow from "../../../components/Arrow";
 import SlideDeck from "../../../events/components/SlideDeck";
 import { formatEventDate, getEvent, getVisibleEvents } from "../../../events/data";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const event = getEvent(slug);
   if (!event) return {};
-  return { title: event.title, description: event.summary };
+  return buildMetadata({ path: `/events/${event.slug}`, title: event.title, description: event.summary });
 }
 
 export default async function EventPage({ params }: { params: Promise<{ slug: string }> }) {

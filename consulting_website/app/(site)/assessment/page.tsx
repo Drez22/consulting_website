@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import Arrow from "../../components/Arrow";
 import AssessmentDiagram from "../../components/AssessmentDiagram";
 import SectionHead from "../../components/SectionHead";
 import { site } from "../../content/site";
 
-export const metadata: Metadata = {
-  title: "Data & AI Readiness Assessment",
-  description:
-    "A fixed-scope, three-week diagnostic of how information moves through your business, where it breaks down and what to build first.",
-};
+export const metadata: Metadata = pageMetadata("assessment");
 
 const symptoms = [
   "Reports do not reconcile.",

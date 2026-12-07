@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import ContactForm from "../../components/ContactForm";
 import { site } from "../../content/site";
 import Arrow from "../../components/Arrow";
 
-export const metadata: Metadata = {
-  title: "Let's Talk",
-  description: "Start a conversation about a business problem, an assessment or a speaking engagement.",
-};
+export const metadata: Metadata = pageMetadata("contact");
 
 export default function ContactPage() {
   return (

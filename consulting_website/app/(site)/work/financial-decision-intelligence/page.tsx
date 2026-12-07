@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../../lib/metadata";
 import { CaseCapabilities, CaseDisclosure, CaseHero, CaseNarrative, CaseSectionHead, CaseStats } from "../../../components/CaseStudy";
 import ClosingCta from "../../../components/ClosingCta";
 import NpvDemo from "../../../components/NpvDemo";
 
-export const metadata: Metadata = {
-  title: "Financial Decision Intelligence Platform",
-  description:
-    "Case study: a financial decision-support platform that evaluates 28 comparable scenarios per asset for a private lender's distressed asset resolution strategies.",
-};
+export const metadata: Metadata = pageMetadata("fdi");
 
 const tags = ["Business Strategy", "Financial Modeling", "Data Engineering", "Software Engineering", "Cloud Architecture", "Data Governance"];
 
@@ -71,7 +68,7 @@ export default function CaseStudy() {
       <CaseNarrative items={narrative} />
 
       {/* Interactive demonstration */}
-      <section id="demo" className="surface-ink scroll-mt-16" aria-labelledby="demo-title">
+      <section id="demo" className="surface-ink scroll-mt-16" aria-labelledby="demo-title" data-analytics-demo="npv-scenario-explorer">
         <div className="wrap section">
           <CaseSectionHead eyebrow="Interactive demonstration" title="One asset. Multiple strategies. A consistent basis for comparison." id="demo-title">
             <p className="muted">
