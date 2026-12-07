@@ -380,3 +380,8 @@ body {
     transform: translate(var(--dx, 0px), var(--dy, 0px));
   }
 }
+
+/* A button drawn inside a larger link (the Selected Work flagship band). */
+.group:hover .btn .arrow {
+  transform: translateX(3px);
+}

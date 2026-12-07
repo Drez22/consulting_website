@@ -2,50 +2,115 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Arrow from "../../components/Arrow";
 import ClosingCta from "../../components/ClosingCta";
-import SectionHead from "../../components/SectionHead";
+import OpenOnHash from "../../components/OpenOnHash";
 import { collection, featured } from "../../content/work";
 
 export const metadata: Metadata = {
   title: "Selected Work",
   description:
-    "Case studies in decision intelligence, applied AI, data engineering and custom enterprise applications. Clients are anonymized.",
+    "Enterprise engagements in decision intelligence, applied AI, data engineering and custom applications: the business problem, the solution and the value. Clients are anonymized.",
 };
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function WorkPage() {
   return (
     <>
-      {/* Featured enterprise work */}
+      <OpenOnHash />
+
+      {/* 1 Introduction: compact, so the work starts above the fold */}
+      <section className="surface-ivory">
+        <div className="wrap pt-14 pb-14 md:pt-20 md:pb-16 grid gap-8 lg:grid-cols-12 lg:gap-8 lg:items-end">
+          <div className="lg:col-span-6">
+            <p className="eyebrow">Selected Work</p>
+            <h1 className="h2 mt-5">Business problems. Real solutions.</h1>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <p className="lede muted">
+              Every engagement starts with a business problem, not a technology. Explore how I&apos;ve helped
+              organizations modernize their data, apply AI, and engineer solutions to complex operational and strategic
+              challenges.
+            </p>
+            <p className="mt-4 text-sm muted">Client names and proprietary details have been withheld where appropriate.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 2 Flagship teaser: the whole band is the link */}
+      <section className="surface-ink" aria-labelledby="flagship-title">
+        <Link
+          href="/work/financial-decision-intelligence"
+          className="group block transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-ink)_94%,var(--color-brand))] focus-visible:outline-offset-[-6px]"
+        >
+          <div className="wrap py-16 md:py-24 grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">Flagship case study / Private lending</p>
+              <h2 id="flagship-title" className="h2 mt-5 decoration-brand decoration-2 underline-offset-[6px] group-hover:underline">
+                Financial Decision Intelligence Platform
+              </h2>
+              <p className="lede mt-6 muted max-w-2xl">
+                A custom financial decision-support platform that helps a private lender evaluate distressed asset
+                resolution strategies using a consistent, repeatable financial framework.
+              </p>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <span className="btn btn-primary">
+                  Explore the Case Study <Arrow />
+                </span>
+                <span className="text-sm muted max-w-xs">Includes an interactive scenario explorer and enterprise architecture overview.</span>
+              </div>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-9 border-l-2 border-brand pl-6">
+              <p className="font-bold leading-none tracking-[-0.06em] text-[clamp(6rem,4rem+8vw,10rem)] text-brand">28</p>
+              <p className="mt-3 font-semibold">Comparable financial scenarios per asset</p>
+              <p className="mt-2 text-sm muted">
+                Monthly cash flow, net present value, and profitability modeled across alternative resolution strategies.
+              </p>
+            </div>
+          </div>
+        </Link>
+      </section>
+
+      {/* 3 Featured engagements */}
       <section className="surface-ivory" aria-labelledby="featured-title">
-        <div className="wrap pt-16 pb-20 md:pt-24 md:pb-32">
+        <div className="wrap section">
           <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:gap-8 lg:items-end">
             <div className="lg:col-span-6">
-              <p className="eyebrow">Featured</p>
-              <h1 id="featured-title" className="h2 mt-5">
-                Enterprise work
-              </h1>
+              <p className="eyebrow">Featured engagements</p>
+              <h2 id="featured-title" className="h2 mt-5">
+                Enterprise work.
+              </h2>
             </div>
             <p className="lede muted lg:col-span-5 lg:col-start-8">
-              Each project starts with a business problem. Here is what I built and what changed. Client names are withheld.
+              Selected examples of business strategy translated into data, AI, and technology solutions.
             </p>
           </div>
           <div className="border-t border-ink/15">
             {featured.map((f, i) => (
-              <article key={f.id} id={f.id} className="scroll-mt-24 grid gap-6 lg:grid-cols-12 lg:gap-8 border-b border-ink/15 py-10 md:py-12 reveal">
+              <article key={f.id} id={f.id} className="scroll-mt-24 grid gap-8 lg:grid-cols-12 lg:gap-8 border-b border-ink/15 py-12 md:py-14 reveal">
                 <div className="lg:col-span-4">
-                  <p className="font-mono text-xs opacity-70">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] opacity-70">
+                    {pad(i + 1)}
+                    {f.industry && <span> / {f.industry}</span>}
+                  </p>
                   <h3 className="h3 mt-3">{f.title}</h3>
-                  <p className="mt-3 text-sm muted">{f.summary}</p>
+                  <p className="mt-4 text-[1.0625rem] leading-snug font-medium text-pretty">{f.subtitle}</p>
                 </div>
-                <div className="lg:col-span-7 lg:col-start-6 grid gap-6 md:grid-cols-2 md:gap-8">
-                  <div>
-                    <p className="eyebrow">Context</p>
-                    <p className="mt-2">{f.challenge}</p>
+                <div className="lg:col-span-7 lg:col-start-6">
+                  <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+                    <div>
+                      <p className="eyebrow">Context</p>
+                      <p className="mt-2 muted">{f.context}</p>
+                    </div>
+                    <div>
+                      <p className="eyebrow">Solution</p>
+                      <p className="mt-2">{f.solution}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="eyebrow">Solution</p>
-                    <p className="mt-2">{f.built}</p>
+                  <div className="mt-8 border-l-2 border-brand pl-5">
+                    <p className="eyebrow">Business value</p>
+                    <p className="mt-2 font-semibold text-pretty">{f.value}</p>
                   </div>
-                  <p className="md:col-span-2 font-mono text-xs uppercase tracking-[0.1em] opacity-70">{f.tags.join(" / ")}</p>
+                  <p className="mt-8 font-mono text-[0.6875rem] uppercase tracking-[0.12em] opacity-60">{f.tags.join(" / ")}</p>
                 </div>
               </article>
             ))}
@@ -53,51 +118,40 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* Flagship */}
-      <section className="surface-ink" aria-labelledby="flagship-title">
-        <Link href="/work/financial-decision-intelligence" className="group block">
-          <div className="wrap py-20 md:py-28 grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
-            <div className="lg:col-span-7">
-              <p className="eyebrow">Flagship / Custom Enterprise Solutions</p>
-              <h2 id="flagship-title" className="h2 mt-5 group-hover:underline decoration-brand decoration-2 underline-offset-[6px]">
-                Financial Decision Intelligence Platform
-              </h2>
-              <p className="lede mt-6 muted max-w-2xl">
-                From unstructured, judgment-led evaluation to a defined, repeatable, data-driven decision-making framework
-                for a private lender&apos;s distressed assets.
-              </p>
-              <p className="mt-10 inline-flex items-center gap-2 font-semibold">
-                Read the case study <Arrow />
-              </p>
-            </div>
-            <div className="lg:col-span-4 lg:col-start-9 border-l-2 border-brand pl-6">
-              <p className="font-bold leading-none tracking-[-0.06em] text-[clamp(6rem,4rem+8vw,10rem)]">28</p>
-              <p className="mt-3 font-semibold">financial scenarios per asset</p>
-              <p className="mt-1 text-sm muted">Monthly cash flow, NPV and profitability for each</p>
-            </div>
-          </div>
-        </Link>
-      </section>
-
-      {/* Curated collection */}
-      <section className="surface-ivory" aria-labelledby="collection-title">
+      {/* 4 Additional work, grouped by practice */}
+      <section className="surface-ivory border-t border-ink/10" aria-labelledby="collection-title">
         <div className="wrap section">
-          <SectionHead
-            id="collection-title"
-            eyebrow="Collection"
-            title="More work, by practice"
-            lede="A curated index of earlier projects. Each one follows the same thread: a business problem, a system, an outcome."
-            className="mb-16"
-          />
-          <div className="grid gap-16">
-            {collection.map((group) => (
-              <div key={group.practice} className="grid gap-6 lg:grid-cols-12 lg:gap-8">
-                <h3 className="lg:col-span-3 eyebrow !opacity-100 pt-1">{group.practice}</h3>
-                <ul className="lg:col-span-9 border-t border-ink/15">
+          <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:gap-8 lg:items-end">
+            <div className="lg:col-span-6">
+              <p className="eyebrow">Additional experience</p>
+              <h2 id="collection-title" className="h2 mt-5">
+                Explore work by practice.
+              </h2>
+            </div>
+            <p className="lede muted lg:col-span-5 lg:col-start-8">
+              Additional examples of how I&apos;ve helped organizations solve complex problems across data, AI, and
+              technology.
+            </p>
+          </div>
+          <div className="border-t border-ink/15">
+            {collection.map((group, gi) => (
+              <details key={group.practice} open={gi === 0} className="group/practice border-b border-ink/15">
+                <summary className="flex cursor-pointer list-none items-center gap-4 py-6 md:py-7 [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 bg-brand" />
+                  <span className="h3 flex-1">{group.practice}</span>
+                  <span className="font-mono text-xs uppercase tracking-[0.12em] opacity-70">
+                    {group.items.length} {group.items.length === 1 ? "project" : "projects"}
+                  </span>
+                  <span aria-hidden="true" className="relative ml-2 h-4 w-4 shrink-0">
+                    <span className="absolute left-0 top-1/2 h-px w-4 bg-current" />
+                    <span className="absolute left-1/2 top-0 h-4 w-px bg-current transition-transform duration-200 group-open/practice:scale-y-0" />
+                  </span>
+                </summary>
+                <ul className="pb-6 lg:pl-[1.625rem]">
                   {group.items.map((item) => (
-                    <li key={item.id} id={item.id} className="scroll-mt-24 border-b border-ink/15 py-8 grid gap-4 md:grid-cols-9 md:gap-8">
-                      <h4 className="md:col-span-3 text-lg font-semibold tracking-[-0.01em]">{item.title}</h4>
-                      <div className="md:col-span-6 grid gap-3">
+                    <li key={item.id} id={item.id} className="scroll-mt-24 border-t border-ink/10 py-8 grid gap-4 md:grid-cols-12 md:gap-8">
+                      <h3 className="md:col-span-4 text-lg font-semibold tracking-[-0.01em]">{item.title}</h3>
+                      <div className="md:col-span-8 grid gap-3">
                         <p className="muted">{item.context}</p>
                         <p>{item.solution}</p>
                         {item.outcome && (
@@ -116,13 +170,16 @@ export default function WorkPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      <ClosingCta title="Have a problem like these?" />
+      <ClosingCta
+        title="What problem are you trying to solve?"
+        body="You don't need to have the technology figured out. Let's start with the business problem and determine what the right solution looks like."
+      />
     </>
   );
 }

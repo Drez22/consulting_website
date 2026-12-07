@@ -43,7 +43,7 @@ export const practices: Practice[] = [
     proof: { title: "Data Architecture & BI Modernization", href: "/work#data-architecture-bi-modernization" },
     work: [
       { title: "Data Architecture & BI Modernization", href: "/work#data-architecture-bi-modernization" },
-      { title: "Marketing Attribution Ecosystem", href: "/work#marketing-attribution-ecosystem" },
+      { title: "Marketing Attribution & Data Foundation", href: "/work#marketing-attribution-ecosystem" },
     ],
   },
   {
