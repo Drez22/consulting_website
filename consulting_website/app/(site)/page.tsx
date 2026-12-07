@@ -163,6 +163,7 @@ export default function Home() {
                 src={founderPhoto.src}
                 alt={founderPhoto.alt}
                 fill
+                quality={90}
                 sizes="(min-width: 1024px) 22rem, (min-width: 640px) 22rem, 100vw"
                 className="object-cover"
                 style={{ objectPosition: founderPhoto.position }}
