@@ -23,8 +23,8 @@ export const founderPhoto = {
 };
 
 export const nav = [
-  { label: "Capabilities", href: "/capabilities" },
   { label: "Selected Work", href: "/work" },
+  { label: "Capabilities", href: "/capabilities" },
   { label: "Assessment", href: "/assessment" },
   { label: "Insights", href: "/insights" },
   { label: "About", href: "/about" },
