@@ -35,7 +35,7 @@ export const featured: Featured[] = [
     solution:
       "Ran discovery across departments, assessed data maturity, standardized business definitions with stakeholders and planned the enterprise data architecture and strategic reporting that will replace the legacy logic.",
     value:
-      "Establishing the data foundation needed for reliable enterprise reporting, automation, and AI adoption.",
+      "Established the data foundation needed for reliable enterprise reporting, automation, and AI adoption.",
     tags: ["Data Strategy", "Data Architecture", "Governance", "Strategic Leadership"],
   },
   {
