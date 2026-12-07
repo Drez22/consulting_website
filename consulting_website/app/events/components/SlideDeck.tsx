@@ -125,10 +125,10 @@ export default function SlideDeck({ slides, title, mode = "embedded", fullHref, 
       onKeyDown={full ? undefined : onKey}
       aria-roledescription="slide deck"
       aria-label={title}
-      className={`deck-root flex flex-col ${full ? "min-h-dvh justify-center bg-slate-950 px-4 py-4" : "outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded-2xl"}`}
+      className={`deck-root flex flex-col ${full ? "min-h-dvh justify-center bg-ink px-4 py-4" : "outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded-2xl"}`}
     >
       <div
-        className="deck-stage @container relative mx-auto w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 text-white aspect-[4/5] sm:aspect-video select-none touch-pan-y"
+        className="deck-stage @container relative mx-auto w-full overflow-hidden rounded-2xl border border-slate-800 bg-ink text-white aspect-[4/5] sm:aspect-video select-none touch-pan-y"
         style={stageStyle}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}

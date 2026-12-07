@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const event = getEvent(slug);
   if (!event) return {};
-  return { title: `${event.title}: Slides — Drezdan Analytics LLC`, description: event.summary };
+  return { title: `${event.title}: Slides | Drezdan Analytics`, description: event.summary };
 }
 
 export default async function SlidesPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -21,7 +21,7 @@ export default async function SlidesPage({ params }: { params: Promise<{ slug: s
   if (!event) notFound();
 
   return (
-    <div className="min-h-dvh bg-slate-950 text-white font-sans">
+    <div className="min-h-dvh bg-ink text-white font-sans">
       <SlideDeck
         slides={event.slides}
         title={`${event.title} slides`}
