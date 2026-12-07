@@ -8,7 +8,7 @@ import { useId, useMemo, useState } from "react";
   platform compares resolution strategies, not client results.
 */
 
-const STRATEGIES = ["Loan modification", "Discounted payoff", "Note sale", "Foreclosure and REO sale"] as const;
+const STRATEGIES = ["Mod", "Payoff", "Sale", "Foreclosure"] as const;
 const CASES = ["Worst", "Base", "Best"] as const;
 type Strategy = (typeof STRATEGIES)[number];
 type Case = (typeof CASES)[number];
@@ -20,7 +20,7 @@ function flows(strategy: Strategy, c: Case): number[] {
   const k = CASES.indexOf(c); // 0 worst, 1 base, 2 best
   const cf = new Array(MONTHS + 1).fill(0);
   switch (strategy) {
-    case "Loan modification": {
+    case "Mod": {
       const pay = [6, 6.5, 7][k];
       const last = [14, MONTHS, MONTHS][k];
       for (let m = 3; m <= last; m++) cf[m] += pay;
@@ -31,15 +31,15 @@ function flows(strategy: Strategy, c: Case): number[] {
       cf[1] -= 6;
       break;
     }
-    case "Discounted payoff":
+    case "Payoff":
       cf[1] -= 10;
       cf[[6, 4, 3][k]] += [560, 650, 720][k];
       break;
-    case "Note sale":
+    case "Sale":
       cf[1] -= 6;
       cf[2] += [520, 590, 640][k];
       break;
-    case "Foreclosure and REO sale": {
+    case "Foreclosure": {
       const t = [30, 22, 16][k];
       for (let m = 1; m <= t; m++) cf[m] -= 8;
       cf[t] += [820, 880, 930][k];
@@ -69,7 +69,7 @@ function pathFor(series: number[]) {
 const fmt = (v: number) => `$${Math.round(v).toLocaleString("en-US")}k`;
 
 export default function NpvDemo() {
-  const [strategy, setStrategy] = useState<Strategy>("Discounted payoff");
+  const [strategy, setStrategy] = useState<Strategy>("Payoff");
   const [scenario, setScenario] = useState<Case>("Base");
   const id = useId();
 
