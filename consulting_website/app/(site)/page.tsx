@@ -38,6 +38,17 @@ export default function Home() {
                 Start with an Assessment
               </Link>
             </div>
+            <div className="mt-10 pt-6 border-t border-ivory/12 max-w-2xl">
+              <p className="eyebrow">Industry Expertise</p>
+              <ul className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm muted">
+                {["Private Lending", "Banking", "Financial Services", "Legal Services"].map((industry, i) => (
+                  <li key={industry} className="flex items-center gap-3">
+                    {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-brand" />}
+                    {industry}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
           <div className="lg:col-span-6 min-w-0">
             <HeroSystem />
