@@ -60,7 +60,7 @@ export const featured: Featured[] = [
     solution:
       "Ran statistical analysis of borrower credit scores, leverage, loan terms and delinquency outcomes, quantified which factors were significant risk drivers and translated the results into recommendations for the business.",
     value:
-      "Identify which loan and borrower characteristics should receive greater attention in underwriting and portfolio monitoring.",
+      "Identified which loan and borrower characteristics should receive greater attention in underwriting and portfolio monitoring.",
     tags: ["Predictive Analytics", "Statistical Modeling", "Credit Risk", "Decision Intelligence"],
   },
   {
@@ -72,7 +72,7 @@ export const featured: Featured[] = [
     solution:
       "Centralized KPI definitions with business stakeholders, engineered historical metric snapshots and automated reporting, built operational dashboards and presented the results and recommendations to leadership.",
     value:
-      "Give leadership a consistent view of business performance without repeatedly reconciling competing reports.",
+      "Gave leadership a consistent view of business performance without repeatedly reconciling competing reports.",
     tags: ["Business Intelligence", "Metric Standardization", "Reporting Infrastructure", "Operational Analytics"],
   },
 ];
