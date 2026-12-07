@@ -1,0 +1,645 @@
+# Drezdan Analytics: SEO and AEO Roadmap
+
+Status: **Audit and roadmap only. No production functionality has been changed.**
+Audit date: 2026-12-07, against `main` at `3d4045b` (PR #8 redesign) and the live site at https://www.drezdandale.com.
+
+---
+
+## 1. Executive summary
+
+The redesign gives the site a strong technical base for search and answer engines. Every page is statically prerendered by Next.js 16, all meaningful copy (including the animated lifecycle, practice illustrations and the NPV scenario explorer) is present in the initial HTML, headings are clean (one H1 per page), and Lighthouse scores 100 for accessibility and SEO with a performance score of 95 to 97.
+
+The gaps are in the layer that tells crawlers and answer engines *what* the site is and *how its pages relate*:
+
+1. **No robots.txt and no sitemap.** Both URLs return a 404 in production. Crawlers are allowed by default, but there is no sitemap to submit and no explicit policy for AI training crawlers.
+2. **No canonical URLs, and every page shares the homepage's Open Graph and Twitter title/description.** A shared case study link shows the homepage text.
+3. **No structured data.** Drezdan Analytics and Drezdan Dale are not described as entities anywhere in machine-readable form.
+4. **Thin topical surface.** There are 8 indexable pages. Only one case study has its own URL; five featured engagements live as anchors on `/work`. There are no industry pages and no articles yet, so there is little for an answer engine to cite for non-branded questions such as "who helps private lenders with servicing automation".
+5. **No measurement.** No analytics in the repo, and the contact form is a `mailto:` composer, so inquiries cannot be measured as conversions.
+
+Items 1 to 3 are quick, low-risk code changes that do not touch the design (Phases A and B). Item 4 is the real long-term lever and depends on Drezdan's own experience and writing (Phases C and D). Item 5 is mostly account setup plus a small amount of event code (Phase E).
+
+---
+
+## 2. What official documentation says (checked 2026-12-07)
+
+These facts shape the crawler and AEO recommendations. Sources are linked so they can be re-checked; crawler policies change often.
+
+| Provider | User agent | Purpose | Training? | robots.txt |
+|---|---|---|---|---|
+| Google | `Googlebot` | Google Search, including AI Overviews and AI Mode | n/a | Honored |
+| Google | `Google-Extended` (token, not a separate crawler) | Gemini model training and grounding outside Search | Yes | Honored. "Doesn't impact a site's inclusion in Google Search nor is it used as a ranking signal." |
+| Microsoft | `bingbot` | Bing index, which also grounds Copilot | n/a | Honored |
+| OpenAI | `OAI-SearchBot` | Surfaces sites in ChatGPT search answers | Not for training | Honored. Opted-out sites "will not be shown in ChatGPT search answers" |
+| OpenAI | `ChatGPT-User` | Fetches a page when a user asks | No | "robots.txt rules may not apply" (user-initiated) |
+| OpenAI | `GPTBot` | Foundation model training | Yes | Honored |
+| Anthropic | `Claude-SearchBot` | Indexing for Claude search results | Not described as training | Honored |
+| Anthropic | `Claude-User` | Fetches a page when a user asks | Not described as training | Honored per Anthropic |
+| Anthropic | `ClaudeBot` | Model training | Yes | Honored, supports `Crawl-delay` |
+| Perplexity | `PerplexityBot` | Perplexity search index | "Not used to crawl content for AI foundation models" | Honored |
+| Perplexity | `Perplexity-User` | Fetches a page when a user asks | No | "Generally ignores robots.txt rules" |
+
+Other points that matter:
+
+- **Google AI features need no special markup.** Google's AI features guidance says a page only needs to be indexed and eligible for a snippet; there is no need for llms.txt, AI-specific files, content chunking or special schema. Standard SEO and useful, original content are what count.
+- **Search Console "Search generative AI" control** (rolled out 2026) lets a site opt out of AI Overviews, AI Mode and Discover AI features. Inclusion is the default. Opting out removes all traffic and impressions from those features and does not affect training. Recommendation: leave it on the default (included).
+- **Search Console and Bing Webmaster Tools both now report AI visibility.** Google has a generative AI performance report; Bing's AI Performance report (public preview since February 2026, with Intents, Topics and Citation Share added in June 2026) shows citations in Copilot and Bing AI answers.
+- **Vercel firewall.** Both the Bot Protection and AI Bots managed rulesets are *off by default*, and verified bots (Googlebot, bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot and others) are excluded from bot challenges. The AI Bots ruleset, if ever set to **Deny**, would block search crawlers like OAI-SearchBot and PerplexityBot as well as training crawlers, so it should stay off or on **Log**.
+
+Sources: [OpenAI crawlers](https://developers.openai.com/api/docs/bots) · [Anthropic robots.txt controls](https://support.claude.com/en/articles/8896518-robots-txt-controls) · [Perplexity crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers.md) · [Google-Extended](https://developers.google.com/crawling/docs/google-extended) · [Google AI features and your website](https://developers.google.com/search/docs/appearance/ai-overviews) · [Search generative AI control](https://support.google.com/webmasters/answer/16908024) · [Bing AI Performance](https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare) · [Vercel bot management](https://vercel.com/docs/bot-management)
+
+---
+
+## 3. Current-state assessment
+
+### 3.1 Architecture at a glance
+
+- **Framework:** Next.js 16.1.6 App Router, React 19, Tailwind 4, TypeScript. App lives in `consulting_website/` inside the repo.
+- **Rendering:** Every route is statically prerendered at build time. `/insights` uses ISR (`revalidate = 3600`) so events move from Upcoming to Past. Client components (`"use client"`) are used only for interactivity; their initial state is server-rendered.
+- **Hosting:** Vercel. `drezdandale.com` redirects to `www.drezdandale.com` (confirmed live); `site.url` and `metadataBase` both use `https://www.drezdandale.com`.
+- **Content model:** TypeScript files in `app/content/*.ts` and `app/events/data.ts`. No CMS.
+- **Indexable routes (8 + 2 event routes):** `/`, `/about`, `/capabilities`, `/assessment`, `/work`, `/work/financial-decision-intelligence`, `/insights`, `/contact`, `/events/jcu-guest-talk-prod`, `/events/jcu-guest-talk-prod/slides`.
+- **Redirects (`next.config.ts`):** `/consulting` → `/`, `/projects` → `/work`, `/events` → `/insights#speaking`, all permanent. Trailing slashes 308 to the slashless URL.
+
+### 3.2 Initial HTML versus rendered DOM
+
+I built the site and fetched each route's raw server response with JavaScript disabled, then compared it with the hydrated page.
+
+| Component | Behavior | Text in initial HTML? |
+|---|---|---|
+| `HeroSystem` (canvas) | Decorative canvas, `aria-hidden` | Yes. H1, lede, CTAs and industry list are plain HTML beside it. |
+| `LifecycleTimeline` | Scroll-linked highlight | Yes. All 7 stages, titles and descriptions are rendered; JS only adds the highlight. |
+| `PracticeArt` (looping SVGs) | Plays in view, has Pause | Yes. Each SVG has a descriptive `aria-label`; practice text is HTML. |
+| `AssessmentDiagram` | Animated SVG | Yes, with a full `aria-label` describing the diagram. |
+| `NpvDemo` (case study) | Interactive selector and chart | Yes. Base-case values for all four strategies, the ranking, the axis caption and the "12 illustrative scenarios / production evaluates 28" note are in the HTML. Other cases need interaction, which is fine: they are synthetic illustrations, not core claims. |
+| `ScenarioChart` | Animated chart | Yes, `role="img"` with an `aria-label`. |
+| `.reveal` sections | CSS scroll-driven fade | Yes. Content is in the DOM; the animation only runs where `animation-timeline` is supported and motion is allowed. |
+
+**Conclusion (confirmed):** No meaningful business, service or case study content depends on JavaScript, interaction or animation completion. This is the most important AEO property and it already holds.
+
+### 3.3 Audit table
+
+Type: **Confirmed** = verified issue in code or production. **Opportunity** = improvement whose impact is likely but not guaranteed.
+
+| Assessment Area | Current State | Identified Gap | Recommendation | Priority | Type |
+|---|---|---|---|---|---|
+| Robots.txt | Returns 404 in production | No explicit crawler policy; training crawlers allowed by default; no `Sitemap:` line | Add `app/robots.ts` with explicit allow rules for search/retrieval bots, a decided policy for training bots, and the sitemap URL | High | Confirmed |
+| Sitemap | Returns 404 | Nothing to submit to Search Console or Bing; no lastmod signals | Add `app/sitemap.ts` generated from a single route registry (pages, case studies, events, future industries and insights) | High | Confirmed |
+| Canonical URLs | No `rel=canonical` on any page | Query-string variants (`/contact?topic=speaking`) and the apex host have no declared canonical | Set `alternates.canonical` per page via a shared metadata helper | High | Confirmed |
+| Open Graph / Twitter | Child pages inherit root `openGraph`; every page shares the homepage title and description; no `og:url` | Shared links to the case study, About or Assessment look like the homepage | Per-page `openGraph` and `twitter` title, description and `url` from the same helper | High | Confirmed |
+| Social image | One generated OG image for all pages | Case study and future pages cannot show their own title | Keep the root image; add `opengraph-image.tsx` per case study, industry and insight using the same template | Medium | Opportunity |
+| Titles and descriptions | Unique per page, written in brand voice | Several titles are short labels ("About", "Capabilities", "Let's Talk") that do not say what the page is about; slides page title repeats the brand twice | Descriptive titles (examples in 6.3); fix slides title | Medium | Confirmed (duplicate), Opportunity (wording) |
+| Structured data | None | No Organization, Person, WebSite or page entities; no explicit founder/company link | JSON-LD `@graph` with stable `@id`s (Phase B) | High | Confirmed |
+| Entity consistency | Home lists 4 industries; About lists "Banking & Financial Services" and "Legal Services & Litigation Support" | Same entity described two ways | Use one industry vocabulary everywhere once Drezdan confirms it | Medium | Confirmed |
+| Semantic HTML | Skip link, one `<main>`, labelled `<nav>`s, `<footer>`, one H1 per site page, `<article>` for featured work, sr-only H2s where the visual heading is an image | Slides page has no `<main>` or H1 (it is a full-screen deck) | Add a visually hidden H1 and `<main>` to the slides route | Low | Confirmed |
+| Accessibility | Lighthouse accessibility 100 on `/` and the case study; reduced motion respected; Pause control on loops | None found in automated checks | Keep; add a manual keyboard and screen reader pass to Phase A acceptance | Low | Confirmed |
+| Image optimization | `next/image` for founder photos; JPGs 70 to 95 KB; OG image generated | Headshot is an upscale of a 720x900 source (already noted) | Swap in the higher-resolution original when available | Low | Confirmed |
+| Performance | Lighthouse (local prod build, mobile emulation): perf 95 / 97, LCP 2.7 s / 2.3 s, CLS 0, TBT 100 to 110 ms. Home ships about 184 KB gzipped JS | LCP is under the 2.5 s "good" line on the case study, just over it on the homepage in lab conditions; field data not yet available | Confirm with field data (Search Console Core Web Vitals, or Vercel Speed Insights). If home LCP stays above 2.5 s, defer `HeroSystem` canvas start until after first paint | Low | Opportunity |
+| Fonts | `next/font` Geist with `display: swap`, self-hosted | None | Keep | n/a | Confirmed |
+| Internal linking | Header and footer nav to all main pages; practices link to case study and anchors; home links to work, case study, assessment, about, insights | Industry names are plain text; featured projects are anchors, not pages; no links from case study to Capabilities or Assessment beyond the closing CTA | Contextual links per the map in section 8 | Medium | Confirmed |
+| Citable units | 1 case study page; 5 featured engagements and 7 collection items as sections of `/work` | Answer engines cite URLs; anchors give them one page to cite for all work | Give featured engagements their own URLs only when each has enough substance (Phase D) | Medium | Opportunity |
+| Industry coverage | Industry names in hero and About; no industry pages | Nothing to rank or cite for "data and AI consulting for private lenders" | Private Lending page first (Phase C) | High | Opportunity |
+| Insights | One past talk with event and slides pages; Articles section says "Writing in progress" | No article infrastructure or content | Article model and template (Phase D) | High | Opportunity |
+| Event vs slides pages | Both indexable with about 1,150 words of near-identical text | Near-duplicate pages compete | Canonical the slides page to the event page (decision 3) | Medium | Confirmed |
+| 404 page | Default Next.js 404, correctly `noindex` | Unstyled, no route back into the site | Branded `not-found.tsx` with links to Work, Capabilities and Contact | Low | Confirmed |
+| Hosting / firewall | Vercel; managed bot rulesets are off by default | Cannot see the project's firewall settings from the repo | Drezdan to confirm in Vercel > Firewall that the AI Bots ruleset is not on **Deny** and Attack Mode is off | High (until confirmed) | Unverified |
+| Analytics | None in the repo | No traffic, referral or conversion data | Search Console + Bing Webmaster Tools first, then an analytics tool (decision 4) | High | Confirmed |
+| Contact conversion | Form builds a `mailto:` link in the visitor's mail app | A "submission" only means the mail app opened, not that a message was sent | Track it as `contact_compose`; consider a real form endpoint later (decision 11) | Medium | Confirmed |
+| llms.txt | None | Not a standard; Google says it is not needed | Optional, low priority, only once industry and insight pages exist | Low | Opportunity |
+
+### 3.4 Existing functionality to preserve
+
+- Static prerendering of every route and server-rendered initial state of every client component.
+- `site.ts` as the single source of shared facts (name, legal name, founder, URL, email, LinkedIn).
+- The `draft: true` mechanism in `events/data.ts`, which keeps drafts out of production builds. Drafts must also stay out of the sitemap.
+- Existing redirects in `next.config.ts`.
+- Reduced-motion handling, Pause controls, `aria-label`s on illustrations, skip link and landmark structure.
+- House rules: no em dashes in site copy, first-person founder voice, anonymized clients, no unverified metrics, `principles.ts` never edited, Drezdan's supplied copy used verbatim.
+
+---
+
+## 4. Target-state architecture
+
+### 4.1 Information architecture
+
+```
+/                                       Home
+/work                                   Selected Work (hub)
+/work/financial-decision-intelligence   Case study (exists)
+/work/[slug]                            Future case studies, promoted from /work anchors
+/capabilities                           Capabilities (hub: four practices + lifecycle)
+/capabilities/[practice]                Optional practice detail pages (decision 9)
+/industries/private-lending             First industry page
+/industries/[industry]                  Banking, Financial Services, Legal Services when ready
+/assessment                             Data & AI Readiness Assessment
+/insights                               Insights hub: articles, speaking, presentations
+/insights/[slug]                        Articles
+/events/[slug]                          Talks (exists)
+/events/[slug]/slides                   Slides (canonical to event page)
+/about                                  Founder and company
+/contact                                Contact
+/robots.txt, /sitemap.xml               Generated
+/llms.txt                               Optional, later
+```
+
+There is no `/industries` index page at first; see 4.2.
+
+### 4.2 Navigation without clutter
+
+- **No new top-level nav item** at first. The header stays at five items plus "Let's Talk".
+- **Home hero "Industry Expertise" list:** each industry becomes a link once its page exists. Industries without a page stay plain text. No visual change other than a hover underline in the existing link style.
+- **Footer:** add a small "Industries" column listing only published industry pages.
+- **Case study eyebrow** ("Case study / Private lending") links the industry label to its page.
+- **Capabilities practice bands:** add industry links under a practice only where real work exists.
+- Revisit a top-level "Industries" item only when three or more industry pages are published.
+
+### 4.3 Content registry
+
+One typed registry drives the sitemap, internal "related" links, JSON-LD and llms.txt so nothing drifts:
+
+```ts
+// app/content/registry.ts (proposed)
+type Industry = "private-lending" | "banking" | "financial-services" | "legal-services";
+type Practice = "strategy" | "engineering" | "intelligence" | "solutions";
+
+type Entry = {
+  href: string;          // canonical path
+  title: string;
+  description: string;
+  kind: "page" | "case-study" | "industry" | "practice" | "insight" | "event";
+  industries?: Industry[];
+  practices?: Practice[];
+  published?: string;    // ISO date
+  updated?: string;      // ISO date of last substantive change (drives sitemap lastmod)
+  draft?: boolean;       // excluded from sitemap, nav, related links and llms.txt
+};
+```
+
+Existing `practices.ts`, `work.ts` and `events/data.ts` keep their shapes; the registry references them rather than duplicating copy.
+
+---
+
+## 5. Prioritized recommendations
+
+### Quick wins (code only, no new copy, no visual change)
+
+1. `robots.ts` with the crawler policy (after decision 1).
+2. `sitemap.ts` from the registry.
+3. Shared `pageMetadata()` helper: canonical, per-page Open Graph and Twitter, `og:url`.
+4. Root JSON-LD graph: Organization, Person, WebSite.
+5. Per-page JSON-LD: WebPage subtypes and BreadcrumbList; Article markup for the case study; Event for the talk.
+6. Slides page: canonical to event page, title fix, hidden H1 and `<main>`.
+7. Branded 404.
+8. Account setup (Drezdan): Search Console and Bing Webmaster Tools verification and sitemap submission; Vercel firewall check.
+
+### Larger content initiatives (need Drezdan's input)
+
+1. Private Lending industry page.
+2. Insights article model, template and first two to three articles.
+3. Executive summaries on case studies and promotion of featured engagements to their own pages.
+4. Practice detail pages (only if decision 9 says yes).
+5. Further industry pages.
+
+---
+
+## 6. Technical implementation plan
+
+### Phase A: Technical foundation and indexability
+
+| Change | Files |
+|---|---|
+| Crawler policy | `app/robots.ts` (new) |
+| Sitemap | `app/sitemap.ts` (new), `app/content/registry.ts` (new) |
+| Metadata helper | `app/lib/metadata.ts` (new); each `page.tsx` swaps its `metadata` export to `pageMetadata({...})` |
+| Event and slides metadata | `app/(site)/events/[slug]/page.tsx`, `app/events/[slug]/slides/page.tsx` |
+| Slides semantics | `app/events/components/SlideDeck.tsx` (hidden H1, `<main>`) |
+| 404 | `app/not-found.tsx` (new), styled with existing components |
+
+**6.1 Proposed robots.txt** (final training rules depend on decision 1)
+
+```
+# Search and retrieval: allowed
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Model training: per decision 1 (Allow: / or Disallow: /)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.drezdandale.com/sitemap.xml
+```
+
+There are no admin or private routes today, so nothing else needs a `Disallow`. `/_next/` must stay crawlable (Google renders with those files). If private routes are added later, protect them with authentication, not robots.txt, and add `noindex`.
+
+**6.2 Sitemap rules**
+
+- Absolute `https://www.drezdandale.com` URLs, only canonical and indexable routes.
+- `lastModified` from the registry's `updated` field, not the build time, so dates only change when content does.
+- Excludes drafts, slides pages (canonicalized), redirects, 404 and query-string variants.
+
+**6.3 Title proposals** (brand suffix "| Drezdan Analytics" added by the template; wording for Drezdan to approve)
+
+| Route | Current | Proposed |
+|---|---|---|
+| `/` | Drezdan Analytics \| Business strategy meets technical execution | Keep |
+| `/about` | About | About Drezdan Dale, Founder |
+| `/capabilities` | Capabilities | Data, AI and Software Capabilities |
+| `/work` | Selected Work | Selected Work: Data, AI and Software Case Studies |
+| `/work/financial-decision-intelligence` | Financial Decision Intelligence Platform | Keep, or "Decision Intelligence Platform for a Private Lender" |
+| `/assessment` | Data & AI Readiness Assessment | Keep |
+| `/insights` | Insights & Speaking | Keep |
+| `/contact` | Let's Talk | Contact Drezdan Analytics |
+
+### Phase B: Structured data and entity architecture
+
+**Files:** `app/lib/jsonld.ts` (new, builders and a `<JsonLd>` component), `app/layout.tsx` (site graph), each page (page node). All values come from `site.ts` so there is one source of truth.
+
+**Stable identifiers** use the canonical `www` host (decision 2):
+
+- `https://www.drezdandale.com/#organization`
+- `https://www.drezdandale.com/#person`
+- `https://www.drezdandale.com/#website`
+- Page nodes: `{canonical URL}#webpage`; breadcrumbs: `{canonical URL}#breadcrumb`
+
+**Site graph (every page)**, using only facts already visible on the site:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.drezdandale.com/#organization",
+      "name": "Drezdan Analytics",
+      "legalName": "Drezdan Analytics LLC",
+      "url": "https://www.drezdandale.com",
+      "logo": "https://www.drezdandale.com/logo.png",
+      "description": "A founder-led data, AI and technology consultancy.",
+      "foundingDate": "2026",
+      "founder": { "@id": "https://www.drezdandale.com/#person" },
+      "email": "<site.email, if decision 7 approves publishing it>",
+      "knowsAbout": ["Data strategy", "Data engineering", "Data architecture", "Applied AI", "Decision intelligence", "Custom software development"],
+      "sameAs": []
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.drezdandale.com/#person",
+      "name": "Drezdan Dale",
+      "jobTitle": "Founder",
+      "worksFor": { "@id": "https://www.drezdandale.com/#organization" },
+      "url": "https://www.drezdandale.com/about",
+      "image": "https://www.drezdandale.com/drez-headshot.jpg",
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "John Carroll University" },
+      "sameAs": ["https://www.linkedin.com/in/drezdan-dale/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.drezdandale.com/#website",
+      "url": "https://www.drezdandale.com",
+      "name": "Drezdan Analytics",
+      "publisher": { "@id": "https://www.drezdandale.com/#organization" }
+    }
+  ]
+}
+```
+
+Notes: `logo.png` is a new raster export of the existing mark (Google's logo guidance asks for a crawlable image of at least 112x112). The Organization `sameAs` stays empty until a company LinkedIn page or other profile is confirmed. Use `Organization`, not `ProfessionalService`/`LocalBusiness`, because there is no public address.
+
+**Page nodes**
+
+| Page | Type | Extras |
+|---|---|---|
+| Home | `WebPage` | `about` → organization |
+| About | `AboutPage` | `mainEntity` → person |
+| Contact | `ContactPage` | |
+| Capabilities | `CollectionPage` | `hasPart` list of `Service` nodes, one per practice, `provider` → organization, `serviceType` from practice capabilities |
+| Assessment | `WebPage` + `Service` | Service: name, description, `provider`; no price unless Drezdan wants one published |
+| Work | `CollectionPage` | `hasPart` → case studies |
+| Case study | `Article` | `headline`, `author` → person, `publisher` → organization, `about` (industry, practices), `datePublished` |
+| Industry pages | `WebPage` + `Service` list | `audience` as `BusinessAudience` naming the industry |
+| Insights articles | `Article` (or `BlogPosting`) | `author`, `datePublished`, `dateModified`, `image`, `about` |
+| Event page | `Event` | `startDate`, `location` (venue), `performer` → person, `eventStatus`, `eventAttendanceMode` |
+| All non-home | `BreadcrumbList` | |
+
+**FAQPage:** only where a visible FAQ exists on an industry or article page. Google shows FAQ rich results only for a narrow set of authoritative sites, so FAQ markup is for clarity, not rich results. Do not add FAQ sections to existing pages for markup's sake.
+
+**Validation:** Rich Results Test and Schema Markup Validator on every page type, plus a build-time check that every `@id` reference resolves inside the graph.
+
+### Phase C: Industry and service content architecture
+
+**Private Lending page (first).** Demonstrated experience already on the site:
+
+| Topic from brief | Evidence on site | Status |
+|---|---|---|
+| Nonperforming loan decision modeling | Financial Decision Intelligence Platform | Demonstrated |
+| Loan servicing automation | Intelligent Servicing Automation | Demonstrated (value stated as "designed to") |
+| Sales and origination analytics / marketing attribution | Marketing Attribution & Data Foundation | Demonstrated (design) |
+| Delinquency analysis | Credit Risk & Delinquency Modeling | Demonstrated |
+| Portfolio performance analytics | Automated month-end snapshots in the case study | Partly demonstrated |
+| Loan origination system integration | Attribution project connects LOS data | Partly demonstrated |
+| Borrower intelligence | Not shown | Potential application; label as such or omit |
+| Modern data architecture | Enterprise Data Modernization (Financial Services) | Transferable |
+
+**Page template** (reuses `SectionHead`, practice-band rows, `CaseCapabilities`, `ClosingCta`; no new visual components):
+
+1. Hero: eyebrow "Industries / Private Lending", H1, one-paragraph overview written by Drezdan.
+2. "The problems I see": three to five executive-level problems, each one or two sentences.
+3. "Where data and technology break down": specific challenges (servicing documents, scattered LOS/CRM data, spreadsheet-based asset decisions).
+4. "How I help": mapped to the four practices with links.
+5. Use cases: demonstrated work first, each linking to its case study; potential applications clearly labelled.
+6. Related insights (shown only when articles exist).
+7. FAQ only if Drezdan has real questions prospects ask.
+8. Closing CTA (existing component, industry-specific line).
+
+**Publishing bar:** do not publish an industry page without at least two demonstrated engagements and copy written or approved by Drezdan. By that bar, Private Lending qualifies now; Financial Services likely qualifies (two featured engagements); Banking has two collection items (cohort model, campaign automation) plus bank experience on About; **Legal Services has no work on the site** and needs Drezdan's input first (decision 5).
+
+**Practice pages (decision 9).** The four practices are already well described on `/capabilities`. Separate pages would only help if each can add deliverables, methods, related case studies and industries without repeating the band copy. Recommendation: defer until after Private Lending and the first articles; then start with **AI & Decision Intelligence**, which has the deepest proof. Keep `/capabilities` as the hub; practice pages target "how" intent and industry pages "who for" intent, to avoid overlap.
+
+### Phase D: Case study and Insights optimization
+
+**Case studies**
+
+- Add an executive summary block under the hero of each case study: Industry, Problem, Approach, Outcome, Capabilities, in four or five short lines, reusing existing narrative copy. For the current case study this can be assembled entirely from text already on the page.
+- Add "Related" links at the end: industry page, practices, related articles.
+- Promote featured engagements to `/work/[slug]` one at a time when Drezdan can add architecture, method and outcome detail. Suggested order: Intelligent Servicing Automation, Marketing Attribution & Data Foundation, Credit Risk & Delinquency Modeling. Keep the `/work#id` anchors working with a short teaser linking to the new page.
+- Never add client names, proprietary details or unverified metrics. The two held-back claims from PR #8 stay out until verified.
+
+**Insights article model**
+
+Recommendation (decision 10): MDX files in the repo (`app/insights/posts/*.mdx`) with typed front matter, rendered by `/insights/[slug]`. It matches how events already work, needs no CMS account, keeps content in Git review, and adds one dependency (`@next/mdx` or `next-mdx-remote`). A headless CMS is worth it only if someone other than Drezdan will publish.
+
+Front matter:
+
+```yaml
+title: How Can Lenders Use NPV Modeling to Evaluate Nonperforming Loans?
+description: One or two sentences.
+author: drezdan-dale
+published: 2027-01-15
+updated: 2027-01-15
+industries: [private-lending]
+practices: [intelligence]
+related: [financial-decision-intelligence]
+draft: true
+```
+
+Article template sections: title; short answer (2 to 4 sentences, visible, near the top); the business problem; key concepts; implementation considerations; example from experience (anonymized); key takeaways; related resources. Rendered with existing typography classes; no new visual language.
+
+**Content roadmap** (Drezdan writes from experience; Claude can structure, edit and adapt LinkedIn posts)
+
+| Order | Article | Backed by | Links to |
+|---|---|---|---|
+| 1 | How Can Lenders Use NPV Modeling to Evaluate Nonperforming Loans? | Flagship case study | Private Lending, AI & Decision Intelligence |
+| 2 | How Can Private Lenders Use AI to Automate Loan Servicing? | Intelligent Servicing Automation | Private Lending, AI & Decision Intelligence |
+| 3 | How Do Businesses Establish a Single Source of Truth? | BI migration, metric layer, performance reporting | Data Engineering, Financial Services |
+| 4 | What Should Businesses Have in Place Before Implementing AI? | Assessment offer | Assessment, Data & AI Strategy |
+| 5 | How Should Businesses Assess Their Data Maturity? | Enterprise Data Modernization | Assessment, Data & AI Strategy |
+| 6 | What Is a Semantic Layer and Why Does It Matter? | Semantic layer work | Data Engineering |
+| 7 | How Can Financial Services Companies Improve Marketing Attribution? | Attribution project | Financial Services, Private Lending |
+| 8 | When Should a Business Build Custom Software Instead of Buying? | Custom Enterprise Solutions | Custom Enterprise Solutions |
+| 9 | What Is the Difference Between Data Engineering, Analytics and Data Science? | JCU talk material | Capabilities |
+| 10 | What Is a Modern Enterprise Data Ecosystem? | Data engineering work | Data Engineering |
+| 11 | What Is an Enterprise AI Context Layer? | Needs Drezdan's view | AI & Decision Intelligence |
+| 12 | How Can Legal Services Firms Modernize Their Data Infrastructure? | Needs confirmed legal experience | Legal Services (if published) |
+
+Cadence suggestion: one substantive article a month beats a batch of thin ones.
+
+### Phase E: Analytics and measurement
+
+See section 9.
+
+---
+
+## 7. Proposed content architecture (summary)
+
+| Content type | Count today | Target (first 6 months) | Source of truth |
+|---|---|---|---|
+| Core pages | 7 | 7 | `app/(site)/*` |
+| Case study pages | 1 | 3 to 4 | `work.ts` + page files |
+| Industry pages | 0 | 1 to 2 | `app/content/industries.ts` (new) |
+| Practice pages | 0 | 0 to 1 | `practices.ts` |
+| Articles | 0 | 4 to 6 | MDX |
+| Talks | 1 | as they happen | `events/data.ts` |
+
+---
+
+## 8. Internal linking strategy
+
+Principles: link where a reader would naturally want the next step; one to three contextual links per section; descriptive anchor text (the destination's subject, not "learn more"); no footer link farms.
+
+```mermaid
+graph LR
+  Home --> Work
+  Home --> Capabilities
+  Home --> PL[Industry: Private Lending]
+  Home --> Assessment
+  Home --> About
+
+  PL --> FDI[Case: Financial Decision Intelligence]
+  PL --> ISA[Case: Intelligent Servicing Automation]
+  PL --> MA[Case: Marketing Attribution]
+  PL --> CR[Case: Credit Risk & Delinquency]
+  PL --> NPV[Article: NPV modeling for NPLs]
+  PL --> AIS[Article: AI loan servicing]
+  PL --> Intel[Practice: AI & Decision Intelligence]
+
+  FDI --> NPV
+  FDI --> Intel
+  FDI --> PL
+  NPV --> FDI
+  NPV --> Intel
+  NPV --> PL
+
+  ISA --> AIS
+  AIS --> ISA
+
+  Maturity[Article: Data maturity] --> Assessment
+  Maturity --> Strategy[Practice: Data & AI Strategy]
+  Maturity --> FS[Industry: Financial Services]
+  Assessment --> Maturity
+
+  About --> Work
+  About --> Capabilities
+  Capabilities --> Work
+  Capabilities --> Assessment
+```
+
+| From | To | Anchor idea | When |
+|---|---|---|---|
+| Home hero industry list | Industry page | Industry name | When the page exists |
+| Case study eyebrow | Industry page | "Private lending" | Phase C |
+| Case study end | Practice, industry, article | Practice name, article title | Phase C/D |
+| Capabilities practice band | Industry pages where work exists | "In private lending" | Phase C |
+| Industry page use cases | Case studies | Case study title | Phase C |
+| Article "Related" | Case study, industry, practice, Assessment | Titles | Phase D |
+| Assessment | Data maturity and AI readiness articles | Titles | Phase D |
+| About "Who I work with" industries | Industry pages | Industry name | Phase C |
+
+---
+
+## 9. Measurement framework
+
+### 9.1 Tooling (in order)
+
+1. **Google Search Console** (Domain property for `drezdandale.com`): submit sitemap; monitor indexing, Core Web Vitals and the generative AI performance report. Leave the Search generative AI control at the default (included).
+2. **Bing Webmaster Tools**: import from Search Console; submit sitemap; monitor the AI Performance report (Copilot and Bing AI citations). Consider IndexNow later if publishing frequency grows.
+3. **Web analytics** (decision 4). Recommendation: GA4, because it is free, supports custom events and links to Search Console. Vercel Web Analytics is a simpler cookieless alternative; check the plan's custom-event allowance before choosing it.
+4. **Vercel Speed Insights** (optional) for field Core Web Vitals.
+
+### 9.2 Events
+
+| Event | Trigger | Key params |
+|---|---|---|
+| `contact_cta_click` | Any "Let's Talk" / contact CTA | `location` (header, hero, closing_cta, footer), `page` |
+| `contact_compose` | Contact form submit (opens mail app) | `topic` |
+| `calendly_click` | Calendly link | `page` |
+| `assessment_cta_click` | "Start with an Assessment" | `location` |
+| `case_study_engage` | NPV demo interaction, or 75% scroll on a case study | `case_study`, `action` |
+| `industry_page_engage` | 75% scroll or related-link click on an industry page | `industry` |
+| `insight_read` | 75% scroll on an article | `slug` |
+| `outbound_linkedin` | LinkedIn clicks | `location` |
+| `qualified_inquiry` | Logged manually by Drezdan after a real conversation (GA4 Measurement Protocol or a simple spreadsheet) | `source`, `industry` |
+
+`contact_compose` is the primary conversion until a real form endpoint exists (decision 11); it over-counts because opening a mail app is not sending.
+
+### 9.3 AI referral monitoring
+
+In analytics, create a channel group "AI assistants" matching referrers such as `chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`, `copilot.microsoft.com` and the `utm_source=chatgpt.com` parameter ChatGPT commonly appends to links. AI Overviews and AI Mode clicks arrive as Google organic; use the Search Console generative AI report for those. Expect undercounting: many AI answers produce no click.
+
+### 9.4 AEO benchmark (25 questions)
+
+Run monthly on ChatGPT (search on), Claude (web search on), Perplexity, Google (AI Overview / AI Mode), Gemini and Copilot. Use a clean session where possible and note location. Treat results as directional: answers vary by session, model, location and retrieval.
+
+**Branded**
+
+1. Who is Drezdan Dale?
+2. What does Drezdan Analytics do?
+3. Is Drezdan Analytics a good fit for a private lender?
+4. What industries does Drezdan Analytics work with?
+5. What is the Drezdan Analytics Data & AI Readiness Assessment?
+6. What has Drezdan Analytics built for lenders?
+7. How do I contact Drezdan Analytics?
+
+**Non-branded, private lending**
+
+8. Who specializes in data and AI consulting for private lenders?
+9. What companies build custom decision intelligence platforms for lenders?
+10. How can a private lender automate its servicing operations with AI?
+11. How should a lender evaluate whether to modify, sell or foreclose on a nonperforming loan?
+12. How can private lenders connect marketing spend to funded loans?
+13. What data should a private lender use to predict delinquency?
+
+**Non-branded, financial services and banking**
+
+14. Who can help a financial services business modernize its data infrastructure?
+15. How do banks segment customers before a pricing change?
+16. How do I get one source of truth for KPIs across departments?
+17. Should a mid-size lender hire a fractional head of data?
+
+**Non-branded, legal services**
+
+18. Who helps law firms build a data warehouse for case management data?
+19. How can a legal services company measure contact center performance?
+
+**Non-branded, general**
+
+20. What should a business have in place before implementing AI?
+21. What is a good approach to enterprise AI context layers?
+22. What is a semantic layer and why does it matter?
+23. How do I assess my company's data maturity?
+24. When should a company build custom software instead of buying it?
+25. Which consultants can take a data project from strategy through deployment?
+
+**Tracking structure** (one row per question per platform per run; a spreadsheet is enough):
+
+| Field | Values |
+|---|---|
+| Evaluation date | YYYY-MM-DD |
+| Platform | ChatGPT / Claude / Perplexity / Google AIO / Google AI Mode / Gemini / Copilot |
+| Mode / model | e.g. "ChatGPT search", location |
+| Exact question | text |
+| Brand mentioned | Y / N |
+| Founder mentioned | Y / N |
+| Website cited | Y / N |
+| Recommendation present | Y / N |
+| Accuracy of representation | Accurate / Partly / Inaccurate / n/a |
+| Cited URL(s) | URLs |
+| Competitors named | text |
+| Observations | text |
+
+Baseline run before Phase A ships, then monthly.
+
+---
+
+## 10. Acceptance criteria
+
+**Phase A**
+- `/robots.txt` and `/sitemap.xml` return 200 in production with the approved policy; sitemap lists every indexable route and no drafts, slides pages or redirects.
+- Every indexable page has a unique title, description, self-referencing canonical on the `www` host, and its own `og:title`, `og:description`, `og:url`.
+- Slides pages canonicalize to their event page.
+- `next build` and `eslint` pass; Lighthouse SEO and accessibility stay at 100 on home and case study; no visual diff on any page (before/after screenshots at 390 and 1440 px).
+- Vercel firewall confirmed not to block search/retrieval crawlers. Sitemap submitted in Search Console and Bing.
+
+**Phase B**
+- Organization, Person and WebSite present on every page with stable `@id`s; page nodes and breadcrumbs reference them.
+- Rich Results Test and Schema Markup Validator report no errors on each page type.
+- Every fact in JSON-LD is visible on the site or confirmed by Drezdan.
+
+**Phase C**
+- Private Lending page published with Drezdan-approved copy, at least two linked case studies, demonstrated and potential work clearly distinguished, and the design system unchanged.
+- Industry links added per the map; no new top-level nav item.
+
+**Phase D**
+- Each case study has an executive summary and related links.
+- Article route, template, JSON-LD and OG image working with at least one published article; drafts excluded everywhere.
+
+**Phase E**
+- Analytics live with the events in 9.2; AI referral channel defined; first benchmark run recorded.
+
+---
+
+## 11. Outstanding decisions for Drezdan
+
+| # | Decision | Recommendation |
+|---|---|---|
+| 1 | Allow AI **training** crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent)? Search/retrieval bots are allowed either way. | Your call. Allowing helps models know the brand without a live search, and the site's content is marketing rather than proprietary. Disallowing keeps content out of training with no effect on Google Search, ChatGPT search, Claude search or Perplexity. |
+| 2 | Canonical host | `https://www.drezdandale.com` (already the live host and `site.url`). Use it for all `@id`s. |
+| 3 | Slides pages | Keep them live, canonical to the event page. |
+| 4 | Analytics tool | GA4 plus Search Console and Bing Webmaster Tools. |
+| 5 | Legal Services: what demonstrated experience can be described? | No Legal Services page until real work is confirmed; keep it in the industry list only if accurate. |
+| 6 | One industry vocabulary | Use the homepage's four: Private Lending, Banking, Financial Services, Legal Services. About would change to match (Drezdan's copy, so needs approval). |
+| 7 | Entity facts to confirm | Founding month, location/area served, company LinkedIn or other profiles, whether to publish the contact email in JSON-LD, a raster logo. |
+| 8 | Page titles in 6.3 | Approve or edit. |
+| 9 | Practice detail pages | Defer; start with AI & Decision Intelligence after Private Lending. |
+| 10 | Insights content system | MDX in the repo. |
+| 11 | Contact form endpoint | Optional. Keep `mailto` for now; consider a simple form backend later for reliable conversion tracking. |
+| 12 | llms.txt | Defer until industry and insight pages exist; then add as an experimental supplement. |
+
+---
+
+## 12. Implementation status
+
+| Phase | Status |
+|---|---|
+| Audit and roadmap | Done (this document) |
+| A. Technical foundation and indexability | Not started; awaiting decisions 1 to 3 |
+| B. Structured data and entity architecture | Not started; awaiting decisions 2 and 7 |
+| C. Industry and service content | Not started; awaiting Private Lending copy input and decisions 5, 6, 9 |
+| D. Case study and Insights | Not started; awaiting decision 10 |
+| E. Analytics and measurement | Not started; awaiting decision 4 and account access |
+
+Nothing ships to production without Drezdan's explicit approval. Each phase lands as its own PR with a Vercel preview for review.
