@@ -708,6 +708,27 @@ Checked with live HTTP fetches and a hosted headless browser (the build sandbox 
 | Existing functionality: hero canvas present, 7 animation Pause controls on Home, NPV demo controls work, no console errors, no horizontal overflow at 390 px | Pass |
 | Global Privacy Control in production | Not meaningful until GA4 is enabled (nothing loads either way). Verified on the identical build locally (section 14.6); re-check after the env var is set. |
 
+### Production analytics validation (2026-12-08, https://www.drezdandale.com)
+
+GA4 Realtime confirmed receiving data by Drezdan. Event payloads were then checked in a hosted headless browser that runs Google's real `gtag.js` against the live site. Its GA4 requests were captured and inspected but **not sent to Google**, so no test traffic reached the property.
+
+| Check | Result |
+|---|---|
+| Page views on first load | One `page_view` per page |
+| Page views on in-site (client-side) navigation | One `page_view` per route change (enhanced measurement history events); no duplicate from the config call |
+| Back and forward buttons | One `page_view` per history step, which is GA4's normal behavior |
+| In-page anchor links (e.g. `/capabilities#engineering`) | No extra `page_view` |
+| `contact_cta_click` | Sent with `location` (e.g. `header`) and `topic` |
+| `contact_form_submit` | Sent with `topic` only; no name, company or message in any request |
+| `calendly_click`, `outbound_linkedin`, `assessment_cta_click` | Sent with `location` |
+| `case_study_engage` | Sent once per page view for the NPV demo, even after several interactions |
+| Consent and ads | Every request carries `npa=1` (no ad personalization) and consent state `G101` (ad storage denied, analytics granted) |
+| Global Privacy Control | With the signal on: no GA script, no `gtag`, no requests, no `_ga` cookies, across navigation |
+| Opt-out on /privacy | Immediately stops requests (including on client-side navigation), deletes `_ga` and `_ga_F7YES1N9PG` cookies, and the tag is not loaded on later pages. Opting back in clears the flag and page views resume. |
+| Personal data | None found in any captured request; page locations are paths only |
+
+Recommendation: GA4 enhanced measurement "Form interactions" is still on (it sends `form_start`; it carries only the field name, not contents). Turn it off as in section 14.4, since the site sends its own `contact_form_submit` and the mailto form has no real submission for GA4 to observe.
+
 ### Phase B changes (2026-12-08, Phase B PR)
 
 | Item | Implementation |
