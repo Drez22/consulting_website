@@ -15,7 +15,6 @@ import {
   faq,
   hero,
   lifecycle,
-  loanTypes,
   opportunities,
   type Evidence,
 } from "../../../content/privateLending";
@@ -87,9 +86,6 @@ export default function PrivateLendingPage() {
             <div className="lede mt-8 max-w-2xl muted">
               <Paras items={hero.lede} />
             </div>
-            {loanTypes.segments.length > 0 && (
-              <p className="mt-5 max-w-2xl text-[0.9375rem] opacity-80">{loanTypes.sentence}</p>
-            )}
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
               <Link href={closing.cta.href} className="btn btn-primary">
                 {hero.ctaPrimary} <Arrow />

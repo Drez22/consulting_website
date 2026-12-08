@@ -20,6 +20,7 @@ export const hero = {
 // Loan segments are published only after Drezdan confirms firsthand
 // experience with each one (decision C3). All five confirmed 2026-12-08,
 // both in-house and through the consultancy.
+// Not shown on the page: Drezdan removed the line from the hero 2026-12-08.
 export const loanTypes = {
   segments: ["bridge", "fix-and-flip", "ground-up construction", "rental", "DSCR"],
   sentence: "Industry experience spanning bridge, fix-and-flip, ground-up construction, rental and DSCR lending.",
