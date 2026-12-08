@@ -518,6 +518,27 @@ graph LR
 
 ---
 
+### IndexNow (added 2026-12-08)
+
+IndexNow tells participating search engines (Bing, Yandex, Seznam, Naver and others; they share submissions with each other) when a URL is added, updated or removed. Google does not use IndexNow; it keeps using the sitemap.
+
+| Piece | Where |
+|---|---|
+| Verification key file | `consulting_website/public/361db877619239cd30eb1342705aa7e9.txt`, served at `https://www.drezdandale.com/361db877619239cd30eb1342705aa7e9.txt`. The key is public by design. |
+| Submitter | `consulting_website/scripts/indexnow/indexnow.ts` |
+| Trigger | `.github/workflows/indexnow.yml`: runs when Vercel reports a **successful Production** deployment to GitHub. Preview deployments never run it. Can also be run by hand (Actions, IndexNow, Run workflow) with `changed` or `all`, as a dry run by default. |
+
+How it decides what to submit:
+- It builds the sitemap (from the route registry) for the deployed commit and for the previous successful Production deployment, and submits only URLs that were **added**, **updated** (the registry `updated` date changed) or **removed**. A deploy with no such change submits nothing.
+- "Materially updated" means the `updated` date in `app/content/registry.ts` was changed, which is already the rule for sitemap lastmod. Bump it when a page's content changes meaningfully.
+- Only canonical `https://www.drezdandale.com` URLs without query strings are accepted; anything else is skipped and listed.
+- Before submitting it checks that the key file is live on production, and records each URL's live status (added/updated should be 200, removed 404 or 410).
+- Results (URLs, change type, live status, IndexNow HTTP status and meaning, response body) are written to the run's job summary and kept as an `indexnow-result` artifact for 90 days. A failed submission fails the run, so GitHub emails the repo owner.
+
+IndexNow responses: 200 received; 202 received, key validation pending (normal on the first submission); 400 bad format; 403 key not valid; 422 URL not on host or bad key; 429 too many requests (the script retries 429 and 5xx up to 3 times).
+
+Validation status: built and tested locally (diff against Phase B correctly yields only the new Private Lending page; same-commit diff yields nothing; full list is the 11 sitemap URLs with the draft talk excluded; non-canonical hosts rejected; key file served as text/plain). Workflow runs only from `main`, so the first live run happens after merge; see section 14 for the Bing Webmaster Tools check.
+
 ## 9. Measurement framework
 
 ### 9.1 Tooling (in order)
@@ -866,11 +887,14 @@ Indexation of the page (Search Console URL Inspection); impressions and non-bran
 | 2026-12-08 | Phase C: Private Lending is the first industry authority page. Architecture and content are reviewed together before any build. | Drezdan |
 | 2026-12-08 | Phase C approved (C1 to C8): URL `/industries/private-lending`, no industries index or nav item until three substantive industry pages exist; Claude drafts from verified content in first person, Drezdan refines before deploy; only confirmed loan types are published; potential applications reframed as business problems and opportunities, clearly separated from demonstrated experience; five FAQ questions from Drezdan, not presented as verbatim prospect questions, later linked to Insights articles; six entry links; ISA and Credit Risk dedicated pages are a later, separate initiative; background covers in-house lending experience and consultancy work. No production deploy until Drezdan approves the page. | Drezdan |
 | 2026-12-08 | Private Lending page approved and deployed (PR #13, PR #14 merged). | Drezdan |
+| 2026-12-08 | Implement IndexNow: notify participating search engines of added, changed and removed canonical production URLs only, after Production deploys; validate in Bing Webmaster Tools. | Drezdan |
 | 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
 
 ---
 
 ## 14. Manual setup (Drezdan)
+
+**IndexNow check in Bing Webmaster Tools (after the IndexNow PR is deployed and the first submission runs):** open Bing Webmaster Tools, choose the www.drezdandale.com site, open **IndexNow** in the left menu, and confirm the submitted URLs appear in the IndexNow submissions list (it can take up to a day to show). Then use **URL Inspection** on https://www.drezdandale.com/industries/private-lending to see its crawl status.
 
 Nothing here needs a secret in the repo. The GA4 measurement ID and verification tokens are public identifiers; store them as Vercel environment variables anyway so they are not hardcoded.
 
