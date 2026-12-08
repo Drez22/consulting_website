@@ -794,7 +794,7 @@ Evidence classification on the page: each lifecycle item is labelled **Client wo
 | Responsive: 390, 768, 1440 screenshots; zero horizontal overflow at 8 widths from 360 to 1440 on 7 pages | Pass |
 | Visual regression vs Phase B: only intended changes (footer Industries block on all pages; new links on Home, About, Capabilities, Work, FDI) | Pass |
 | Analytics (dummy ID): `contact_cta_click` with `location` `pl-hero-title` and `closing-cta`, topic `project`; `assessment_cta_click` from the FAQ (`pl-faq-title`); no personal data; no console errors | Pass |
-| Schema Markup Validator on the preview URL | See the PR |
+| Schema Markup Validator on the PR 14 preview (Private Lending, Home, About, FDI) | 0 errors, 0 warnings; preview sitemap lists the page |
 
 ### Phase C: needs confirmation (Drezdan)
 
