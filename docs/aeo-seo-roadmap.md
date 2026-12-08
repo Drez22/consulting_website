@@ -1,6 +1,6 @@
 # Drezdan Analytics: SEO and AEO Roadmap
 
-Status: **Living document. Audit complete; Phase A implemented in a pull request awaiting review (not deployed).** See section 12 for current status and section 13 for the decision log.
+Status: **Living document. Audit complete; Phase A deployed to production 2026-12-08 (PR #9, PR #10) and validated. GA4 intentionally not yet enabled.** See section 12 for current status and section 13 for the decision log.
 Audit date: 2026-12-07, against `main` at `3d4045b` (PR #8 redesign) and the live site at https://www.drezdandale.com.
 
 ---
@@ -649,7 +649,7 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 | Phase | Status |
 |---|---|
 | Audit and roadmap | Done (PR #9) |
-| A. Technical foundation and indexability | **Implemented, in review (Phase A PR). Not deployed.** Manual steps in section 14. |
+| A. Technical foundation and indexability | **Deployed 2026-12-08** (PR #9 roadmap, PR #10 Phase A). Production validated; see below. |
 | B. Structured data and entity architecture | Not started; needs decision 7 |
 | C. Industry and service content | Not started; Private Lending first, Legal Services after decision 14 |
 | D. Case study and Insights | Not started; needs decision 10 |
@@ -671,7 +671,7 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 | Verification | Optional `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` env vars render meta tags. DNS verification is preferred. |
 | Privacy | Draft `/privacy` page (in the site design, linked from the footer, in the sitemap) describing the mailto contact form, Calendly, GA4 configuration, Vercel hosting, GPC and opt-out. `AnalyticsOptOut` control stores a per-browser opt-out that the GA4 loader honors. |
 
-### Phase A validation (2026-12-07, local production build)
+### Phase A validation (2026-12-07, local production build; before deploy)
 
 - `next build` and `eslint` pass.
 - `/robots.txt` and `/sitemap.xml` return 200 with the content above; sitemap lists 9 URLs.
@@ -679,6 +679,36 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 - Lighthouse (mobile emulation): home 95/100/100/100, case study 99/100/100/100, About 96/100/100/100 (performance/accessibility/best practices/SEO); `robots-txt` and `canonical` audits pass; CLS 0.
 - Visual regression: full-page screenshots of 9 pages at 390 and 1440 px before and after are pixel-identical except the About industry list (intended).
 - Analytics test with a dummy ID: events fire with the parameters above and no personal data; consent defaults and config flags applied; with Global Privacy Control on, nothing loads.
+
+### Production validation (2026-12-08, https://www.drezdandale.com, commit 264c5ef)
+
+Checked with live HTTP fetches and a hosted headless browser (the build sandbox cannot reach the domain directly).
+
+| Check | Result |
+|---|---|
+| `/robots.txt` 200, `text/plain`; search/retrieval and Google-Extended allowed; GPTBot, ClaudeBot, CCBot, Applebot-Extended, meta-externalagent disallowed; sitemap line present | Pass |
+| `/sitemap.xml` 200, `application/xml`, 10 URLs (adds `/privacy`), absolute `www` URLs, no drafts or slides | Pass |
+| Canonical on all 11 checked routes points to `https://www.drezdandale.com/...`; slides canonical points to the event page | Pass |
+| Unique title, description, `og:title`, `og:url`, Twitter card on every page | Pass |
+| Page-specific `og:image` (About, Capabilities, Assessment, Work, case study, Insights, Contact, event); root image on Home, Privacy, slides | Pass |
+| `/privacy` 200 with H1, nine sections, Google partner-sites link; footer Privacy link on every page | Pass |
+| Opt-out: button switches state, flag survives client-side navigation, reload and return visit; opting back in clears it | Pass |
+| GA4 script absent on all pages (env var unset by design) | Pass |
+| Custom 404: status 404, `noindex`, site header, footer and links back | Pass |
+| Existing functionality: hero canvas present, 7 animation Pause controls on Home, NPV demo controls work, no console errors, no horizontal overflow at 390 px | Pass |
+| Global Privacy Control in production | Not meaningful until GA4 is enabled (nothing loads either way). Verified on the identical build locally (section 14.6); re-check after the env var is set. |
+
+### Outstanding items before Phase B
+
+| Item | Owner | Severity |
+|---|---|---|
+| Submit `https://www.drezdandale.com/sitemap.xml` in Search Console and Bing | Drezdan | Required |
+| Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` (Production), redeploy, then verify GA4 Realtime, GPC and opt-out live | Drezdan, then Claude to re-validate | Required for Phase E |
+| Home canonical renders as `https://www.drezdandale.com/` while sitemap and `og:url` use no trailing slash; equivalent URLs, harmless | Claude, fold into Phase B | Cosmetic |
+| 404 page inherits the root social title; it is `noindex`, so no search impact | Claude, optional | Cosmetic |
+| Home LCP 2.7 s in lab tests; confirm with field Core Web Vitals in Search Console after ~28 days of data | Claude, monitor | Low |
+| Decision 7 (entity facts) needed to start Phase B structured data | Drezdan | Blocks Phase B |
+| Decision 14 (Legal Services items: completed vs ongoing) | Drezdan | Blocks Legal Services content (Phase C) |
 
 ---
 
@@ -696,6 +726,7 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 | 2026-12-07 | Phase A approved to build. No production deploy until Drezdan reviews. | Drezdan |
 | 2026-12-08 | GA4 property and production web stream created (Measurement ID `G-F7YES1N9PG`, enhanced measurement on). **Keep analytics disabled** until the privacy policy is deployed and consent requirements are addressed. | Drezdan |
 | 2026-12-08 | Privacy policy approach, design and tone approved; Phase A deployment approved once the privacy review items are addressed. GA4 env var to be set by Drezdan separately after the privacy page is live. | Drezdan |
+| 2026-12-08 | Phase A deployment approved; PR #9 then PR #10 merged and deployed. GA4 env var stays unset for now. | Drezdan |
 | 2026-12-08 | GA4 event and user data retention set to 14 months. | Drezdan |
 | 2026-12-08 | All external platforms configured: Search Console verified via DNS, Bing imported, GA4 production stream live, Bot Management set. GA4 env var stays unset. After Phase A deploys, Drezdan submits sitemaps, sets the GA4 variable and validates collection; then Phase B. | Drezdan |
 | 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
