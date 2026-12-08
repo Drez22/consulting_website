@@ -729,7 +729,8 @@ Checked with live HTTP fetches and a hosted headless browser (the build sandbox 
 - All 10 indexable pages render exactly one JSON-LD block; every `@id` reference resolves inside its page's graph; each page node's `url` equals the page's canonical link.
 - Every type and property checked against the current schema.org vocabulary (types exist, each property is valid for its type): no errors.
 - Visual regression: full-page screenshots of 10 pages at 390 and 1440 px are pixel-identical before and after, except where the email address appears (footer, Contact, Privacy), which is the intended change. Page heights are unchanged.
-- Rich Results Test and Schema Markup Validator: run against the PR preview (results in the PR).
+- Schema Markup Validator (validator.schema.org) on the Vercel preview, all 10 pages: **0 errors, 0 warnings**.
+- Google Rich Results Test now requires a signed-in Google account, so it could not be run from the test browser. Checked by hand against Google's documentation instead: Organization (url, logo), BreadcrumbList (position, name, item) and Article (headline, image, author, dates) have all required and recommended fields. Event has the required name, startDate and location; Google may warn about the optional image, endDate, offers and organizer, which the site does not state. Drezdan can run the test while signed in after deploy (section 14).
 
 ### Outstanding items before Phase B (status 2026-12-08)
 
