@@ -1,6 +1,6 @@
 # Drezdan Analytics: SEO and AEO Roadmap
 
-Status: **Living document. Audit complete; Phase A deployed to production 2026-12-08 (PR #9, PR #10) and validated. GA4 live in production since 2026-12-08. Phase B (structured data) deployed 2026-12-08 (PR #12) and validated. Phase C approved 2026-12-08; Private Lending page built in a PR with a preview, awaiting Drezdan's copy review. Not deployed.** See section 12 for current status and section 13 for the decision log.
+Status: **Living document. Audit complete; Phase A deployed to production 2026-12-08 (PR #9, PR #10) and validated. GA4 live in production since 2026-12-08. Phase B (structured data) deployed 2026-12-08 (PR #12) and validated. Phase C approved 2026-12-08; Private Lending page deployed 2026-12-08 (PR #14) and validated.** See section 12 for current status and section 13 for the decision log.
 Audit date: 2026-12-07, against `main` at `3d4045b` (PR #8 redesign) and the live site at https://www.drezdandale.com.
 
 ---
@@ -661,7 +661,7 @@ Decisions 1 to 8, 14 and C1 to C8 are settled; see section 13.
 | Audit and roadmap | Done (PR #9) |
 | A. Technical foundation and indexability | **Deployed 2026-12-08** (PR #9 roadmap, PR #10 Phase A). Production validated; see below. |
 | B. Structured data and entity architecture | **Deployed 2026-12-08** (PR #12). Production validated; see below. |
-| C. Industry and service content | **Private Lending page built 2026-12-08** (Phase C PR, preview only). Decisions C1 to C8 settled (section 13). Drezdan's copy edits and confirmations applied 2026-12-08 (see "Phase C: confirmations"); awaiting final page approval. **Not deployed.** |
+| C. Industry and service content | **Private Lending page deployed 2026-12-08** (PR #14), production validated. Next industry pages are judged on depth of experience (decision log). Industries index waits for three pages. |
 | D. Case study and Insights | Not started; needs decision 10 |
 | E. Analytics and measurement | Code foundation in Phase A (GA4 loader, events, GPC and opt-out handling). **GA4 live in production 2026-12-08**; sitemaps submitted to Google and Bing. Next: conversions, AI referral channel, first benchmark run. |
 
@@ -808,6 +808,17 @@ Evidence classification on the page: each lifecycle item is labelled **Client wo
 | FAQ answers | Edited and confirmed by Drezdan in the draft copy doc. |
 | `/work` Marketing Attribution | Solution updated to "Designed and implemented" (Drezdan, 2026-12-08). The value line stays "Designed to connect..." because no outcome is measured yet. |
 
+### Phase C production validation (2026-12-08, https://www.drezdandale.com, commit 5565815)
+
+| Check | Result |
+|---|---|
+| `/industries/private-lending` returns 200, unique title, self canonical, confirmed loan types and project status shown | Pass |
+| Schema Markup Validator: Private Lending, Home, Work | 0 errors, 0 warnings |
+| Live sitemap lists the page | Pass |
+| Entry links present on Home, About, Work, Capabilities, FDI case study (plus footer on every page) | Pass |
+| `/work` Marketing Attribution reads "Designed and implemented" | Pass |
+| Next: request indexing in Search Console (URL Inspection) and start the 30/60/90 day measurement | Drezdan |
+
 ### Phase C success measures (evaluate at 30, 60 and 90 days after deploy)
 
 Indexation of the page (Search Console URL Inspection); impressions and non-branded queries for the page; clicks and CTR; engagement (scroll, time); navigation from the page to case studies; `contact_cta_click` and `assessment_cta_click` from the page; qualified inquiries that mention private lending; AI citations from the benchmark (9.4). Structured data does not guarantee rich results or AI citations; it is measured, not assumed.
@@ -850,6 +861,7 @@ Indexation of the page (Search Console URL Inspection); impressions and non-bran
 | 2026-12-08 | PR #12 (Phase B) approved, merged and deployed. Enhanced measurement "Form interactions" to be turned off in GA4. | Drezdan |
 | 2026-12-08 | Phase C: Private Lending is the first industry authority page. Architecture and content are reviewed together before any build. | Drezdan |
 | 2026-12-08 | Phase C approved (C1 to C8): URL `/industries/private-lending`, no industries index or nav item until three substantive industry pages exist; Claude drafts from verified content in first person, Drezdan refines before deploy; only confirmed loan types are published; potential applications reframed as business problems and opportunities, clearly separated from demonstrated experience; five FAQ questions from Drezdan, not presented as verbatim prospect questions, later linked to Insights articles; six entry links; ISA and Credit Risk dedicated pages are a later, separate initiative; background covers in-house lending experience and consultancy work. No production deploy until Drezdan approves the page. | Drezdan |
+| 2026-12-08 | Private Lending page approved and deployed (PR #13, PR #14 merged). | Drezdan |
 | 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
 
 ---
