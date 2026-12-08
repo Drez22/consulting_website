@@ -696,6 +696,7 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 | 2026-12-07 | Phase A approved to build. No production deploy until Drezdan reviews. | Drezdan |
 | 2026-12-08 | GA4 property and production web stream created (Measurement ID `G-F7YES1N9PG`, enhanced measurement on). **Keep analytics disabled** until the privacy policy is deployed and consent requirements are addressed. | Drezdan |
 | 2026-12-08 | Privacy policy approach, design and tone approved; Phase A deployment approved once the privacy review items are addressed. GA4 env var to be set by Drezdan separately after the privacy page is live. | Drezdan |
+| 2026-12-08 | GA4 event and user data retention set to 14 months. | Drezdan |
 | 2026-12-08 | All external platforms configured: Search Console verified via DNS, Bing imported, GA4 production stream live, Bot Management set. GA4 env var stays unset. After Phase A deploys, Drezdan submits sitemaps, sets the GA4 variable and validates collection; then Phase B. | Drezdan |
 | 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
 
@@ -727,6 +728,7 @@ Vercel > project > Firewall. Confirm Attack Mode is off and the **AI Bots** mana
 | Search Console Domain property | Verified via DNS (2026-12-08) |
 | Bing Webmaster Tools | Imported from Search Console (2026-12-08) |
 | GA4 property and web stream | Done: `G-F7YES1N9PG`, enhanced measurement on |
+| GA4 data retention (event and user) | Set to 14 months (confirmed by Drezdan 2026-12-08), matching the privacy policy |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel | **Not set on purpose** until the privacy policy is live |
 | Privacy policy | Draft in the Phase A PR, awaiting review |
 | Sitemap submission (Google, Bing) | After Phase A is deployed |
