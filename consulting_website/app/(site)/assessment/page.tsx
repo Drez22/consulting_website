@@ -4,6 +4,8 @@ import Arrow from "../../components/Arrow";
 import AssessmentDiagram from "../../components/AssessmentDiagram";
 import SectionHead from "../../components/SectionHead";
 import { site } from "../../content/site";
+import JsonLd from "../../components/JsonLd";
+import { assessmentGraph } from "../../lib/pageGraphs";
 
 export const metadata: Metadata = pageMetadata("assessment");
 
@@ -85,6 +87,7 @@ function List({ items }: { items: string[] }) {
 export default function AssessmentPage() {
   return (
     <>
+      <JsonLd data={assessmentGraph()} />
       {/* Hero */}
       <section className="surface-ivory">
         <div className="wrap pt-16 pb-20 md:pt-24 md:pb-28 grid gap-12 lg:grid-cols-12 lg:gap-8 items-end">

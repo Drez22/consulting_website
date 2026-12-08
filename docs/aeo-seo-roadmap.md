@@ -1,6 +1,6 @@
 # Drezdan Analytics: SEO and AEO Roadmap
 
-Status: **Living document. Audit complete; Phase A deployed to production 2026-12-08 (PR #9, PR #10) and validated. GA4 intentionally not yet enabled.** See section 12 for current status and section 13 for the decision log.
+Status: **Living document. Audit complete; Phase A deployed to production 2026-12-08 (PR #9, PR #10) and validated. GA4 live in production since 2026-12-08. Phase B (structured data) built and awaiting review.** See section 12 for current status and section 13 for the decision log.
 Audit date: 2026-12-07, against `main` at `3d4045b` (PR #8 redesign) and the live site at https://www.drezdandale.com.
 
 ---
@@ -267,6 +267,8 @@ There are no admin or private routes today, so nothing else needs a `Disallow`. 
 
 ### Phase B: Structured data and entity architecture
 
+> **Built 2026-12-08** with the entity facts Drezdan confirmed that day (decision 7). What shipped, and where it differs from this plan, is in section 12 under "Phase B changes". The plan below is kept as the original design.
+
 **Files:** `app/lib/jsonld.ts` (new, builders and a `<JsonLd>` component), `app/layout.tsx` (site graph), each page (page node). All values come from `site.ts` so there is one source of truth.
 
 **Stable identifiers** use the canonical `www` host (decision 2):
@@ -368,21 +370,30 @@ Notes: `logo.png` is a new raster export of the existing mark (Google's logo gui
 
 **Publishing bar:** do not publish an industry page without at least two demonstrated engagements and copy written or approved by Drezdan. By that bar, Private Lending qualifies now; Financial Services likely qualifies (two featured engagements); Banking has two collection items (cohort model, campaign automation) plus bank experience on About.
 
-**Legal Services (confirmed by Drezdan 2026-12-07).** Position as experience within legal services, particularly **mass tort and legal claims administration**, not as broad experience across traditional law firms. Drezdan currently serves as fractional data and analytics leader for a company in this space (client never named). Describable work:
+**Legal Services (confirmed by Drezdan 2026-12-07; work status confirmed 2026-12-08).** Position as experience within legal services, particularly **mass tort and legal claims administration**, not as broad experience across traditional law firms. Drezdan currently serves as fractional data and analytics leader for a company in this space (client never named).
 
-| Area | Status to state |
+Completed initial deliverables (may be described as delivered):
+
+| Deliverable | Status |
+|---|---|
+| Inbound contact center performance dashboard | Completed |
+| Operational reporting and initial KPI definitions | Completed |
+
+Ongoing initiatives and responsibilities (describe as current, ongoing work; never as finished implementations or with outcomes):
+
+| Area | Status |
 |---|---|
 | Fractional data and analytics leadership | Ongoing |
-| Enterprise data strategy and architecture | Confirm with Drezdan: completed vs ongoing |
-| Data warehouse modernization strategy | Strategy (state as strategic initiative unless implemented) |
-| Case management system integration strategy | Strategy |
-| Contact center performance analytics | Confirm: completed vs ongoing |
-| Operational reporting and KPI standardization | Confirm: completed vs ongoing |
-| Enterprise reporting strategy | Strategy |
-| Technology and vendor evaluation | Confirm |
-| Data governance and business metric definitions | Confirm |
+| Enterprise data strategy and architecture | Ongoing |
+| Data warehouse modernization strategy | Ongoing |
+| Case management system integration strategy | Ongoing |
+| Contact center performance analytics | Ongoing |
+| Operational KPI standardization | Ongoing |
+| Enterprise reporting strategy | Ongoing |
+| Technology and vendor evaluation | Ongoing |
+| Data governance and business metric definitions | Ongoing |
 
-Technologies that may be referenced where supported by the actual work: Snowflake, Filevine, Salesforce, Amazon Connect. No proprietary details, no fabricated outcomes, and completed implementations must be distinguished from ongoing strategic initiatives. This is enough for a Legal Services industry page and a `/work` entry once Drezdan marks each item completed or ongoing.
+Technologies that may be referenced where supported by the actual work: Snowflake, Filevine, Salesforce, Amazon Connect. No client name, no proprietary details, no fabricated outcomes. This is enough for a Legal Services industry page and a `/work` entry. None of it is in structured data yet: JSON-LD only states what is visible on the site, so it is added when that content is published (Phase C).
 
 **Practice pages (decision 9).** The four practices are already well described on `/capabilities`. Separate pages would only help if each can add deliverables, methods, related case studies and industries without repeating the band copy. Recommendation: defer until after Private Lending and the first articles; then start with **AI & Decision Intelligence**, which has the deepest proof. Keep `/capabilities` as the hub; practice pages target "how" intent and industry pages "who for" intent, to avoid overlap.
 
@@ -630,17 +641,16 @@ Baseline run before Phase A ships, then monthly.
 
 ## 11. Outstanding decisions for Drezdan
 
-Decisions 1 to 6 and 8 are settled; see section 13.
+Decisions 1 to 8 and 14 are settled; see section 13.
 
 | # | Decision | Recommendation |
 |---|---|---|
-| 7 | Entity facts for Phase B structured data | Confirm: founding month (or year only), location or area served, a company LinkedIn page or other profiles, whether to publish the contact email in JSON-LD, and approval to export the logo mark as a 512x512 PNG. |
 | 9 | Practice detail pages | Defer; start with AI & Decision Intelligence after Private Lending. |
 | 10 | Insights content system | MDX in the repo. |
 | 11 | Contact form endpoint | Keep `mailto` for now; a form backend later gives reliable conversion tracking. |
 | 12 | llms.txt | Defer until industry and insight pages exist. |
-| 13 | Privacy policy wording | Draft `/privacy` page added in the Phase A PR (2026-12-08). Drezdan to review the wording; it is not legal advice. GA4 stays off until it is deployed. |
-| 14 | Legal Services work status | Mark each item in the Phase C Legal Services table as completed or ongoing. |
+| 13 | Privacy policy wording | Approved and deployed 2026-12-08. It is not legal advice; revisit if the business adds new tools or audiences. |
+| 15 | Company profiles | Organization `sameAs` is empty because the company has no profiles of its own yet. When a LinkedIn company page (or similar) exists, add it to `entity.companyProfiles` in `app/content/site.ts`. |
 
 ---
 
@@ -650,10 +660,10 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 |---|---|
 | Audit and roadmap | Done (PR #9) |
 | A. Technical foundation and indexability | **Deployed 2026-12-08** (PR #9 roadmap, PR #10 Phase A). Production validated; see below. |
-| B. Structured data and entity architecture | Not started; needs decision 7 |
-| C. Industry and service content | Not started; Private Lending first, Legal Services after decision 14 |
+| B. Structured data and entity architecture | **Built 2026-12-08, in review** (Phase B PR). Not deployed. |
+| C. Industry and service content | Not started; Private Lending first. Legal Services facts confirmed (decision 14). |
 | D. Case study and Insights | Not started; needs decision 10 |
-| E. Analytics and measurement | Code foundation in Phase A (GA4 loader, events, GPC and opt-out handling). GA4 property created 2026-12-08; **analytics intentionally disabled** until the privacy policy is deployed. Remaining setup in section 14. |
+| E. Analytics and measurement | Code foundation in Phase A (GA4 loader, events, GPC and opt-out handling). **GA4 live in production 2026-12-08**; sitemaps submitted to Google and Bing. Next: conversions, AI referral channel, first benchmark run. |
 
 ### Phase A changes
 
@@ -698,17 +708,62 @@ Checked with live HTTP fetches and a hosted headless browser (the build sandbox 
 | Existing functionality: hero canvas present, 7 animation Pause controls on Home, NPV demo controls work, no console errors, no horizontal overflow at 390 px | Pass |
 | Global Privacy Control in production | Not meaningful until GA4 is enabled (nothing loads either way). Verified on the identical build locally (section 14.6); re-check after the env var is set. |
 
-### Outstanding items before Phase B
+### Production analytics validation (2026-12-08, https://www.drezdandale.com)
+
+GA4 Realtime confirmed receiving data by Drezdan. Event payloads were then checked in a hosted headless browser that runs Google's real `gtag.js` against the live site. Its GA4 requests were captured and inspected but **not sent to Google**, so no test traffic reached the property.
+
+| Check | Result |
+|---|---|
+| Page views on first load | One `page_view` per page |
+| Page views on in-site (client-side) navigation | One `page_view` per route change (enhanced measurement history events); no duplicate from the config call |
+| Back and forward buttons | One `page_view` per history step, which is GA4's normal behavior |
+| In-page anchor links (e.g. `/capabilities#engineering`) | No extra `page_view` |
+| `contact_cta_click` | Sent with `location` (e.g. `header`) and `topic` |
+| `contact_form_submit` | Sent with `topic` only; no name, company or message in any request |
+| `calendly_click`, `outbound_linkedin`, `assessment_cta_click` | Sent with `location` |
+| `case_study_engage` | Sent once per page view for the NPV demo, even after several interactions |
+| Consent and ads | Every request carries `npa=1` (no ad personalization) and consent state `G101` (ad storage denied, analytics granted) |
+| Global Privacy Control | With the signal on: no GA script, no `gtag`, no requests, no `_ga` cookies, across navigation |
+| Opt-out on /privacy | Immediately stops requests (including on client-side navigation), deletes `_ga` and `_ga_F7YES1N9PG` cookies, and the tag is not loaded on later pages. Opting back in clears the flag and page views resume. |
+| Personal data | None found in any captured request; page locations are paths only |
+
+Recommendation: GA4 enhanced measurement "Form interactions" is still on (it sends `form_start`; it carries only the field name, not contents). Turn it off as in section 14.4, since the site sends its own `contact_form_submit` and the mailto form has no real submission for GA4 to observe.
+
+### Phase B changes (2026-12-08, Phase B PR)
+
+| Item | Implementation |
+|---|---|
+| Entity facts | `entity` in `app/content/site.ts`: formation date 2026-03-13, base Chicago, IL, US (no street address), service area United States, founder profiles (LinkedIn, GitHub) kept apart from company profiles (none yet), education, the four industries. |
+| Business email | `site.email` is now the business address (Drezdan approved publishing it). It updates the footer, Contact page, Privacy page and JSON-LD together. |
+| Logo | `public/logo.png`: 512x512 PNG rendered from the existing vector app icon (`app/icon.svg`) with no design change. Google asks for at least 112x112. |
+| Builders | `app/lib/jsonld.ts` (site entities, page and breadcrumb nodes, `graph()`), `app/lib/pageGraphs.ts` (Capabilities, Assessment, Work, case study, Insights, events), `app/components/JsonLd.tsx` (escapes `<`). |
+| One graph per page | Every indexable page renders one `application/ld+json` `@graph` with Organization (`/#organization`), Person (`/#person`), WebSite (`/#website`) and its own nodes. All references are `@id`s. |
+| Organization | name, legalName, url, logo (ImageObject), description, slogan, foundingDate, founder, email, address (city, state, country only), areaServed United States, ContactPoint (business inquiries, email, Contact page), knowsAbout (four practices and four industries). No `sameAs` until the company has its own profiles. |
+| Person | name, jobTitle Founder, worksFor, url (About), image (headshot), alumniOf John Carroll University, knowsAbout, `sameAs` LinkedIn and GitHub (personal professional profiles). |
+| Page nodes | Home `WebPage` (about Organization); About `AboutPage` (mainEntity Person); Contact `ContactPage`; Capabilities `WebPage` + four `Service` nodes with offer catalogs from the visible capability lists; Assessment `WebPage` + `Service` with the published $14,000 fixed-price `Offer`; Work `CollectionPage` with an `ItemList` of all 13 projects; case study `WebPage` + `Article` (author Person, publisher Organization, about Private Lending); Insights `CollectionPage`; events `WebPage` + `Event` (online, performer Person); Privacy `WebPage`. `BreadcrumbList` on every page except Home. |
+| Not included, on purpose | Legal Services detail and other unpublished facts (JSON-LD only states what the site shows); FAQPage (no visible FAQs); `ProfessionalService`/`LocalBusiness` (no public address); SearchAction (no site search). |
+| Cosmetic fixes | 404 page has its own social title. Home canonical: the raw HTML Next.js renders already matches the sitemap (`https://www.drezdandale.com`, no trailing slash); the slash seen in the production check came from the crawler's normalization, so no change was needed. JSON-LD uses the same form. |
+
+### Phase B validation (2026-12-08, local production build)
+
+- `next build`, `eslint` and `tsc --noEmit` pass.
+- All 10 indexable pages render exactly one JSON-LD block; every `@id` reference resolves inside its page's graph; each page node's `url` equals the page's canonical link.
+- Every type and property checked against the current schema.org vocabulary (types exist, each property is valid for its type): no errors.
+- Visual regression: full-page screenshots of 10 pages at 390 and 1440 px are pixel-identical before and after, except where the email address appears (footer, Contact, Privacy), which is the intended change. Page heights are unchanged.
+- Schema Markup Validator (validator.schema.org) on the Vercel preview, all 10 pages: **0 errors, 0 warnings**.
+- Google Rich Results Test now requires a signed-in Google account, so it could not be run from the test browser. Checked by hand against Google's documentation instead: Organization (url, logo), BreadcrumbList (position, name, item) and Article (headline, image, author, dates) have all required and recommended fields. Event has the required name, startDate and location; Google may warn about the optional image, endDate, offers and organizer, which the site does not state. Drezdan can run the test while signed in after deploy (section 14).
+
+### Outstanding items before Phase B (status 2026-12-08)
 
 | Item | Owner | Severity |
 |---|---|---|
-| Submit `https://www.drezdandale.com/sitemap.xml` in Search Console and Bing | Drezdan | Required |
-| Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` (Production), redeploy, then verify GA4 Realtime, GPC and opt-out live | Drezdan, then Claude to re-validate | Required for Phase E |
-| Home canonical renders as `https://www.drezdandale.com/` while sitemap and `og:url` use no trailing slash; equivalent URLs, harmless | Claude, fold into Phase B | Cosmetic |
-| 404 page inherits the root social title; it is `noindex`, so no search impact | Claude, optional | Cosmetic |
+| Submit `https://www.drezdandale.com/sitemap.xml` in Search Console and Bing | Drezdan | Done 2026-12-08 |
+| Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` (Production), redeploy, then verify GA4 Realtime, GPC and opt-out live | Drezdan, then Claude | Done 2026-12-08. Live check: the GA4 tag with `G-F7YES1N9PG` loads on every page; with Global Privacy Control on, or after opting out on /privacy, neither GA script is rendered; opting back in restores it. Collection itself (hits in Realtime) could not be observed from the test browsers, which block Google Analytics; Drezdan to confirm in GA4 Realtime. |
+| Home canonical trailing slash | Claude | Resolved in Phase B (no mismatch in the raw HTML) |
+| 404 page inherits the root social title | Claude | Fixed in Phase B |
 | Home LCP 2.7 s in lab tests; confirm with field Core Web Vitals in Search Console after ~28 days of data | Claude, monitor | Low |
-| Decision 7 (entity facts) needed to start Phase B structured data | Drezdan | Blocks Phase B |
-| Decision 14 (Legal Services items: completed vs ongoing) | Drezdan | Blocks Legal Services content (Phase C) |
+| Decision 7 (entity facts) | Drezdan | Confirmed 2026-12-08 |
+| Decision 14 (Legal Services items: completed vs ongoing) | Drezdan | Confirmed 2026-12-08 |
 
 ---
 
@@ -729,6 +784,10 @@ Checked with live HTTP fetches and a hosted headless browser (the build sandbox 
 | 2026-12-08 | Phase A deployment approved; PR #9 then PR #10 merged and deployed. GA4 env var stays unset for now. | Drezdan |
 | 2026-12-08 | GA4 event and user data retention set to 14 months. | Drezdan |
 | 2026-12-08 | All external platforms configured: Search Console verified via DNS, Bing imported, GA4 production stream live, Bot Management set. GA4 env var stays unset. After Phase A deploys, Drezdan submits sitemaps, sets the GA4 variable and validates collection; then Phase B. | Drezdan |
+| 2026-12-08 | PR #11 (roadmap update) approved and merged. Sitemaps submitted to Google and Bing; `NEXT_PUBLIC_GA_MEASUREMENT_ID` set in Production. | Drezdan |
+| 2026-12-08 | Entity facts for structured data (decision 7): brand Drezdan Analytics; legal entity Drezdan Analytics LLC; founder Drezdan Dale; founded March 2026, LLC formed March 13, 2026; based in Chicago, Illinois, US; serves the United States; business email may be published; LinkedIn and GitHub are personal profiles, kept apart from company profiles; no street address; export the logo as PNG without changing its design. | Drezdan |
+| 2026-12-08 | Legal Services status (decision 14): completed initial deliverables are an inbound contact center performance dashboard and operational reporting with initial KPI definitions; all other listed areas are ongoing. Client stays confidential. | Drezdan |
+| 2026-12-08 | Phase B approved to build; separate PR, no deploy without approval. | Drezdan |
 | 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
 
 ---
@@ -760,9 +819,9 @@ Vercel > project > Firewall. Confirm Attack Mode is off and the **AI Bots** mana
 | Bing Webmaster Tools | Imported from Search Console (2026-12-08) |
 | GA4 property and web stream | Done: `G-F7YES1N9PG`, enhanced measurement on |
 | GA4 data retention (event and user) | Set to 14 months (confirmed by Drezdan 2026-12-08), matching the privacy policy |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel | **Not set on purpose** until the privacy policy is live |
-| Privacy policy | Draft in the Phase A PR, awaiting review |
-| Sitemap submission (Google, Bing) | After Phase A is deployed |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel | Set in Production (2026-12-08) |
+| Privacy policy | Live since 2026-12-08 |
+| Sitemap submission (Google, Bing) | Done (2026-12-08) |
 
 **Turning analytics on (only after the privacy page is in production):** Vercel > Settings > Environment Variables > add `NEXT_PUBLIC_GA_MEASUREMENT_ID` = `G-F7YES1N9PG`, environment **Production** only, then redeploy. The value is inlined at build time, so it takes effect only after a new deployment. To turn analytics off again, delete the variable and redeploy.
 

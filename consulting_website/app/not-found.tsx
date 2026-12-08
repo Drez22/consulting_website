@@ -6,6 +6,7 @@ import SiteHeader from "./components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "Page not found",
+  openGraph: { title: "Page not found | Drezdan Analytics" },
 };
 
 const links = [

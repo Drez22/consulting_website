@@ -7,6 +7,8 @@ import LifecycleTimeline from "../../components/LifecycleTimeline";
 import PracticeBand from "../../components/PracticeBand";
 import SectionHead from "../../components/SectionHead";
 import { practices } from "../../content/practices";
+import JsonLd from "../../components/JsonLd";
+import { capabilitiesGraph } from "../../lib/pageGraphs";
 
 export const metadata: Metadata = pageMetadata("capabilities");
 
@@ -24,6 +26,7 @@ const models = [
 export default function CapabilitiesPage() {
   return (
     <>
+      <JsonLd data={capabilitiesGraph()} />
       <section className="surface-ivory">
         <div className="wrap pt-16 pb-20 md:pt-24 md:pb-28 grid gap-10 lg:grid-cols-12 lg:gap-8 items-end">
           <SectionHead

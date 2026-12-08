@@ -5,6 +5,8 @@ import Arrow from "../../components/Arrow";
 import SectionHead from "../../components/SectionHead";
 import { site } from "../../content/site";
 import { formatEventDate, getVisibleEvents, isUpcoming, type EventItem } from "../../events/data";
+import JsonLd from "../../components/JsonLd";
+import { insightsGraph } from "../../lib/pageGraphs";
 
 export const metadata: Metadata = pageMetadata("insights");
 
@@ -39,6 +41,7 @@ export default function InsightsPage() {
 
   return (
     <>
+      <JsonLd data={insightsGraph(all)} />
       <section className="surface-ivory">
         <div className="wrap pt-16 pb-16 md:pt-24 md:pb-20">
           <SectionHead

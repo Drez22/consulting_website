@@ -79,7 +79,7 @@ export const routes = {
     title: "Contact",
     description: "Start a conversation about a business problem, an assessment or a speaking engagement.",
     eyebrow: "Let's Talk",
-    updated: "2026-12-07",
+    updated: "2026-12-08",
   },
   privacy: {
     path: "/privacy",

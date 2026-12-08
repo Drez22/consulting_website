@@ -5,6 +5,8 @@ import Arrow from "../../components/Arrow";
 import ClosingCta from "../../components/ClosingCta";
 import OpenOnHash from "../../components/OpenOnHash";
 import { collection, featured } from "../../content/work";
+import JsonLd from "../../components/JsonLd";
+import { workGraph } from "../../lib/pageGraphs";
 
 export const metadata: Metadata = pageMetadata("work");
 
@@ -13,6 +15,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default function WorkPage() {
   return (
     <>
+      <JsonLd data={workGraph()} />
       <OpenOnHash />
 
       {/* 1 Introduction: compact, so the work starts above the fold */}
