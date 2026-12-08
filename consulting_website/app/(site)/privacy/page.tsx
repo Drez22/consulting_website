@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import AnalyticsOptOut from "../../components/AnalyticsOptOut";
 import { site } from "../../content/site";
 import { pageMetadata } from "../../lib/metadata";
+import JsonLd from "../../components/JsonLd";
+import { graph, routeNodes } from "../../lib/jsonld";
 
 export const metadata: Metadata = pageMetadata("privacy");
 
@@ -10,6 +12,7 @@ const updated = "December 8, 2026";
 export default function PrivacyPage() {
   return (
     <section className="surface-ivory">
+      <JsonLd data={graph(routeNodes("privacy"))} />
       <div className="wrap pt-16 pb-24 md:pt-24 md:pb-32">
         <div className="max-w-3xl">
           <p className="eyebrow">Privacy</p>

@@ -13,6 +13,8 @@ import SectionHead from "../components/SectionHead";
 import { practices } from "../content/practices";
 import { formatEventDate, getRecentItems } from "../events/data";
 import { founderPhoto } from "../content/site";
+import JsonLd from "../components/JsonLd";
+import { graph, ids, routeNodes } from "../lib/jsonld";
 
 export const metadata: Metadata = pageMetadata("home");
 
@@ -22,6 +24,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={graph(routeNodes("home", { extra: { about: { "@id": ids.organization } } }))} />
       {/* 01 Hero */}
       <section className="surface-ink" aria-labelledby="hero-title">
         <div className="wrap pt-14 pb-12 md:pt-20 lg:pt-14 grid gap-14 lg:grid-cols-12 lg:gap-8 items-center">

@@ -5,6 +5,8 @@ import { buildMetadata } from "../../../lib/metadata";
 import Arrow from "../../../components/Arrow";
 import SlideDeck from "../../../events/components/SlideDeck";
 import { formatEventDate, getEvent, getVisibleEvents } from "../../../events/data";
+import JsonLd from "../../../components/JsonLd";
+import { eventGraph } from "../../../lib/pageGraphs";
 
 export const dynamicParams = false;
 
@@ -26,6 +28,7 @@ export default async function EventPage({ params }: { params: Promise<{ slug: st
 
   return (
     <>
+      <JsonLd data={eventGraph(event)} />
       <section className="surface-ivory">
         <div className="wrap pt-12 pb-12 md:pt-16 md:pb-16">
           <Link href="/insights#speaking" className="link font-mono text-xs uppercase tracking-[0.12em] opacity-80 hover:opacity-100">

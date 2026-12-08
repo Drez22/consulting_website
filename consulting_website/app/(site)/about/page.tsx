@@ -3,6 +3,8 @@ import { pageMetadata } from "../../lib/metadata";
 import Image from "next/image";
 import ClosingCta from "../../components/ClosingCta";
 import { principles } from "../../content/principles";
+import JsonLd from "../../components/JsonLd";
+import { graph, ids, routeNodes } from "../../lib/jsonld";
 
 export const metadata: Metadata = pageMetadata("about");
 
@@ -33,6 +35,7 @@ const functions = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={graph(routeNodes("about", { type: "AboutPage", extra: { mainEntity: { "@id": ids.person } } }))} />
       <section className="surface-ivory">
         <div className="wrap pt-16 pb-20 md:pt-24 md:pb-28 grid gap-12 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0">
           <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2">

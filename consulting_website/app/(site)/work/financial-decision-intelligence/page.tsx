@@ -3,6 +3,8 @@ import { pageMetadata } from "../../../lib/metadata";
 import { CaseCapabilities, CaseDisclosure, CaseHero, CaseNarrative, CaseSectionHead, CaseStats } from "../../../components/CaseStudy";
 import ClosingCta from "../../../components/ClosingCta";
 import NpvDemo from "../../../components/NpvDemo";
+import JsonLd from "../../../components/JsonLd";
+import { caseStudyGraph } from "../../../lib/pageGraphs";
 
 export const metadata: Metadata = pageMetadata("fdi");
 
@@ -56,6 +58,7 @@ const capabilities = [
 export default function CaseStudy() {
   return (
     <>
+      <JsonLd data={caseStudyGraph()} />
       <CaseHero
         eyebrow="Case study / Private lending"
         title="Financial Decision Intelligence Platform"

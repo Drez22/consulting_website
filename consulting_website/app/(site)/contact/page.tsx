@@ -3,12 +3,15 @@ import { pageMetadata } from "../../lib/metadata";
 import ContactForm from "../../components/ContactForm";
 import { site } from "../../content/site";
 import Arrow from "../../components/Arrow";
+import JsonLd from "../../components/JsonLd";
+import { graph, ids, routeNodes } from "../../lib/jsonld";
 
 export const metadata: Metadata = pageMetadata("contact");
 
 export default function ContactPage() {
   return (
     <section className="surface-ivory">
+      <JsonLd data={graph(routeNodes("contact", { type: "ContactPage", extra: { about: { "@id": ids.organization } } }))} />
       <div className="wrap pt-16 pb-24 md:pt-24 md:pb-32 grid gap-16 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <p className="eyebrow">Let&apos;s Talk</p>
