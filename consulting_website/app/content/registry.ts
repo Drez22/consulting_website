@@ -81,6 +81,14 @@ export const routes = {
     eyebrow: "Let's Talk",
     updated: "2026-12-07",
   },
+  privacy: {
+    path: "/privacy",
+    title: "Privacy Policy",
+    description: "How Drezdan Analytics handles information from website visitors, including analytics, email and scheduling.",
+    eyebrow: "Privacy",
+    image: "/opengraph-image",
+    updated: "2026-12-08",
+  },
 } satisfies Record<string, RouteEntry>;
 
 export type RouteKey = keyof typeof routes;

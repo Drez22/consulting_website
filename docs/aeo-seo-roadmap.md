@@ -639,7 +639,7 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 | 10 | Insights content system | MDX in the repo. |
 | 11 | Contact form endpoint | Keep `mailto` for now; a form backend later gives reliable conversion tracking. |
 | 12 | llms.txt | Defer until industry and insight pages exist. |
-| 13 | Privacy policy before GA4 goes live | Google Analytics terms require a privacy disclosure. Recommend a short `/privacy` page (Drezdan to approve wording) published before the GA4 measurement ID is set. |
+| 13 | Privacy policy wording | Draft `/privacy` page added in the Phase A PR (2026-12-08). Drezdan to review the wording; it is not legal advice. GA4 stays off until it is deployed. |
 | 14 | Legal Services work status | Mark each item in the Phase C Legal Services table as completed or ongoing. |
 
 ---
@@ -653,7 +653,7 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 | B. Structured data and entity architecture | Not started; needs decision 7 |
 | C. Industry and service content | Not started; Private Lending first, Legal Services after decision 14 |
 | D. Case study and Insights | Not started; needs decision 10 |
-| E. Analytics and measurement | Code foundation shipped in Phase A (GA4 loader and events, off until configured). Accounts, key events and channel groups are manual (section 14). |
+| E. Analytics and measurement | Code foundation in Phase A (GA4 loader, events, GPC and opt-out handling). GA4 property created 2026-12-08; **analytics intentionally disabled** until the privacy policy is deployed. Remaining setup in section 14. |
 
 ### Phase A changes
 
@@ -669,6 +669,7 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 | Industry vocabulary | About "Industries" list now matches the homepage: Private Lending, Banking, Financial Services, Legal Services. Home meta description names them once. |
 | Analytics | `app/components/Analytics.tsx` + `app/lib/analytics.ts`. Loads GA4 only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set and the browser sends no Global Privacy Control signal. Ads storage, Google signals and ad personalization off. Events: `contact_cta_click`, `assessment_cta_click`, `calendly_click`, `outbound_linkedin`, `case_study_engage`, `contact_form_submit` (topic only, never form contents). |
 | Verification | Optional `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` env vars render meta tags. DNS verification is preferred. |
+| Privacy | Draft `/privacy` page (in the site design, linked from the footer, in the sitemap) describing the mailto contact form, Calendly, GA4 configuration, Vercel hosting, GPC and opt-out. `AnalyticsOptOut` control stores a per-browser opt-out that the GA4 loader honors. |
 
 ### Phase A validation (2026-12-07, local production build)
 
@@ -693,6 +694,8 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 | 2026-12-07 | Four specialty industries standardized everywhere (copy, metadata, structured data), used naturally rather than repeated on every page. About copy may change to match. | Drezdan |
 | 2026-12-07 | Analytics stack: GA4, Google Search Console, Bing Webmaster Tools. No credentials in code, no personal data in events, no unnecessary scripts. | Drezdan |
 | 2026-12-07 | Phase A approved to build. No production deploy until Drezdan reviews. | Drezdan |
+| 2026-12-08 | GA4 property and production web stream created (Measurement ID `G-F7YES1N9PG`, enhanced measurement on). **Keep analytics disabled** until the privacy policy is deployed and consent requirements are addressed. | Drezdan |
+| 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
 
 ---
 
@@ -713,6 +716,20 @@ Vercel > project > Firewall. Confirm Attack Mode is off and the **AI Bots** mana
 **3. Bing Webmaster Tools**
 1. bing.com/webmasters > Import from Google Search Console (fastest), or add the site and verify by DNS or by setting `BING_SITE_VERIFICATION` to the `msvalidate.01` value.
 2. Submit the sitemap. Check the AI Performance report once data accrues.
+
+### Setup status (2026-12-08)
+
+| Step | Status |
+|---|---|
+| Vercel firewall / Bot Management | Done (Drezdan) |
+| Search Console Domain property | DNS TXT added, verification pending propagation |
+| Bing Webmaster Tools | Waiting on Search Console, then import |
+| GA4 property and web stream | Done: `G-F7YES1N9PG`, enhanced measurement on |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel | **Not set on purpose** until the privacy policy is live |
+| Privacy policy | Draft in the Phase A PR, awaiting review |
+| Sitemap submission (Google, Bing) | After Phase A is deployed |
+
+**Turning analytics on (only after the privacy page is in production):** Vercel > Settings > Environment Variables > add `NEXT_PUBLIC_GA_MEASUREMENT_ID` = `G-F7YES1N9PG`, environment **Production** only, then redeploy. The value is inlined at build time, so it takes effect only after a new deployment. To turn analytics off again, delete the variable and redeploy.
 
 **4. Google Analytics 4**
 1. analytics.google.com > Admin > Create property "Drezdan Analytics" (US, USD) > Web data stream for `https://www.drezdandale.com`. Keep Enhanced measurement on (page views, scrolls, outbound clicks); turn off "Form interactions" (the site sends its own `contact_form_submit`).

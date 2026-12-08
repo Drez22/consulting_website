@@ -2,12 +2,12 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { track } from "../lib/analytics";
+import { OPT_OUT_KEY, track } from "../lib/analytics";
 
 /*
   Google Analytics 4, loaded only when NEXT_PUBLIC_GA_MEASUREMENT_ID is set
-  (production only) and the visitor has not sent a Global Privacy Control
-  signal. Advertising storage and signals are off: the site uses analytics
+  (production only), the visitor has not sent a Global Privacy Control
+  signal and has not opted out on /privacy. Advertising storage and signals are off: the site uses analytics
   for measurement only.
 
   Conversion and engagement events are captured with one delegated click
@@ -35,8 +35,9 @@ export default function Analytics() {
 
   useEffect(() => {
     const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the GPC signal is only readable in the browser
-    if (GA_ID && !gpc) setEnabled(true);
+    const optedOut = localStorage.getItem(OPT_OUT_KEY) === "1";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- GPC and the opt-out flag are only readable in the browser
+    if (GA_ID && !gpc && !optedOut) setEnabled(true);
   }, []);
 
   useEffect(() => {
