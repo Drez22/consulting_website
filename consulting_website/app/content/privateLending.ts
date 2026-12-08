@@ -13,8 +13,12 @@ export const hero = {
 };
 
 // Loan segments are published only after Drezdan confirms firsthand
-// experience with each one (decision C3). Empty means the line is not shown.
-export const loanTypes: string[] = [];
+// experience with each one (decision C3). All five confirmed 2026-12-08,
+// both in-house and through the consultancy.
+export const loanTypes = {
+  segments: ["bridge", "fix-and-flip", "ground-up construction", "rental", "DSCR"],
+  sentence: "I have worked with bridge, fix-and-flip, ground-up construction, rental, and DSCR lending, both inside a lender and through my consultancy.",
+};
 
 export const background = {
   eyebrow: "Why lenders work with me",
@@ -30,7 +34,7 @@ export const background = {
     },
     {
       label: "Through my consultancy",
-      body: "Since founding Drezdan Analytics in 2026, my work in private lending has included a financial decision platform for distressed assets, an AI servicing workflow, a marketing data foundation and credit risk analysis.",
+      body: "Since founding Drezdan Analytics in 2026, my work in private lending has included a financial decision platform for distressed assets, an AI servicing workflow, a marketing data foundation, and credit risk analysis.",
     },
     {
       label: "Why it matters",
@@ -131,24 +135,23 @@ export const caseStudies = {
   title: "Four engagements across the lifecycle.",
   note: "Client names and proprietary details are withheld.",
   items: [
-    { id: "fdi", stage: "04", kind: "Custom decision platform", valueLabel: "Business value" },
-    { id: "intelligent-servicing-automation", stage: "03", kind: "Applied AI workflow", valueLabel: "Intended business value" },
-    { id: "marketing-attribution-ecosystem", stage: "01", kind: "Data foundation design", valueLabel: "Intended business value" },
-    { id: "credit-risk-delinquency-modeling", stage: "02", kind: "Statistical analysis", valueLabel: "Business value" },
+    { id: "fdi", stage: "04", kind: "Custom decision platform", status: "Completed", valueLabel: "Business value" },
+    { id: "intelligent-servicing-automation", stage: "03", kind: "Applied AI workflow", status: "Completed", valueLabel: "Intended business value" },
+    { id: "marketing-attribution-ecosystem", stage: "01", kind: "Data foundation", status: "Implemented", valueLabel: "Intended business value" },
+    { id: "credit-risk-delinquency-modeling", stage: "02", kind: "Statistical analysis", status: "Completed", valueLabel: "Business value" },
   ],
 };
 
-export type Opportunity = { title: string; body: string; related: string };
+export type Opportunity = { title: string; body: string; related?: string };
 
 export const opportunities = {
   eyebrow: "Opportunities",
   title: "More problems I can help lenders solve.",
-  lede: "These are opportunities, not finished lending case studies. Each one draws on related work, listed with it.",
+  lede: "These are opportunities, not finished lending case studies. Where I have related experience, it is listed with the opportunity.",
   items: [
     {
       title: "Borrower intelligence",
       body: "Bring a borrower's applications, loans, payment history and conversations into one view, so originators and servicers see the whole relationship.",
-      related: "Customer Data Pipeline and Customer Cohort Model work.",
     },
     {
       title: "Loan origination and servicing system integration",
@@ -192,17 +195,17 @@ export const faq = {
   items: [
     {
       q: "How can private lenders use AI in their servicing operations?",
-      a: "Start with the document-heavy work that takes up your servicers' time. In the servicing workflow I designed and built, AI reads incoming email, classifies the attached documents, checks them against business rules, captures the data in structured form and drafts the response. Anything that does not pass goes to a person. The aim is more servicing capacity without the same growth in manual review, with people still deciding the exceptions.",
+      a: "Start with the document-heavy work that takes up your servicers' time. In the servicing workflow I designed and built, AI reads incoming email, classifies the attached documents, checks them against business rules, captures the data in structured form and drafts the response. Anything that does not pass goes to a human for review. The aim is more servicing capacity without the same growth in manual review, with people still deciding the exceptions.",
       more: { label: "Intelligent Servicing Automation", href: "/work#intelligent-servicing-automation" },
     },
     {
       q: "How should a lender evaluate different resolution strategies for nonperforming loans?",
-      a: "Compare every strategy on the same basis. For each asset, project monthly cash flow, net present value and profitability under each path, using one governed set of assumptions with best, base and worst cases. Keep every version of those inputs so you can explain a decision later. That is the approach behind the decision platform I built, which evaluates 28 scenarios per asset.",
+      a: "Compare every strategy on the same basis. For each asset, project monthly cash flow, net present value and profitability under each path, using one governed set of assumptions with best, base, and worst cases. Keep every version of those inputs so you can explain a decision months later. That is the approach behind the decision platform I built, which evaluates 28 scenarios per asset.",
       more: { label: "Financial Decision Intelligence Platform", href: "/work/financial-decision-intelligence" },
     },
     {
       q: "How can a lender connect marketing spend to funded loans?",
-      a: "Connect the systems that each hold part of the story: advertising platforms, website analytics, the CRM and the loan origination system. The hard part is identity, recognizing the same borrower in every system so a click can be followed to an application and then to a funded loan. With that foundation in place, channels can be compared on funded loans rather than leads.",
+      a: "Connect the systems that each hold part of the story: advertising platforms, website analytics, the CRM, and the loan origination system. The hard part is identity resolution, recognizing the same borrower in every system so a click can be followed to an application and then to a funded loan. With that foundation in place, channels can be compared on funded loans rather than leads.",
       more: { label: "Marketing Attribution & Data Foundation", href: "/work#marketing-attribution-ecosystem" },
     },
     {

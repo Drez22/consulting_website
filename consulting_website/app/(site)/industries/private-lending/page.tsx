@@ -73,8 +73,8 @@ export default function PrivateLendingPage() {
               {hero.title}
             </h1>
             <p className="lede mt-8 max-w-2xl muted">{hero.lede}</p>
-            {loanTypes.length > 0 && (
-              <p className="mt-5 max-w-2xl text-[0.9375rem] opacity-80">Lending experience: {loanTypes.join(", ")}.</p>
+            {loanTypes.segments.length > 0 && (
+              <p className="mt-5 max-w-2xl text-[0.9375rem] opacity-80">{loanTypes.sentence}</p>
             )}
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
               <Link href={closing.cta.href} className="btn btn-primary">
@@ -199,7 +199,7 @@ export default function PrivateLendingPage() {
                     className="group flex h-full flex-col border border-ivory/15 p-6 md:p-8 transition-colors duration-200 hover:border-brand"
                   >
                     <p className="font-mono text-xs uppercase tracking-[0.12em] opacity-70">
-                      Stage {item.stage} / {item.kind}
+                      Stage {item.stage} / {item.kind} / {item.status}
                     </p>
                     <h3 className="h3 mt-4 decoration-brand decoration-2 underline-offset-[5px] group-hover:underline">{c.title}</h3>
                     <p className="mt-3 muted text-pretty">{c.subtitle}</p>
@@ -230,10 +230,12 @@ export default function PrivateLendingPage() {
               <li key={o.title} className="border-b border-ink/15 py-7 reveal">
                 <h3 className="text-lg font-semibold tracking-[-0.01em]">{o.title}</h3>
                 <p className="mt-2 text-pretty">{o.body}</p>
-                <p className="mt-3 text-sm muted">
-                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em]">Related experience: </span>
-                  {o.related}
-                </p>
+                {o.related && (
+                  <p className="mt-3 text-sm muted">
+                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em]">Related experience: </span>
+                    {o.related}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

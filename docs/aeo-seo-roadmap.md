@@ -661,7 +661,7 @@ Decisions 1 to 8, 14 and C1 to C8 are settled; see section 13.
 | Audit and roadmap | Done (PR #9) |
 | A. Technical foundation and indexability | **Deployed 2026-12-08** (PR #9 roadmap, PR #10 Phase A). Production validated; see below. |
 | B. Structured data and entity architecture | **Deployed 2026-12-08** (PR #12). Production validated; see below. |
-| C. Industry and service content | **Private Lending page built 2026-12-08** (Phase C PR, preview only). Decisions C1 to C8 settled (section 13). Awaiting Drezdan's copy review and confirmation of the items in "Phase C: needs confirmation" below. **Not deployed.** |
+| C. Industry and service content | **Private Lending page built 2026-12-08** (Phase C PR, preview only). Decisions C1 to C8 settled (section 13). Drezdan's copy edits and confirmations applied 2026-12-08 (see "Phase C: confirmations"); awaiting final page approval. **Not deployed.** |
 | D. Case study and Insights | Not started; needs decision 10 |
 | E. Analytics and measurement | Code foundation in Phase A (GA4 loader, events, GPC and opt-out handling). **GA4 live in production 2026-12-08**; sitemaps submitted to Google and Bing. Next: conversions, AI referral channel, first benchmark run. |
 
@@ -796,16 +796,17 @@ Evidence classification on the page: each lifecycle item is labelled **Client wo
 | Analytics (dummy ID): `contact_cta_click` with `location` `pl-hero-title` and `closing-cta`, topic `project`; `assessment_cta_click` from the FAQ (`pl-faq-title`); no personal data; no console errors | Pass |
 | Schema Markup Validator on the PR 14 preview (Private Lending, Home, About, FDI) | 0 errors, 0 warnings; preview sitemap lists the page |
 
-### Phase C: needs confirmation (Drezdan)
+### Phase C: confirmations (Drezdan, 2026-12-08)
 
-| Item | Why |
+| Item | Decision |
 |---|---|
-| Loan types: bridge, fix-and-flip, construction, rental, DSCR | C3: publish only segments with firsthand experience. Nothing is published yet. |
-| Implementation status of FDI, ISA, Marketing Attribution, Credit Risk (completed, ongoing, in production) | Copy must not say delivered or deployed without confirmation. |
-| "Through my consultancy" background sentence | Describes consultancy work for lending organizations. |
-| In-house experience items (reporting owned while employed at a lender) | Sourced from the JCU talk; confirm wording. |
-| "Related experience" lines on each opportunity | Each must point to real work. |
-| FAQ answers | Drafted opinions in Drezdan's voice; questions are not presented as asked by prospects. |
+| Loan types | All five confirmed, both in-house and through the consultancy: bridge, fix-and-flip, ground-up construction, rental, DSCR. Published as one sentence under the hero. |
+| Implementation status | FDI completed; Intelligent Servicing Automation completed; Marketing Attribution & Data Foundation implemented; Credit Risk & Delinquency Modeling completed. Shown on each case study card. Value statements keep their existing labels ("Intended business value" where no outcome is measured). |
+| "Through my consultancy" sentence | Confirmed. |
+| In-house experience items | Confirmed. |
+| "Related experience" lines | Confirmed, except Borrower intelligence, which now has none. |
+| FAQ answers | Edited and confirmed by Drezdan in the draft copy doc. |
+| Open | `/work` still describes Marketing Attribution as "Designed" (solution and value). Drezdan to decide whether to update that copy now that it is implemented. |
 
 ### Phase C success measures (evaluate at 30, 60 and 90 days after deploy)
 
