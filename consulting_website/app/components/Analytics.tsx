@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { OPT_OUT_KEY, track } from "../lib/analytics";
+import { GA_ID, OPT_OUT_KEY, track } from "../lib/analytics";
 
 /*
   Google Analytics 4, loaded only when NEXT_PUBLIC_GA_MEASUREMENT_ID is set
@@ -20,8 +20,6 @@ import { OPT_OUT_KEY, track } from "../lib/analytics";
   contact_form_submit is sent by the contact form itself. Page views,
   scroll depth and outbound clicks come from GA4 enhanced measurement.
 */
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 function locationOf(el: Element): string {
   if (el.closest("header")) return "header";

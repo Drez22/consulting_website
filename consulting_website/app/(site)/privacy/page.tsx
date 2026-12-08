@@ -55,6 +55,10 @@ export default function PrivacyPage() {
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="link-underlined">
                   privacy policy<span className="sr-only"> (opens in a new tab)</span>
                 </a>
+                , and you can read{" "}
+                <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="link-underlined">
+                  how Google uses information from sites that use its services<span className="sr-only"> (opens in a new tab)</span>
+                </a>
                 . Analytics data is kept for 14 months.
               </p>
             </Block>

@@ -695,6 +695,7 @@ Decisions 1 to 6 and 8 are settled; see section 13.
 | 2026-12-07 | Analytics stack: GA4, Google Search Console, Bing Webmaster Tools. No credentials in code, no personal data in events, no unnecessary scripts. | Drezdan |
 | 2026-12-07 | Phase A approved to build. No production deploy until Drezdan reviews. | Drezdan |
 | 2026-12-08 | GA4 property and production web stream created (Measurement ID `G-F7YES1N9PG`, enhanced measurement on). **Keep analytics disabled** until the privacy policy is deployed and consent requirements are addressed. | Drezdan |
+| 2026-12-08 | Privacy policy approach, design and tone approved; Phase A deployment approved once the privacy review items are addressed. GA4 env var to be set by Drezdan separately after the privacy page is live. | Drezdan |
 | 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
 
 ---
@@ -740,8 +741,46 @@ Vercel > project > Firewall. Confirm Attack Mode is off and the **AI Bots** mana
 6. Admin > Product links: link Search Console.
 7. Qualified leads: after a real conversation, log it in the benchmark spreadsheet (date, source, industry). Upgrade to a GA4 Measurement Protocol import later if volume justifies it.
 
-**5. Privacy and consent (decision 13)**
-- GA4's terms require disclosing analytics use in a privacy policy. Publish a short `/privacy` page before setting the measurement ID.
-- What Phase A already does: no ad storage, no Google signals, no ad personalization, no personal data in events, and no loading at all when a browser sends Global Privacy Control (California and several other states treat GPC as a valid opt-out signal).
-- A cookie consent banner is not generally required for US-only visitors with this configuration. If the site starts targeting EU/UK visitors, add a consent banner and switch the `analytics_storage` default to denied until consent.
-- Vercel preview deployments do not load GA4 unless the variable is also set for Preview.
+**5. GA4 admin settings to confirm before turning analytics on**
+
+The site code enforces the ad and signals settings on every page load, but the property settings should match so the privacy policy stays accurate. In GA4 > Admin (property column):
+
+| Setting | Where | Required value |
+|---|---|---|
+| Event data retention | Data collection and modification > Data retention | **14 months** (new properties default to 2 months; the privacy policy states 14) |
+| User data retention | Same screen | **14 months** |
+| Google signals | Data collection and modification > Data collection | **Off** |
+| Ads personalization | Same screen, "Advanced settings to allow for ads personalization" | **Off for all regions** |
+| Google Ads / other ads links | Product links | **None linked** |
+| Enhanced measurement: Form interactions | Data streams > web stream > Enhanced measurement | **Off** (the site sends its own `contact_form_submit`; Google's form events add nothing) |
+| Enhanced measurement: Site search | Same | Off (the site has no search) |
+| Data sharing settings | Account settings > Data sharing | Turn off anything not needed; "Google technical support" is fine to keep |
+
+**6. Privacy and consent**
+
+Privacy validation (2026-12-08, automated browser test against a production build with a test measurement ID; Google endpoints stubbed):
+
+| Check | Result |
+|---|---|
+| GA4 loads when configured and no privacy signal is present | Pass |
+| `allow_google_signals: false`, `allow_ad_personalization_signals: false` in config | Pass |
+| Consent defaults: `ad_storage`, `ad_user_data`, `ad_personalization` denied | Pass |
+| `contact_form_submit` carries only `topic`; name, company, email and message never appear in the data layer or any analytics request | Pass |
+| Global Privacy Control: GA4 never loads, zero requests across three pages | Pass |
+| Opt-out stops collection immediately on the current page (`ga-disable-<ID>`) and deletes `_ga` cookies | Pass |
+| No events after opt-out, across client-side navigation | Pass |
+| Opt-out persists after refresh and on a later visit (new session, same browser) | Pass |
+| Opting back in restores analytics on the next page load | Pass |
+
+Not testable here: real requests to Google (the sandbox cannot reach Google's servers). After go-live, confirm in GA4 > Reports > Realtime and with the browser's network panel that requests carry no form contents.
+
+Known limits, stated plainly:
+- The opt-out is per browser (localStorage). Clearing site data or using another browser or device resets it. The privacy page says "in this browser".
+- Page URLs are sent to GA4. The only query parameter the site uses is `?topic=` on `/contact`, which contains no personal data.
+
+International visitors:
+- **EU/EEA, UK and Switzerland:** GA4 sets analytics cookies, which under the ePrivacy Directive and UK PECR require prior opt-in consent. The current setup (analytics on by default, opt-out) is not sufficient for visitors from these regions. If the site begins to target or receive meaningful traffic from them, add a consent banner with Google Consent Mode v2 and default `analytics_storage` to denied for those regions (gtag supports a `region` parameter on the consent default), loading analytics only after consent.
+- **Canada (PIPEDA, Quebec Law 25):** Quebec requires privacy-protective defaults for tracking technologies; same banner approach if targeting Quebec.
+- **US states:** California and several other states treat GPC as an opt-out signal; the site honors it. Analytics as configured is not a "sale" or "sharing" for cross-context advertising, because ads features are off.
+- **Data transfers:** GA4 data is processed in the US by Google. Google offers the EU-US Data Privacy Framework and standard contractual clauses for EU transfers; this matters only once EU visitors are in scope.
+- Recommendation: stay with the current US-focused setup now; revisit when Search Console or GA4 shows material EU/UK traffic. This is a practical summary, not legal advice.

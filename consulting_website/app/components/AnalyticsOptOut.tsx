@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { OPT_OUT_KEY } from "../lib/analytics";
+import { OPT_OUT_KEY, setAnalyticsOptOut } from "../lib/analytics";
 
 // Lets a visitor switch site analytics off (or back on) for this browser.
 export default function AnalyticsOptOut() {
@@ -14,8 +14,7 @@ export default function AnalyticsOptOut() {
 
   const toggle = () => {
     const next = !optedOut;
-    if (next) localStorage.setItem(OPT_OUT_KEY, "1");
-    else localStorage.removeItem(OPT_OUT_KEY);
+    setAnalyticsOptOut(next);
     setOptedOut(next);
   };
 
@@ -27,7 +26,7 @@ export default function AnalyticsOptOut() {
         {optedOut ? "Turn analytics back on" : "Opt out of analytics"}
       </button>
       <p role="status" className="text-sm muted">
-        {optedOut ? "Analytics is off in this browser." : "Analytics is on in this browser."}
+        {optedOut ? "Analytics is off in this browser." : "Analytics is on in this browser, subject to your privacy settings."}
       </p>
     </div>
   );
