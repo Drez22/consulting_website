@@ -539,6 +539,15 @@ IndexNow responses: 200 received; 202 received, key validation pending (normal o
 
 Validation status: built and tested locally (diff against Phase B correctly yields only the new Private Lending page; same-commit diff yields nothing; full list is the 11 sitemap URLs with the draft talk excluded; non-canonical hosts rejected; key file served as text/plain). Workflow runs only from `main`, so the first live run happens after merge; see section 14 for the Bing Webmaster Tools check.
 
+Production log:
+
+| Date (UTC) | Trigger | URLs | IndexNow response |
+|---|---|---|---|
+| 2026-12-08 02:41 | Deploy of PR #17 (automatic) | 0 (no registry changes vs previous Production commit abd94e5) | Not submitted, as intended |
+| 2026-12-08 02:43 | One-time full submission, approved by Drezdan (sent directly; the session's GitHub token cannot dispatch workflows) | 11 sitemap URLs | **202 Accepted**: received, key validation pending. Key file confirmed live (200, exact key) first. |
+
+Later full submissions, if ever needed, use Actions, IndexNow, Run workflow, mode `all`, dry run off.
+
 ## 9. Measurement framework
 
 ### 9.1 Tooling (in order)
