@@ -1,0 +1,94 @@
+# Notify IndexNow search engines (Bing, Yandex, Seznam, Naver and others share
+# submissions) after each successful Production deployment on Vercel.
+# Preview deployments are ignored. Only URLs added, updated (registry
+# `updated` date changed) or removed since the previous Production deployment
+# are submitted. Results appear in each run's job summary.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "changed = diff against the previous Production deployment; all = every sitemap URL"
+        type: choice
+        options: [changed, all]
+        default: changed
+      dry_run:
+        description: "List what would be submitted without submitting"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: consulting_website
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find the previous successful Production deployment
+        id: prev
+        if: github.event_name == 'deployment_status' || inputs.mode == 'changed'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_ID: ${{ github.event.deployment.id }}
+        run: |
+          prev=""
+          for row in $(gh api "repos/${{ github.repository }}/deployments?environment=Production&per_page=30" \
+              --jq '.[] | "\(.id),\(.sha)"'); do
+            id=${row%%,*}; sha=${row##*,}
+            if [ -n "$CURRENT_ID" ] && [ "$id" -ge "$CURRENT_ID" ]; then continue; fi
+            if [ -z "$CURRENT_ID" ] && [ "$sha" = "$(git rev-parse HEAD)" ]; then continue; fi
+            state=$(gh api "repos/${{ github.repository }}/deployments/$id/statuses?per_page=1" --jq '.[0].state')
+            if [ "$state" = "success" ] || [ "$state" = "inactive" ]; then prev=$sha; break; fi
+          done
+          echo "Previous Production commit: ${prev:-none}"
+          echo "sha=$prev" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the previous Production commit
+        if: steps.prev.outputs.sha != ''
+        run: git worktree add "$RUNNER_TEMP/prev" "${{ steps.prev.outputs.sha }}"
+
+      - name: Submit to IndexNow
+        env:
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'changed' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          PREV_SHA: ${{ steps.prev.outputs.sha }}
+        run: |
+          args=""
+          if [ "$MODE" = "all" ]; then args="--all";
+          elif [ -n "$PREV_SHA" ]; then args="--prev-root $RUNNER_TEMP/prev/consulting_website";
+          else echo "No previous Production deployment found; run manually with mode=all." >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if [ "$DRY_RUN" = "true" ]; then args="$args --dry-run"; fi
+          npx --yes tsx@4 scripts/indexnow/indexnow.ts $args
+
+      - name: Keep the submission record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-result
+          path: consulting_website/indexnow-result.json
+          if-no-files-found: ignore
+          retention-days: 90
