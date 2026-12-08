@@ -1,6 +1,6 @@
 # Drezdan Analytics: SEO and AEO Roadmap
 
-Status: **Living document. Audit complete; Phase A deployed to production 2026-12-08 (PR #9, PR #10) and validated. GA4 live in production since 2026-12-08. Phase B (structured data) built and awaiting review.** See section 12 for current status and section 13 for the decision log.
+Status: **Living document. Audit complete; Phase A deployed to production 2026-12-08 (PR #9, PR #10) and validated. GA4 live in production since 2026-12-08. Phase B (structured data) deployed 2026-12-08 (PR #12) and validated. Phase C proposal awaiting review; not started.** See section 12 for current status and section 13 for the decision log.
 Audit date: 2026-12-07, against `main` at `3d4045b` (PR #8 redesign) and the live site at https://www.drezdandale.com.
 
 ---
@@ -267,7 +267,7 @@ There are no admin or private routes today, so nothing else needs a `Disallow`. 
 
 ### Phase B: Structured data and entity architecture
 
-> **Built 2026-12-08** with the entity facts Drezdan confirmed that day (decision 7). What shipped, and where it differs from this plan, is in section 12 under "Phase B changes". The plan below is kept as the original design.
+> **Deployed 2026-12-08** (PR #12), built with the entity facts Drezdan confirmed that day (decision 7). What shipped, and where it differs from this plan, is in section 12 under "Phase B changes". The plan below is kept as the original design.
 
 **Files:** `app/lib/jsonld.ts` (new, builders and a `<JsonLd>` component), `app/layout.tsx` (site graph), each page (page node). All values come from `site.ts` so there is one source of truth.
 
@@ -650,6 +650,7 @@ Decisions 1 to 8 and 14 are settled; see section 13.
 | 11 | Contact form endpoint | Keep `mailto` for now; a form backend later gives reliable conversion tracking. |
 | 12 | llms.txt | Defer until industry and insight pages exist. |
 | 13 | Privacy policy wording | Approved and deployed 2026-12-08. It is not legal advice; revisit if the business adds new tools or audiences. |
+| C1 to C8 | Phase C proposal: URL, copy ownership, loan types, potential applications, FAQ, entry links, deeper case studies, private lending background | See the Phase C proposal doc (shared 2026-12-08). Recommendations: `/industries/private-lending` with no index yet; Claude drafts from verified site content and Drezdan edits; name only loan types Drezdan has worked in; FAQ only with real prospect questions; six contextual entry links, no nav change. |
 | 15 | Company profiles | Organization `sameAs` is empty because the company has no profiles of its own yet. When a LinkedIn company page (or similar) exists, add it to `entity.companyProfiles` in `app/content/site.ts`. |
 
 ---
@@ -660,8 +661,8 @@ Decisions 1 to 8 and 14 are settled; see section 13.
 |---|---|
 | Audit and roadmap | Done (PR #9) |
 | A. Technical foundation and indexability | **Deployed 2026-12-08** (PR #9 roadmap, PR #10 Phase A). Production validated; see below. |
-| B. Structured data and entity architecture | **Built 2026-12-08, in review** (Phase B PR). Not deployed. |
-| C. Industry and service content | Not started; Private Lending first. Legal Services facts confirmed (decision 14). |
+| B. Structured data and entity architecture | **Deployed 2026-12-08** (PR #12). Production validated; see below. |
+| C. Industry and service content | **Proposal drafted 2026-12-08, awaiting Drezdan's review** (decisions C1 to C8, section 11). Private Lending first. Nothing is built until the proposal is approved. |
 | D. Case study and Insights | Not started; needs decision 10 |
 | E. Analytics and measurement | Code foundation in Phase A (GA4 loader, events, GPC and opt-out handling). **GA4 live in production 2026-12-08**; sitemaps submitted to Google and Bing. Next: conversions, AI referral channel, first benchmark run. |
 
@@ -753,6 +754,22 @@ Recommendation: GA4 enhanced measurement "Form interactions" is still on (it sen
 - Schema Markup Validator (validator.schema.org) on the Vercel preview, all 10 pages: **0 errors, 0 warnings**.
 - Google Rich Results Test now requires a signed-in Google account, so it could not be run from the test browser. Checked by hand against Google's documentation instead: Organization (url, logo), BreadcrumbList (position, name, item) and Article (headline, image, author, dates) have all required and recommended fields. Event has the required name, startDate and location; Google may warn about the optional image, endDate, offers and organizer, which the site does not state. Drezdan can run the test while signed in after deploy (section 14).
 
+### Phase B production validation (2026-12-08, https://www.drezdandale.com, commit c808d77)
+
+| Check | Result |
+|---|---|
+| One JSON-LD block on each of the 10 indexable pages, with the expected types | Pass |
+| Every `@id` reference resolves inside its page's graph | Pass on all 10 pages |
+| Schema Markup Validator on the live URLs | 0 errors, 0 warnings on all 10 pages |
+| Entity links: Organization `founder` → Person; Person `worksFor` → Organization; WebSite `publisher` → Organization; every page node `isPartOf` WebSite | Pass |
+| Organization facts: legal name, founding date 2026-03-13, Chicago, IL, US (no street), business email, no `sameAs`; Person `sameAs` LinkedIn and GitHub | Pass |
+| `/logo.png`: 200, `image/png`, 512x512 | Pass |
+| Canonical link equals the page node `url` on every page; sitemap still lists 10 URLs, Contact lastmod 2026-12-08 | Pass |
+| Business email on every page (footer, Contact, Privacy, JSON-LD); the old address appears nowhere | Pass |
+| 404 returns 404 with its own social title and no JSON-LD | Pass |
+| Home animations (7 Pause controls) and no console errors | Pass |
+| Google Rich Results Test | Needs a signed-in Google account; Drezdan to run on Home, the case study and the event page |
+
 ### Outstanding items before Phase B (status 2026-12-08)
 
 | Item | Owner | Severity |
@@ -788,6 +805,8 @@ Recommendation: GA4 enhanced measurement "Form interactions" is still on (it sen
 | 2026-12-08 | Entity facts for structured data (decision 7): brand Drezdan Analytics; legal entity Drezdan Analytics LLC; founder Drezdan Dale; founded March 2026, LLC formed March 13, 2026; based in Chicago, Illinois, US; serves the United States; business email may be published; LinkedIn and GitHub are personal profiles, kept apart from company profiles; no street address; export the logo as PNG without changing its design. | Drezdan |
 | 2026-12-08 | Legal Services status (decision 14): completed initial deliverables are an inbound contact center performance dashboard and operational reporting with initial KPI definitions; all other listed areas are ongoing. Client stays confidential. | Drezdan |
 | 2026-12-08 | Phase B approved to build; separate PR, no deploy without approval. | Drezdan |
+| 2026-12-08 | PR #12 (Phase B) approved, merged and deployed. Enhanced measurement "Form interactions" to be turned off in GA4. | Drezdan |
+| 2026-12-08 | Phase C: Private Lending is the first industry authority page. Architecture and content are reviewed together before any build. | Drezdan |
 | 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
 
 ---
