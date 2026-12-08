@@ -5,6 +5,7 @@ import { routes } from "../content/registry";
 import { practices } from "../content/practices";
 import { collection, featured } from "../content/work";
 import type { EventItem } from "../events/data";
+import { faq, lifecycle } from "../content/privateLending";
 import { absUrl, graph, ids, pageNodes, routeNodes } from "./jsonld";
 
 const org = { "@id": ids.organization };
@@ -152,5 +153,46 @@ export function eventGraph(event: EventItem) {
         performer: person,
       },
     ],
+  );
+}
+
+export function privateLendingGraph() {
+  const r = routes.privateLending;
+  const url = absUrl(r.path);
+  const lender = { "@type": "BusinessAudience", audienceType: "Private lenders" };
+  const stages = lifecycle.stages.map((s) => ({
+    "@type": "Service",
+    "@id": `${url}#${s.id}`,
+    name: `${s.name} for private lenders`,
+    serviceType: s.name,
+    description: s.summary,
+    url: `${url}#${s.id}`,
+    provider: org,
+    areaServed: us,
+    audience: lender,
+  }));
+  return graph(
+    routeNodes("privateLending", {
+      type: ["WebPage", "FAQPage"],
+      trail: [{ name: "Private Lending", path: r.path }],
+      extra: {
+        about: [{ "@type": "Thing", name: "Private Lending" }, ...stages.map((s) => ({ "@id": s["@id"] }))],
+        audience: lender,
+        mentions: [
+          { "@type": "Article", "@id": `${absUrl(routes.fdi.path)}#article`, headline: routes.fdi.title, url: absUrl(routes.fdi.path) },
+          ...["intelligent-servicing-automation", "marketing-attribution-ecosystem", "credit-risk-delinquency-modeling"].map((id) => ({
+            "@type": "CreativeWork",
+            name: featured.find((f) => f.id === id)?.title,
+            url: `${absUrl(routes.work.path)}#${id}`,
+          })),
+        ],
+        mainEntity: faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    }),
+    stages,
   );
 }

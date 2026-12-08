@@ -53,6 +53,11 @@ export default function PracticeBand({
                   </li>
                 ))}
               </ul>
+              {practice.industries?.map((ind) => (
+                <Link key={ind.href} href={ind.href} className="link-underlined mt-4 inline-flex items-center gap-2 text-[0.9375rem] font-medium">
+                  {ind.label}
+                </Link>
+              ))}
             </div>
           )}
         </div>

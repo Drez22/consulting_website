@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "../../lib/metadata";
 import Image from "next/image";
+import Link from "next/link";
 import ClosingCta from "../../components/ClosingCta";
 import { principles } from "../../content/principles";
 import JsonLd from "../../components/JsonLd";
@@ -55,7 +56,11 @@ export default function AboutPage() {
             <h2 className="h3 mt-14">How did I get here?</h2>
             <div className="lede mt-6 grid gap-5 max-w-2xl">
               <p className="muted">
-                I started as a data analyst intern at a private lender, and within months, I was the only data person in
+                I started as a data analyst intern at{" "}
+                <Link href="/industries/private-lending" className="link-underlined">
+                  a private lender
+                </Link>
+                , and within months, I was the only data person in
                 the company. I built much of the reporting logic its underwriting, sales, and servicing teams relied on,
                 then helped rebuild that foundation in a new data warehouse and BI platform, working directly with
                 business leaders to validate the definitions behind their metrics.

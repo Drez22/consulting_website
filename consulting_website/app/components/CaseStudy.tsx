@@ -18,7 +18,7 @@ export function CaseHero({
   tags,
   jump,
 }: {
-  eyebrow: string;
+  eyebrow: ReactNode;
   title: string;
   lede: string;
   metric?: { value: string; label: string };
