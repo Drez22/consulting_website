@@ -1,6 +1,6 @@
 # Drezdan Analytics: SEO and AEO Roadmap
 
-Status: **Living document. Audit complete; Phase A deployed to production 2026-12-08 (PR #9, PR #10) and validated. GA4 live in production since 2026-12-08. Phase B (structured data) deployed 2026-12-08 (PR #12) and validated. Phase C proposal awaiting review; not started.** See section 12 for current status and section 13 for the decision log.
+Status: **Living document. Audit complete; Phase A deployed to production 2026-12-08 (PR #9, PR #10) and validated. GA4 live in production since 2026-12-08. Phase B (structured data) deployed 2026-12-08 (PR #12) and validated. Phase C approved 2026-12-08; Private Lending page built in a PR with a preview, awaiting Drezdan's copy review. Not deployed.** See section 12 for current status and section 13 for the decision log.
 Audit date: 2026-12-07, against `main` at `3d4045b` (PR #8 redesign) and the live site at https://www.drezdandale.com.
 
 ---
@@ -641,7 +641,7 @@ Baseline run before Phase A ships, then monthly.
 
 ## 11. Outstanding decisions for Drezdan
 
-Decisions 1 to 8 and 14 are settled; see section 13.
+Decisions 1 to 8, 14 and C1 to C8 are settled; see section 13.
 
 | # | Decision | Recommendation |
 |---|---|---|
@@ -650,7 +650,6 @@ Decisions 1 to 8 and 14 are settled; see section 13.
 | 11 | Contact form endpoint | Keep `mailto` for now; a form backend later gives reliable conversion tracking. |
 | 12 | llms.txt | Defer until industry and insight pages exist. |
 | 13 | Privacy policy wording | Approved and deployed 2026-12-08. It is not legal advice; revisit if the business adds new tools or audiences. |
-| C1 to C8 | Phase C proposal: URL, copy ownership, loan types, potential applications, FAQ, entry links, deeper case studies, private lending background | See the Phase C proposal doc (shared 2026-12-08). Recommendations: `/industries/private-lending` with no index yet; Claude drafts from verified site content and Drezdan edits; name only loan types Drezdan has worked in; FAQ only with real prospect questions; six contextual entry links, no nav change. |
 | 15 | Company profiles | Organization `sameAs` is empty because the company has no profiles of its own yet. When a LinkedIn company page (or similar) exists, add it to `entity.companyProfiles` in `app/content/site.ts`. |
 
 ---
@@ -662,7 +661,7 @@ Decisions 1 to 8 and 14 are settled; see section 13.
 | Audit and roadmap | Done (PR #9) |
 | A. Technical foundation and indexability | **Deployed 2026-12-08** (PR #9 roadmap, PR #10 Phase A). Production validated; see below. |
 | B. Structured data and entity architecture | **Deployed 2026-12-08** (PR #12). Production validated; see below. |
-| C. Industry and service content | **Proposal drafted 2026-12-08, awaiting Drezdan's review** (decisions C1 to C8, section 11). Private Lending first. Nothing is built until the proposal is approved. |
+| C. Industry and service content | **Private Lending page built 2026-12-08** (Phase C PR, preview only). Decisions C1 to C8 settled (section 13). Awaiting Drezdan's copy review and confirmation of the items in "Phase C: needs confirmation" below. **Not deployed.** |
 | D. Case study and Insights | Not started; needs decision 10 |
 | E. Analytics and measurement | Code foundation in Phase A (GA4 loader, events, GPC and opt-out handling). **GA4 live in production 2026-12-08**; sitemaps submitted to Google and Bing. Next: conversions, AI referral channel, first benchmark run. |
 
@@ -770,6 +769,48 @@ Recommendation: GA4 enhanced measurement "Form interactions" is still on (it sen
 | Home animations (7 Pause controls) and no console errors | Pass |
 | Google Rich Results Test | Needs a signed-in Google account; Drezdan to run on Home, the case study and the event page |
 
+### Phase C changes (2026-12-08, Phase C PR, not deployed)
+
+| Change | Where |
+|---|---|
+| New page `/industries/private-lending`: hero, background, lending lifecycle (5 stages plus data foundation) with evidence labels, 4 case studies, 7 business problems and opportunities, 5 FAQs, closing CTA | `app/(site)/industries/private-lending/page.tsx`, copy in `app/content/privateLending.ts` |
+| Registry entry, unique title, description, canonical, OG image; sitemap picks it up automatically | `app/content/registry.ts`, `opengraph-image.tsx` |
+| JSON-LD: `WebPage` + `FAQPage` with breadcrumb, `about` (Private Lending plus 5 lifecycle `Service` nodes, audience private lenders), `mentions` (case studies), FAQ built from the same data as the visible FAQ | `privateLendingGraph()` in `app/lib/pageGraphs.ts` |
+| Six internal entry links (C6): home hero industry list, FDI case study eyebrow, `/work` industry labels, Capabilities practice bands ("In private lending"), About ("a private lender"), footer "Industries" list | `app/content/industries.ts` drives the links; only published industry pages link |
+| Footer email wraps after "@" (fixes a 21px horizontal overflow at 768px from the longer business email, already live since Phase B) | `SiteFooter.tsx` |
+
+Evidence classification on the page: each lifecycle item is labelled **Client work** (consultancy engagements) or **In-house experience** (work done while employed at a lender), or carries no label. Opportunities are presented as business problems with a separate "Related experience" line; they are not claims of delivered work. Case studies state status in their own words ("Intended business value" for ISA and Marketing Attribution). Loan types are not published until confirmed (C3).
+
+### Phase C validation (2026-12-08, local production build)
+
+| Check | Result |
+|---|---|
+| `tsc`, ESLint, `next build` | Pass |
+| JSON-LD on 11 pages: parses, one `@graph`, ids resolve, canonical matches `WebPage.url` | Pass |
+| schema.org vocabulary check (all types and properties exist) | Pass |
+| FAQ: every Question and Answer in JSON-LD is visible on the page | Pass |
+| Sitemap lists `/industries/private-lending` | Pass |
+| No em dashes in new copy | Pass |
+| Responsive: 390, 768, 1440 screenshots; zero horizontal overflow at 8 widths from 360 to 1440 on 7 pages | Pass |
+| Visual regression vs Phase B: only intended changes (footer Industries block on all pages; new links on Home, About, Capabilities, Work, FDI) | Pass |
+| Analytics (dummy ID): `contact_cta_click` with `location` `pl-hero-title` and `closing-cta`, topic `project`; `assessment_cta_click` from the FAQ (`pl-faq-title`); no personal data; no console errors | Pass |
+| Schema Markup Validator on the preview URL | See the PR |
+
+### Phase C: needs confirmation (Drezdan)
+
+| Item | Why |
+|---|---|
+| Loan types: bridge, fix-and-flip, construction, rental, DSCR | C3: publish only segments with firsthand experience. Nothing is published yet. |
+| Implementation status of FDI, ISA, Marketing Attribution, Credit Risk (completed, ongoing, in production) | Copy must not say delivered or deployed without confirmation. |
+| "Through my consultancy" background sentence | Describes consultancy work for lending organizations. |
+| In-house experience items (reporting owned while employed at a lender) | Sourced from the JCU talk; confirm wording. |
+| "Related experience" lines on each opportunity | Each must point to real work. |
+| FAQ answers | Drafted opinions in Drezdan's voice; questions are not presented as asked by prospects. |
+
+### Phase C success measures (evaluate at 30, 60 and 90 days after deploy)
+
+Indexation of the page (Search Console URL Inspection); impressions and non-branded queries for the page; clicks and CTR; engagement (scroll, time); navigation from the page to case studies; `contact_cta_click` and `assessment_cta_click` from the page; qualified inquiries that mention private lending; AI citations from the benchmark (9.4). Structured data does not guarantee rich results or AI citations; it is measured, not assumed.
+
 ### Outstanding items before Phase B (status 2026-12-08)
 
 | Item | Owner | Severity |
@@ -807,6 +848,7 @@ Recommendation: GA4 enhanced measurement "Form interactions" is still on (it sen
 | 2026-12-08 | Phase B approved to build; separate PR, no deploy without approval. | Drezdan |
 | 2026-12-08 | PR #12 (Phase B) approved, merged and deployed. Enhanced measurement "Form interactions" to be turned off in GA4. | Drezdan |
 | 2026-12-08 | Phase C: Private Lending is the first industry authority page. Architecture and content are reviewed together before any build. | Drezdan |
+| 2026-12-08 | Phase C approved (C1 to C8): URL `/industries/private-lending`, no industries index or nav item until three substantive industry pages exist; Claude drafts from verified content in first person, Drezdan refines before deploy; only confirmed loan types are published; potential applications reframed as business problems and opportunities, clearly separated from demonstrated experience; five FAQ questions from Drezdan, not presented as verbatim prospect questions, later linked to Insights articles; six entry links; ISA and Credit Risk dedicated pages are a later, separate initiative; background covers in-house lending experience and consultancy work. No production deploy until Drezdan approves the page. | Drezdan |
 | 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
 
 ---

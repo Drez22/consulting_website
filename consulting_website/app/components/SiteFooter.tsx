@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { contactCta, nav, site } from "../content/site";
 import CurrentYear from "./CurrentYear";
+import { industryHref, publishedIndustries } from "../content/industries";
 import Logo from "./Logo";
 
 export default function SiteFooter() {
@@ -22,10 +23,26 @@ export default function SiteFooter() {
               </li>
             ))}
           </ul>
+          {publishedIndustries.length > 0 && (
+            <div className="mt-6">
+              <p className="eyebrow">Industries</p>
+              <ul className="mt-2.5 grid grid-cols-2 gap-y-2.5 text-[0.9375rem]">
+                {publishedIndustries.map((name) => (
+                  <li key={name}>
+                    <Link href={industryHref(name)!} className="link opacity-80 hover:opacity-100">
+                      {name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </nav>
         <div className="md:col-span-3 text-[0.9375rem] flex flex-col gap-2.5">
           <a href={`mailto:${site.email}`} className="link opacity-80 hover:opacity-100 self-start">
-            {site.email}
+            {/* Allow a line break after "@" so the address fits narrow footer columns. */}
+            {site.email.split("@")[0]}@<wbr />
+            {site.email.split("@")[1]}
           </a>
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="link opacity-80 hover:opacity-100 self-start">
             LinkedIn

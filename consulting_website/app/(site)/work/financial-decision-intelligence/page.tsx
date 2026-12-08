@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "../../../lib/metadata";
 import { CaseCapabilities, CaseDisclosure, CaseHero, CaseNarrative, CaseSectionHead, CaseStats } from "../../../components/CaseStudy";
 import ClosingCta from "../../../components/ClosingCta";
@@ -60,7 +61,14 @@ export default function CaseStudy() {
     <>
       <JsonLd data={caseStudyGraph()} />
       <CaseHero
-        eyebrow="Case study / Private lending"
+        eyebrow={
+          <>
+            Case study /{" "}
+            <Link href="/industries/private-lending" className="link">
+              Private lending
+            </Link>
+          </>
+        }
         title="Financial Decision Intelligence Platform"
         lede="Transforming the evaluation of distressed assets from manual financial modeling into a consistent, repeatable framework for comparing resolution strategies."
         metric={{ value: "28", label: "Comparable financial scenarios per asset" }}

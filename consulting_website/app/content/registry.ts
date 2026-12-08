@@ -66,6 +66,14 @@ export const routes = {
     eyebrow: "Case study / Private Lending",
     updated: "2026-12-07",
   },
+  privateLending: {
+    path: "/industries/private-lending",
+    title: "Data, AI and Software for Private Lenders",
+    description:
+      "Data, AI and custom software for private lenders, from origination and underwriting to servicing, nonperforming loan resolution and portfolio reporting.",
+    eyebrow: "Industries / Private Lending",
+    updated: "2026-12-08",
+  },
   insights: {
     path: "/insights",
     title: "Insights & Speaking",

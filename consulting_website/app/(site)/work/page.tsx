@@ -7,6 +7,7 @@ import OpenOnHash from "../../components/OpenOnHash";
 import { collection, featured } from "../../content/work";
 import JsonLd from "../../components/JsonLd";
 import { workGraph } from "../../lib/pageGraphs";
+import { industryHref } from "../../content/industries";
 
 export const metadata: Metadata = pageMetadata("work");
 
@@ -90,7 +91,18 @@ export default function WorkPage() {
                 <div className="lg:col-span-4">
                   <p className="font-mono text-xs uppercase tracking-[0.12em] opacity-70">
                     {pad(i + 1)}
-                    {f.industry && <span> / {f.industry}</span>}
+                    {f.industry && (
+                      <span>
+                        {" / "}
+                        {industryHref(f.industry) ? (
+                          <Link href={industryHref(f.industry)!} className="link">
+                            {f.industry}
+                          </Link>
+                        ) : (
+                          f.industry
+                        )}
+                      </span>
+                    )}
                   </p>
                   <h3 className="h3 mt-3">{f.title}</h3>
                   <p className="mt-4 text-[1.0625rem] leading-snug font-medium text-pretty">{f.subtitle}</p>

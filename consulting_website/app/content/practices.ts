@@ -7,6 +7,8 @@ export type Practice = {
   work: { title: string; href: string }[];
   // The case study linked as "See this capability in practice".
   proof: { title: string; href: string };
+  // Industry pages where this practice has real work, linked on /capabilities.
+  industries?: { label: string; href: string }[];
 };
 
 export const practices: Practice[] = [
@@ -59,6 +61,7 @@ export const practices: Practice[] = [
       "Business intelligence",
     ],
     proof: { title: "Intelligent Servicing Automation", href: "/work#intelligent-servicing-automation" },
+    industries: [{ label: "In private lending", href: "/industries/private-lending" }],
     work: [
       { title: "Intelligent Servicing Automation", href: "/work#intelligent-servicing-automation" },
       { title: "Lead Generation Engine", href: "/work#lead-generation-engine" },
@@ -77,6 +80,7 @@ export const practices: Practice[] = [
       "Custom operational systems",
     ],
     proof: { title: "Financial Decision Intelligence Platform", href: "/work/financial-decision-intelligence" },
+    industries: [{ label: "In private lending", href: "/industries/private-lending" }],
     work: [
       { title: "Financial Decision Intelligence Platform", href: "/work/financial-decision-intelligence" },
       { title: "Real Estate Portfolio Platform", href: "/work#real-estate-portfolio-platform" },
