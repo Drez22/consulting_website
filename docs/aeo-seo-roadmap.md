@@ -819,6 +819,10 @@ Evidence classification on the page: each lifecycle item is labelled **Client wo
 | `/work` Marketing Attribution reads "Designed and implemented" | Pass |
 | Next: request indexing in Search Console (URL Inspection) and start the 30/60/90 day measurement | Drezdan |
 
+### Phase C copy refinement (2026-12-08, PR pending approval)
+
+Drezdan supplied replacement copy for every section of `/industries/private-lending` (hero, background, lifecycle, foundation, case study cards, opportunities, FAQ renamed "Perspectives", closing CTA). Applied verbatim; structure, design, links, metadata and structured data architecture unchanged. Lifecycle columns now align their capability lists and evidence across columns (CSS subgrid at tablet and desktop). FAQ JSON-LD regenerated from the same data and verified to match the visible text exactly. Metadata unchanged: the existing title and description still match the page. Case study statuses (FDI and ISA completed, Marketing Attribution implemented, Credit Risk completed) are unchanged and re-flagged for Drezdan's confirmation as requested.
+
 ### Phase C success measures (evaluate at 30, 60 and 90 days after deploy)
 
 Indexation of the page (Search Console URL Inspection); impressions and non-branded queries for the page; clicks and CTR; engagement (scroll, time); navigation from the page to case studies; `contact_cta_click` and `assessment_cta_click` from the page; qualified inquiries that mention private lending; AI citations from the benchmark (9.4). Structured data does not guarantee rich results or AI citations; it is measured, not assumed.

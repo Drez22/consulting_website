@@ -22,6 +22,18 @@ import {
 
 export const metadata: Metadata = pageMetadata("privateLending");
 
+function Paras({ items }: { items: string[] }) {
+  return (
+    <>
+      {items.map((t, i) => (
+        <p key={t} className={i > 0 ? "mt-4" : undefined}>
+          {t}
+        </p>
+      ))}
+    </>
+  );
+}
+
 function EvidenceList({ items, dark = false }: { items: Evidence[]; dark?: boolean }) {
   return (
     <ul className={`grid gap-3 border-t pt-4 ${dark ? "border-ivory/15" : "border-ink/10"}`}>
@@ -72,16 +84,18 @@ export default function PrivateLendingPage() {
             <h1 id="pl-hero-title" className="display mt-6">
               {hero.title}
             </h1>
-            <p className="lede mt-8 max-w-2xl muted">{hero.lede}</p>
+            <div className="lede mt-8 max-w-2xl muted">
+              <Paras items={hero.lede} />
+            </div>
             {loanTypes.segments.length > 0 && (
               <p className="mt-5 max-w-2xl text-[0.9375rem] opacity-80">{loanTypes.sentence}</p>
             )}
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
               <Link href={closing.cta.href} className="btn btn-primary">
-                Discuss a Lending Problem <Arrow />
+                {hero.ctaPrimary} <Arrow />
               </Link>
               <a href="#pl-work-title" className="btn btn-secondary">
-                See the Lending Work
+                {hero.ctaSecondary}
               </a>
             </div>
           </div>
@@ -109,9 +123,9 @@ export default function PrivateLendingPage() {
             {background.items.map((b) => (
               <div key={b.label} className="grid gap-4 lg:grid-cols-12 lg:gap-8 reveal">
                 <h3 className="lg:col-span-3 eyebrow !opacity-100 pt-2">{b.label}</h3>
-                <p className="lg:col-span-8 text-[clamp(1.125rem,1.05rem+0.5vw,1.5rem)] leading-[1.45] tracking-[-0.01em] text-pretty">
-                  {b.body}
-                </p>
+                <div className="lg:col-span-8 text-[clamp(1.125rem,1.05rem+0.5vw,1.5rem)] leading-[1.45] tracking-[-0.01em] text-pretty">
+                  <Paras items={b.body} />
+                </div>
               </div>
             ))}
           </div>
@@ -121,14 +135,14 @@ export default function PrivateLendingPage() {
       {/* Lifecycle */}
       <section className="surface-ivory border-t border-ink/10" aria-labelledby="pl-lifecycle-title">
         <div className="wrap section">
-          <SectionHead id="pl-lifecycle-title" eyebrow={lifecycle.eyebrow} title={lifecycle.title} lede={lifecycle.lede} />
+          <SectionHead id="pl-lifecycle-title" eyebrow={lifecycle.eyebrow} title={lifecycle.title} lede={<Paras items={lifecycle.lede} />} />
           <ol className="mt-14 grid border-t border-ink/15 md:grid-cols-2 lg:grid-cols-5">
             {lifecycle.stages.map((s, i) => (
               <li
                 key={s.id}
                 id={s.id}
                 aria-labelledby={`${s.id}-title`}
-                className={`scroll-mt-24 flex flex-col gap-5 border-b border-ink/15 py-8 md:px-6 lg:border-b-0 ${
+                className={`scroll-mt-24 flex flex-col gap-5 md:grid md:grid-rows-subgrid md:row-span-3 md:gap-y-5 border-b border-ink/15 py-8 md:px-6 lg:border-b-0 ${
                   i % 2 === 0 ? "md:pl-0" : "md:border-l"
                 } lg:px-5 ${i === 0 ? "lg:pl-0" : "lg:border-l"}`}
               >
@@ -147,7 +161,7 @@ export default function PrivateLendingPage() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-auto">
+                <div className="mt-auto md:mt-0">
                   <EvidenceList items={s.evidence} />
                 </div>
               </li>
@@ -160,7 +174,9 @@ export default function PrivateLendingPage() {
               <h3 id="pl-foundation-title" className="h3 mt-4">
                 {lifecycle.foundation.name}
               </h3>
-              <p className="mt-4 muted text-[0.9375rem] leading-snug">{lifecycle.foundation.summary}</p>
+              <div className="mt-4 muted text-[0.9375rem] leading-snug">
+                <Paras items={lifecycle.foundation.summary} />
+              </div>
             </div>
             <ul className="lg:col-span-4 lg:col-start-6 grid sm:grid-cols-2 lg:grid-cols-1 gap-x-8 border-t border-ivory/15 self-start">
               {lifecycle.foundation.items.map((c) => (
@@ -187,7 +203,10 @@ export default function PrivateLendingPage() {
                 {caseStudies.title}
               </h2>
             </div>
-            <p className="lg:col-span-4 lg:col-start-9 self-end text-sm muted">{caseStudies.note}</p>
+            <div className="lg:col-span-4 lg:col-start-9 self-end">
+              <p className="text-pretty">{caseStudies.lede}</p>
+              <p className="mt-3 text-sm muted">{caseStudies.note}</p>
+            </div>
           </div>
           <ul className="grid gap-6 md:grid-cols-2">
             {caseStudies.items.map((item) => {
@@ -202,7 +221,7 @@ export default function PrivateLendingPage() {
                       Stage {item.stage} / {item.kind} / {item.status}
                     </p>
                     <h3 className="h3 mt-4 decoration-brand decoration-2 underline-offset-[5px] group-hover:underline">{c.title}</h3>
-                    <p className="mt-3 muted text-pretty">{c.subtitle}</p>
+                    <p className="mt-3 muted text-pretty">{item.subtitle ?? c.subtitle}</p>
                     {c.figures.length > 0 && (
                       <p className="mt-5 font-mono text-xs uppercase tracking-[0.1em] text-brand">{c.figures.join(" / ")}</p>
                     )}
@@ -224,7 +243,7 @@ export default function PrivateLendingPage() {
       {/* Opportunities */}
       <section className="surface-ivory" aria-labelledby="pl-opportunities-title">
         <div className="wrap section">
-          <SectionHead id="pl-opportunities-title" eyebrow={opportunities.eyebrow} title={opportunities.title} lede={opportunities.lede} />
+          <SectionHead id="pl-opportunities-title" eyebrow={opportunities.eyebrow} title={opportunities.title} lede={<Paras items={opportunities.lede} />} />
           <ul className="mt-14 grid md:grid-cols-2 md:gap-x-10 border-t border-ink/15">
             {opportunities.items.map((o) => (
               <li key={o.title} className="border-b border-ink/15 py-7 reveal">

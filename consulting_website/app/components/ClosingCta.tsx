@@ -7,7 +7,7 @@ export default function ClosingCta({
   cta = { label: "Start a Conversation", href: "/contact" },
 }: {
   title?: string;
-  body?: string;
+  body?: string | string[];
   cta?: { label: string; href: string };
 }) {
   return (
@@ -18,7 +18,11 @@ export default function ClosingCta({
           <h2 id="closing-cta" className="h2">
             {title}
           </h2>
-          <p className="lede mt-6 max-w-2xl muted">{body}</p>
+          {(Array.isArray(body) ? body : [body]).map((t, i) => (
+            <p key={t} className={`lede ${i === 0 ? "mt-6" : "mt-4"} max-w-2xl muted`}>
+              {t}
+            </p>
+          ))}
         </div>
         <div className="lg:col-span-4 lg:justify-self-end">
           <Link href={cta.href} className="btn btn-primary">

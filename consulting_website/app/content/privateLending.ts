@@ -9,7 +9,12 @@ export type Evidence = { kind: "client" | "inhouse"; text: string; href?: string
 export const hero = {
   eyebrow: "Industries / Private Lending",
   title: "Data, AI and technology built for private lenders.",
-  lede: "I understand private lending from the inside. From origination and underwriting to servicing, asset management and portfolio performance, I help lenders solve complex business problems with data, AI and custom technology.",
+  lede: [
+    "Private lending is where my career began. I understand the economics of lending, the complexities of its operations, and the technology that connects them.",
+    "Today, I partner with lenders to solve problems across origination, underwriting, servicing, asset management and capital markets, taking solutions from the initial business conversation through production.",
+  ],
+  ctaPrimary: "Discuss a Lending Problem",
+  ctaSecondary: "Explore My Work",
 };
 
 // Loan segments are published only after Drezdan confirms firsthand
@@ -17,28 +22,37 @@ export const hero = {
 // both in-house and through the consultancy.
 export const loanTypes = {
   segments: ["bridge", "fix-and-flip", "ground-up construction", "rental", "DSCR"],
-  sentence: "I have worked with bridge, fix-and-flip, ground-up construction, rental, and DSCR lending, both inside a lender and through my consultancy.",
+  sentence: "Industry experience spanning bridge, fix-and-flip, ground-up construction, rental and DSCR lending.",
 };
 
 export const background = {
   eyebrow: "Why lenders work with me",
-  title: "I learned lending from the inside.",
+  title: "I understand lending beyond the data.",
   items: [
     {
-      label: "Inside a lender",
-      body: "My career started at a private lender in 2021. Within months I was the only data person in the company, building much of the reporting logic its underwriting, sales and servicing teams relied on. When I went full time, I owned reporting for underwriting, sales, servicing and capital markets.",
+      label: "Inside the business",
+      body: [
+        "I began my career at a private lender in 2021. Within months, I was the company's only data professional, working directly with the teams responsible for originating, underwriting, servicing and financing loans.",
+        "That experience taught me how a lending business actually operates, how its departments depend on one another and how information influences decisions at every stage.",
+      ],
     },
     {
-      label: "Rebuilding the foundation",
-      body: "I then helped rebuild that foundation in a new data warehouse and BI platform, working directly with business leaders to confirm the definition behind every metric before it moved.",
+      label: "Building the foundation",
+      body: [
+        "As my responsibilities grew, I helped rebuild the company's reporting infrastructure in a modern data warehouse and business intelligence platform. The challenge was not simply moving data. It was aligning business leaders on what their numbers meant and building a foundation they could trust.",
+      ],
     },
     {
       label: "Through my consultancy",
-      body: "Since founding Drezdan Analytics in 2026, my work in private lending has included a financial decision platform for distressed assets, an AI servicing workflow, a marketing data foundation, and credit risk analysis.",
+      body: [
+        "Since founding Drezdan Analytics, I have returned to the industry to solve increasingly complex problems, from financial decision intelligence and credit risk modeling to intelligent servicing automation and marketing attribution.",
+      ],
     },
     {
       label: "Why it matters",
-      body: "I understand the operational and financial problems behind a lender's data because I have worked inside the industry. And I can take the solution from the first conversation to a working system.",
+      body: [
+        "You don't have to teach me how a lending business works before we can start solving its problems. I understand the industry, speak the language of its operators and executives, and can take a solution from the first conversation to a working system.",
+      ],
     },
   ],
 };
@@ -47,14 +61,17 @@ export type Stage = { n: string; id: string; name: string; summary: string; scop
 
 export const lifecycle = {
   eyebrow: "The lending lifecycle",
-  title: "I work across the whole lending business, not one function.",
-  lede: "Problems usually show up in one team but start somewhere else. I help with each stage of the lifecycle, and I understand how the stages connect. Where I have already done the work, it is listed under the stage.",
+  title: "Every stage of lending. One connected business.",
+  lede: [
+    "The most important problems in private lending rarely exist within a single department. Marketing influences origination. Underwriting influences portfolio performance. Servicing influences asset resolution. Every function depends on the quality of the information flowing between them.",
+    "I work across the entire lending lifecycle, solving problems within individual functions while understanding their impact on the broader business.",
+  ],
   stages: [
     {
       n: "01",
       id: "marketing-origination",
       name: "Marketing & Origination",
-      summary: "Knowing which marketing and sales activity actually produces funded loans.",
+      summary: "Understand which activities generate borrowers, funded loans and profitable growth.",
       scope: ["Marketing attribution", "Borrower intelligence", "Lead conversion and funded loan analysis", "Sales and origination analytics"],
       evidence: [
         { kind: "client", text: "Marketing Attribution & Data Foundation", href: "/work#marketing-attribution-ecosystem" },
@@ -65,7 +82,7 @@ export const lifecycle = {
       n: "02",
       id: "underwriting-credit",
       name: "Underwriting & Credit",
-      summary: "Knowing which borrower and loan characteristics really drive risk, and by how much.",
+      summary: "Make more informed credit decisions by understanding the relationship between borrower characteristics, loan structure and historical performance.",
       scope: ["Credit risk modeling", "Borrower characteristics", "Delinquency drivers", "Data-driven underwriting decisions"],
       evidence: [
         { kind: "client", text: "Credit Risk & Delinquency Modeling", href: "/work#credit-risk-delinquency-modeling" },
@@ -76,7 +93,7 @@ export const lifecycle = {
       n: "03",
       id: "loan-servicing",
       name: "Loan Servicing",
-      summary: "Growing servicing capacity without growing manual document review at the same rate.",
+      summary: "Increase operational capacity, reduce repetitive work and give servicing teams better information.",
       scope: ["Intelligent document processing", "Workflow automation", "Servicing analytics", "Operational efficiency"],
       evidence: [
         { kind: "client", text: "Intelligent Servicing Automation", href: "/work#intelligent-servicing-automation" },
@@ -87,7 +104,7 @@ export const lifecycle = {
       n: "04",
       id: "asset-management-resolution",
       name: "Asset Management & Resolution",
-      summary: "Choosing how to resolve a nonperforming loan on a consistent, explainable basis.",
+      summary: "Evaluate complex asset resolution strategies through consistent, transparent financial frameworks.",
       scope: ["Nonperforming loan analysis", "NPV modeling", "Financial scenario evaluation", "Resolution decision platforms"],
       evidence: [
         { kind: "client", text: "Financial Decision Intelligence Platform", href: "/work/financial-decision-intelligence" },
@@ -97,7 +114,7 @@ export const lifecycle = {
       n: "05",
       id: "portfolio-executive",
       name: "Portfolio & Executive Intelligence",
-      summary: "Giving leadership and capital partners numbers they can trust every month.",
+      summary: "Give leadership and capital partners a reliable understanding of portfolio health, financial performance and emerging risk.",
       scope: ["Portfolio performance analytics", "Delinquency trends", "Enterprise reporting", "Executive decision support"],
       evidence: [
         { kind: "inhouse", text: "Owned capital markets reporting at a private lender" },
@@ -112,8 +129,11 @@ export const lifecycle = {
   ] satisfies Stage[],
   foundation: {
     eyebrow: "Supporting every stage",
-    name: "An enterprise data and technology foundation",
-    summary: "Each stage depends on the same foundation: trusted data, shared definitions and systems that talk to each other.",
+    name: "Better decisions start with a better foundation.",
+    summary: [
+      "A lender's ability to grow, manage risk and adopt AI depends on the quality of its underlying data and systems.",
+      "I help build the connected technology foundation that allows every department to operate from the same reliable information.",
+    ],
     items: ["Data architecture", "Data engineering", "Data governance", "Business metric definitions", "System integration", "Applied artificial intelligence"],
     evidence: [
       { kind: "inhouse", text: "Rebuilt a private lender's reporting in a new data warehouse and BI platform" },
@@ -132,55 +152,59 @@ export const evidenceLabel: Record<Evidence["kind"], string> = {
 // keeps "intended" value apart from delivered value, as /work does.
 export const caseStudies = {
   eyebrow: "Private lending work",
-  title: "Four engagements across the lifecycle.",
+  title: "Real lending problems. Real technology solutions.",
+  lede: "A selection of work spanning financial decision-making, operational automation, growth intelligence and portfolio risk.",
   note: "Client names and proprietary details are withheld.",
   items: [
-    { id: "fdi", stage: "04", kind: "Custom decision platform", status: "Completed", valueLabel: "Business value" },
-    { id: "intelligent-servicing-automation", stage: "03", kind: "Applied AI workflow", status: "Completed", valueLabel: "Intended business value" },
-    { id: "marketing-attribution-ecosystem", stage: "01", kind: "Data foundation", status: "Implemented", valueLabel: "Intended business value" },
-    { id: "credit-risk-delinquency-modeling", stage: "02", kind: "Statistical analysis", status: "Completed", valueLabel: "Business value" },
+    { id: "fdi", stage: "04", kind: "Custom decision platform", status: "Completed", subtitle: "Bringing structure, transparency and financial rigor to complex asset resolution decisions.", valueLabel: "Business value" },
+    { id: "intelligent-servicing-automation", stage: "03", kind: "Applied AI workflow", status: "Completed", subtitle: "Applying AI to document-intensive servicing workflows while keeping people in control of exceptions.", valueLabel: "Intended business value" },
+    { id: "marketing-attribution-ecosystem", stage: "01", kind: "Data foundation", status: "Implemented", subtitle: "Connecting marketing investment to borrower acquisition, loan origination and funded loan performance.", valueLabel: "Intended business value" },
+    { id: "credit-risk-delinquency-modeling", stage: "02", kind: "Statistical analysis", status: "Completed", subtitle: "Quantifying the relationships between borrower characteristics, loan attributes and portfolio performance.", valueLabel: "Business value" },
   ],
 };
 
 export type Opportunity = { title: string; body: string; related?: string };
 
 export const opportunities = {
-  eyebrow: "Opportunities",
-  title: "More problems I can help lenders solve.",
-  lede: "These are opportunities, not finished lending case studies. Where I have related experience, it is listed with the opportunity.",
+  eyebrow: "Additional opportunities",
+  title: "What else could technology solve for your lending business?",
+  lede: [
+    "Every lender operates differently. The right solution depends on your business model, growth objectives, existing systems and operational challenges.",
+    "Here are additional areas where I can help.",
+  ],
   items: [
     {
       title: "Borrower intelligence",
-      body: "Bring a borrower's applications, loans, payment history and conversations into one view, so originators and servicers see the whole relationship.",
+      body: "Understand the complete borrower relationship by connecting applications, historical loans, payment behavior and interactions across your systems.",
     },
     {
-      title: "Loan origination and servicing system integration",
-      body: "Connect the loan origination system, servicing platform and CRM so data moves once, without re-keying or reconciling exports.",
+      title: "Connected lending systems",
+      body: "Integrate your loan origination system, servicing platform, CRM and financial systems to reduce manual work and improve information flow.",
       related: "Marketing Attribution & Data Foundation, which connects CRM and loan origination data.",
     },
     {
-      title: "Portfolio performance reporting",
-      body: "Give leadership and capital partners a consistent monthly view of the portfolio, built on governed definitions instead of spreadsheets.",
+      title: "Portfolio performance intelligence",
+      body: "Give leadership a consistent understanding of portfolio health, exposure, delinquency, profitability and emerging risk.",
       related: "Capital markets reporting at a private lender; automated portfolio snapshots.",
     },
     {
       title: "Enterprise data modernization",
-      body: "Move reporting off fragile legacy logic and onto a modern data warehouse and BI platform the business can trust.",
+      body: "Build a scalable data foundation that supports reliable reporting, operational applications and future AI initiatives.",
       related: "Rebuilding a private lender's reporting foundation; Enterprise Data Modernization.",
     },
     {
       title: "Data governance and metric standardization",
-      body: "Agree on one definition for every number that matters and use it everywhere, so meetings stop reconciling competing reports.",
+      body: "Establish a common language across departments so leadership can make decisions instead of reconciling competing numbers.",
       related: "Metric definitions validated with lending leadership; Enterprise Performance Reporting.",
     },
     {
-      title: "Sales and origination analytics",
-      body: "Show sales leaders where the pipeline converts, where it stalls and which sources produce funded loans.",
+      title: "Sales and origination intelligence",
+      body: "Understand where the pipeline converts, where opportunities are lost and which activities generate funded loans.",
       related: "Sales reporting at a private lender; Lead Generation Engine.",
     },
     {
       title: "Intelligent workflow automation",
-      body: "Apply the servicing automation pattern to other document-heavy work: classify, extract, check against rules and route exceptions to a person.",
+      body: "Identify repetitive, document-intensive or rule-based processes that can be automated without sacrificing oversight and accountability.",
       related: "Intelligent Servicing Automation.",
     },
   ] satisfies Opportunity[],
@@ -190,39 +214,42 @@ export type Faq = { q: string; a: string; more?: { label: string; href: string }
 
 // Starting points chosen by Drezdan, not verbatim prospect questions.
 export const faq = {
-  eyebrow: "Questions",
-  title: "Common questions about data and AI in private lending.",
+  eyebrow: "Perspectives",
+  title: "Questions lending executives are asking.",
   items: [
     {
       q: "How can private lenders use AI in their servicing operations?",
-      a: "Start with the document-heavy work that takes up your servicers' time. In the servicing workflow I designed and built, AI reads incoming email, classifies the attached documents, checks them against business rules, captures the data in structured form and drafts the response. Anything that does not pass goes to a human for review. The aim is more servicing capacity without the same growth in manual review, with people still deciding the exceptions.",
+      a: "The best starting point is often repetitive, document-intensive work. AI can classify incoming correspondence, extract information, evaluate documents against business requirements and prepare recommended actions. Combined with workflow automation, it can increase servicing capacity while preserving human oversight for exceptions and consequential decisions.",
       more: { label: "Intelligent Servicing Automation", href: "/work#intelligent-servicing-automation" },
     },
     {
       q: "How should a lender evaluate different resolution strategies for nonperforming loans?",
-      a: "Compare every strategy on the same basis. For each asset, project monthly cash flow, net present value and profitability under each path, using one governed set of assumptions with best, base, and worst cases. Keep every version of those inputs so you can explain a decision months later. That is the approach behind the decision platform I built, which evaluates 28 scenarios per asset.",
+      a: "Start by establishing a consistent financial evaluation framework. Project the timing and magnitude of cash flows, expenses and recoveries under each available strategy, then compare net present value, profitability and uncertainty. The objective is not to replace asset managers' judgment, but to give them a more rigorous foundation for exercising it.",
       more: { label: "Financial Decision Intelligence Platform", href: "/work/financial-decision-intelligence" },
     },
     {
       q: "How can a lender connect marketing spend to funded loans?",
-      a: "Connect the systems that each hold part of the story: advertising platforms, website analytics, the CRM, and the loan origination system. The hard part is identity resolution, recognizing the same borrower in every system so a click can be followed to an application and then to a funded loan. With that foundation in place, channels can be compared on funded loans rather than leads.",
+      a: "Marketing attribution requires connecting the entire borrower journey, from the first marketing interaction through application, origination and funding. This means integrating advertising platforms, website analytics, CRM data and loan origination systems. Once those relationships are established, leadership can evaluate marketing performance against actual lending outcomes rather than simply leads or clicks.",
       more: { label: "Marketing Attribution & Data Foundation", href: "/work#marketing-attribution-ecosystem" },
     },
     {
       q: "How can private lenders identify the drivers of delinquency?",
-      a: "Test the characteristics you already collect, such as credit scores, leverage and loan terms, against actual delinquency outcomes, and measure which ones matter and how strongly. Statistical analysis separates real risk drivers from assumptions. The useful result is clear guidance on what deserves more attention in underwriting and portfolio monitoring.",
+      a: "Historical loan performance provides an opportunity to better understand risk. By analyzing borrower characteristics, credit attributes, loan structures and servicing activity, lenders can quantify which factors are associated with delinquency. These insights can inform underwriting policies, portfolio monitoring and proactive risk management.",
       more: { label: "Credit Risk & Delinquency Modeling", href: "/work#credit-risk-delinquency-modeling" },
     },
     {
       q: "What should a private lender do before investing heavily in AI?",
-      a: "Make sure the foundation is ready. The data the AI will need should be accessible and trusted, the business definitions agreed, and the first problem specific enough to measure. AI projects usually stall on data and process rather than on the model. A short, fixed-scope assessment is a low-cost way to find out where you stand before committing a larger budget.",
+      a: "Understand your data, systems and business processes first. Identify where critical information lives, whether it can be trusted and which operational problems are worth solving. The most valuable AI implementations are built around specific business objectives and reliable information, not around the technology itself.",
       more: { label: "Data & AI Readiness Assessment", href: "/assessment" },
     },
   ] satisfies Faq[],
 };
 
 export const closing = {
-  title: "Have a lending problem worth solving?",
-  body: "Tell me where origination, servicing or portfolio decisions are getting stuck. We'll work out together whether data, AI or custom technology is the right answer.",
+  title: "Tell me your lending business problems.",
+  body: [
+    "Where is your business experiencing friction? What decisions are difficult to make? What opportunities are you struggling to pursue?",
+    "I'd love to understand the problem and explore how technology could help solve it.",
+  ],
   cta: { label: "Start a Conversation", href: "/contact?topic=project" },
 };
