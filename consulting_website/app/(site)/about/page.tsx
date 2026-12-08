@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import Image from "next/image";
 import ClosingCta from "../../components/ClosingCta";
 import { principles } from "../../content/principles";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Drezdan Analytics is a founder-led data, AI and technology consultancy. Meet Drezdan Dale and the principles behind the work.",
-};
+export const metadata: Metadata = pageMetadata("about");
 
 const career = [
   { when: "2026", what: "Founded Drezdan Analytics" },
@@ -23,7 +20,7 @@ const education = [
 
 const philosophy = ["Lead with humility.", "Listen with empathy.", "Execute with intention."];
 
-const industries = ["Private Lending", "Banking & Financial Services", "Legal Services & Litigation Support"];
+const industries = ["Private Lending", "Banking", "Financial Services", "Legal Services"];
 
 const functions = [
   "Executive Leadership",

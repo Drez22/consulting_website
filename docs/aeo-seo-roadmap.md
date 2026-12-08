@@ -1,6 +1,6 @@
 # Drezdan Analytics: SEO and AEO Roadmap
 
-Status: **Audit and roadmap only. No production functionality has been changed.**
+Status: **Living document. Audit complete; Phase A implemented in a pull request awaiting review (not deployed).** See section 12 for current status and section 13 for the decision log.
 Audit date: 2026-12-07, against `main` at `3d4045b` (PR #8 redesign) and the live site at https://www.drezdandale.com.
 
 ---
@@ -215,27 +215,27 @@ Existing `practices.ts`, `work.ts` and `events/data.ts` keep their shapes; the r
 | Slides semantics | `app/events/components/SlideDeck.tsx` (hidden H1, `<main>`) |
 | 404 | `app/not-found.tsx` (new), styled with existing components |
 
-**6.1 Proposed robots.txt** (final training rules depend on decision 1)
+**6.1 robots.txt** (implemented in `app/robots.ts` per decision 1)
 
 ```
-# Search and retrieval: allowed
-User-agent: Googlebot
-User-agent: Bingbot
-User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
-User-agent: Claude-SearchBot
-User-agent: Claude-User
-User-agent: PerplexityBot
-User-agent: Perplexity-User
+# Search and retrieval (plus Google-Extended, allowed for now): allowed
+User-Agent: Googlebot
+User-Agent: Bingbot
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Google-Extended
 Allow: /
 
-# Model training: per decision 1 (Allow: / or Disallow: /)
-User-agent: GPTBot
-User-agent: ClaudeBot
-User-agent: Google-Extended
-User-agent: Applebot-Extended
-User-agent: CCBot
-User-agent: meta-externalagent
+# Model training: blocked
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: CCBot
+User-Agent: Applebot-Extended
+User-Agent: meta-externalagent
 Disallow: /
 
 User-agent: *
@@ -252,7 +252,7 @@ There are no admin or private routes today, so nothing else needs a `Disallow`. 
 - `lastModified` from the registry's `updated` field, not the build time, so dates only change when content does.
 - Excludes drafts, slides pages (canonicalized), redirects, 404 and query-string variants.
 
-**6.3 Title proposals** (brand suffix "| Drezdan Analytics" added by the template; wording for Drezdan to approve)
+**6.3 Titles** (implemented in Phase A via `app/content/registry.ts`; brand suffix "| Drezdan Analytics" added by the template; edit there if any wording should change)
 
 | Route | Current | Proposed |
 |---|---|---|
@@ -263,7 +263,7 @@ There are no admin or private routes today, so nothing else needs a `Disallow`. 
 | `/work/financial-decision-intelligence` | Financial Decision Intelligence Platform | Keep, or "Decision Intelligence Platform for a Private Lender" |
 | `/assessment` | Data & AI Readiness Assessment | Keep |
 | `/insights` | Insights & Speaking | Keep |
-| `/contact` | Let's Talk | Contact Drezdan Analytics |
+| `/contact` | Let's Talk | Contact (the template already adds the brand, so "Contact Drezdan Analytics" would repeat it) |
 
 ### Phase B: Structured data and entity architecture
 
@@ -366,7 +366,23 @@ Notes: `logo.png` is a new raster export of the existing mark (Google's logo gui
 7. FAQ only if Drezdan has real questions prospects ask.
 8. Closing CTA (existing component, industry-specific line).
 
-**Publishing bar:** do not publish an industry page without at least two demonstrated engagements and copy written or approved by Drezdan. By that bar, Private Lending qualifies now; Financial Services likely qualifies (two featured engagements); Banking has two collection items (cohort model, campaign automation) plus bank experience on About; **Legal Services has no work on the site** and needs Drezdan's input first (decision 5).
+**Publishing bar:** do not publish an industry page without at least two demonstrated engagements and copy written or approved by Drezdan. By that bar, Private Lending qualifies now; Financial Services likely qualifies (two featured engagements); Banking has two collection items (cohort model, campaign automation) plus bank experience on About.
+
+**Legal Services (confirmed by Drezdan 2026-12-07).** Position as experience within legal services, particularly **mass tort and legal claims administration**, not as broad experience across traditional law firms. Drezdan currently serves as fractional data and analytics leader for a company in this space (client never named). Describable work:
+
+| Area | Status to state |
+|---|---|
+| Fractional data and analytics leadership | Ongoing |
+| Enterprise data strategy and architecture | Confirm with Drezdan: completed vs ongoing |
+| Data warehouse modernization strategy | Strategy (state as strategic initiative unless implemented) |
+| Case management system integration strategy | Strategy |
+| Contact center performance analytics | Confirm: completed vs ongoing |
+| Operational reporting and KPI standardization | Confirm: completed vs ongoing |
+| Enterprise reporting strategy | Strategy |
+| Technology and vendor evaluation | Confirm |
+| Data governance and business metric definitions | Confirm |
+
+Technologies that may be referenced where supported by the actual work: Snowflake, Filevine, Salesforce, Amazon Connect. No proprietary details, no fabricated outcomes, and completed implementations must be distinguished from ongoing strategic initiatives. This is enough for a Legal Services industry page and a `/work` entry once Drezdan marks each item completed or ongoing.
 
 **Practice pages (decision 9).** The four practices are already well described on `/capabilities`. Separate pages would only help if each can add deliverables, methods, related case studies and industries without repeating the band copy. Recommendation: defer until after Private Lending and the first articles; then start with **AI & Decision Intelligence**, which has the deepest proof. Keep `/capabilities` as the hub; practice pages target "how" intent and industry pages "who for" intent, to avoid overlap.
 
@@ -614,20 +630,17 @@ Baseline run before Phase A ships, then monthly.
 
 ## 11. Outstanding decisions for Drezdan
 
+Decisions 1 to 6 and 8 are settled; see section 13.
+
 | # | Decision | Recommendation |
 |---|---|---|
-| 1 | Allow AI **training** crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, meta-externalagent)? Search/retrieval bots are allowed either way. | Your call. Allowing helps models know the brand without a live search, and the site's content is marketing rather than proprietary. Disallowing keeps content out of training with no effect on Google Search, ChatGPT search, Claude search or Perplexity. |
-| 2 | Canonical host | `https://www.drezdandale.com` (already the live host and `site.url`). Use it for all `@id`s. |
-| 3 | Slides pages | Keep them live, canonical to the event page. |
-| 4 | Analytics tool | GA4 plus Search Console and Bing Webmaster Tools. |
-| 5 | Legal Services: what demonstrated experience can be described? | No Legal Services page until real work is confirmed; keep it in the industry list only if accurate. |
-| 6 | One industry vocabulary | Use the homepage's four: Private Lending, Banking, Financial Services, Legal Services. About would change to match (Drezdan's copy, so needs approval). |
-| 7 | Entity facts to confirm | Founding month, location/area served, company LinkedIn or other profiles, whether to publish the contact email in JSON-LD, a raster logo. |
-| 8 | Page titles in 6.3 | Approve or edit. |
+| 7 | Entity facts for Phase B structured data | Confirm: founding month (or year only), location or area served, a company LinkedIn page or other profiles, whether to publish the contact email in JSON-LD, and approval to export the logo mark as a 512x512 PNG. |
 | 9 | Practice detail pages | Defer; start with AI & Decision Intelligence after Private Lending. |
 | 10 | Insights content system | MDX in the repo. |
-| 11 | Contact form endpoint | Optional. Keep `mailto` for now; consider a simple form backend later for reliable conversion tracking. |
-| 12 | llms.txt | Defer until industry and insight pages exist; then add as an experimental supplement. |
+| 11 | Contact form endpoint | Keep `mailto` for now; a form backend later gives reliable conversion tracking. |
+| 12 | llms.txt | Defer until industry and insight pages exist. |
+| 13 | Privacy policy wording | Draft `/privacy` page added in the Phase A PR (2026-12-08). Drezdan to review the wording; it is not legal advice. GA4 stays off until it is deployed. |
+| 14 | Legal Services work status | Mark each item in the Phase C Legal Services table as completed or ongoing. |
 
 ---
 
@@ -635,11 +648,142 @@ Baseline run before Phase A ships, then monthly.
 
 | Phase | Status |
 |---|---|
-| Audit and roadmap | Done (this document) |
-| A. Technical foundation and indexability | Not started; awaiting decisions 1 to 3 |
-| B. Structured data and entity architecture | Not started; awaiting decisions 2 and 7 |
-| C. Industry and service content | Not started; awaiting Private Lending copy input and decisions 5, 6, 9 |
-| D. Case study and Insights | Not started; awaiting decision 10 |
-| E. Analytics and measurement | Not started; awaiting decision 4 and account access |
+| Audit and roadmap | Done (PR #9) |
+| A. Technical foundation and indexability | **Implemented, in review (Phase A PR). Not deployed.** Manual steps in section 14. |
+| B. Structured data and entity architecture | Not started; needs decision 7 |
+| C. Industry and service content | Not started; Private Lending first, Legal Services after decision 14 |
+| D. Case study and Insights | Not started; needs decision 10 |
+| E. Analytics and measurement | Code foundation in Phase A (GA4 loader, events, GPC and opt-out handling). GA4 property created 2026-12-08; **analytics intentionally disabled** until the privacy policy is deployed. Remaining setup in section 14. |
 
-Nothing ships to production without Drezdan's explicit approval. Each phase lands as its own PR with a Vercel preview for review.
+### Phase A changes
+
+| Item | Implementation |
+|---|---|
+| robots.txt | `app/robots.ts`: search and retrieval crawlers and Google-Extended allowed; GPTBot, ClaudeBot, CCBot, Applebot-Extended, meta-externalagent blocked; sitemap referenced. |
+| Sitemap | `app/sitemap.ts` from `app/content/registry.ts`; absolute `www` URLs; lastmod from each entry's `updated` date (events use their date); drafts and slides pages excluded. |
+| Canonicals and social metadata | `app/lib/metadata.ts` (`pageMetadata`, `buildMetadata`): self-referencing canonical, page-specific `og:title`, `og:description`, `og:url`, Twitter card on every indexable page. |
+| Social images | Shared template `app/lib/og.tsx`; per-route `opengraph-image.tsx` for About, Capabilities, Assessment, Work, the case study, Insights, Contact and each event. Home and slides use the root image. |
+| Titles | Per section 6.3. |
+| Slides page | Canonical to its event page, duplicated brand in title fixed, `<main>` and visually hidden H1 added. |
+| 404 | `app/not-found.tsx` with site header, footer and routes back into the site; `noindex`. |
+| Industry vocabulary | About "Industries" list now matches the homepage: Private Lending, Banking, Financial Services, Legal Services. Home meta description names them once. |
+| Analytics | `app/components/Analytics.tsx` + `app/lib/analytics.ts`. Loads GA4 only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set and the browser sends no Global Privacy Control signal. Ads storage, Google signals and ad personalization off. Events: `contact_cta_click`, `assessment_cta_click`, `calendly_click`, `outbound_linkedin`, `case_study_engage`, `contact_form_submit` (topic only, never form contents). |
+| Verification | Optional `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` env vars render meta tags. DNS verification is preferred. |
+| Privacy | Draft `/privacy` page (in the site design, linked from the footer, in the sitemap) describing the mailto contact form, Calendly, GA4 configuration, Vercel hosting, GPC and opt-out. `AnalyticsOptOut` control stores a per-browser opt-out that the GA4 loader honors. |
+
+### Phase A validation (2026-12-07, local production build)
+
+- `next build` and `eslint` pass.
+- `/robots.txt` and `/sitemap.xml` return 200 with the content above; sitemap lists 9 URLs.
+- Every indexable page: unique title, self-referencing canonical on `https://www.drezdandale.com`, matching `og:url`, page-specific `og:title`/`og:description`, an `og:image` that returns a 1200x630 PNG. 404 returns `noindex`.
+- Lighthouse (mobile emulation): home 95/100/100/100, case study 99/100/100/100, About 96/100/100/100 (performance/accessibility/best practices/SEO); `robots-txt` and `canonical` audits pass; CLS 0.
+- Visual regression: full-page screenshots of 9 pages at 390 and 1440 px before and after are pixel-identical except the About industry list (intended).
+- Analytics test with a dummy ID: events fire with the parameters above and no personal data; consent defaults and config flags applied; with Global Privacy Control on, nothing loads.
+
+---
+
+## 13. Decision log
+
+| Date | Decision | By |
+|---|---|---|
+| 2026-12-07 | Allow search and retrieval crawlers. Block model-training crawlers (GPTBot, ClaudeBot; also CCBot, Applebot-Extended, meta-externalagent as training-only crawlers). | Drezdan |
+| 2026-12-07 | **Allow Google-Extended for now**, because it also governs some Gemini grounding and AI search visibility is a primary goal. **Revisit** at the next quarterly review or if Google changes what the token controls. | Drezdan |
+| 2026-12-07 | Canonical host is `https://www.drezdandale.com`. | Recommended, adopted in Phase A |
+| 2026-12-07 | Slides pages stay live and canonicalize to their event page. | Recommended, adopted in Phase A |
+| 2026-12-07 | Legal Services positioned as mass tort and legal claims administration experience; client unnamed; completed vs ongoing work distinguished. | Drezdan |
+| 2026-12-07 | Four specialty industries standardized everywhere (copy, metadata, structured data), used naturally rather than repeated on every page. About copy may change to match. | Drezdan |
+| 2026-12-07 | Analytics stack: GA4, Google Search Console, Bing Webmaster Tools. No credentials in code, no personal data in events, no unnecessary scripts. | Drezdan |
+| 2026-12-07 | Phase A approved to build. No production deploy until Drezdan reviews. | Drezdan |
+| 2026-12-08 | GA4 property and production web stream created (Measurement ID `G-F7YES1N9PG`, enhanced measurement on). **Keep analytics disabled** until the privacy policy is deployed and consent requirements are addressed. | Drezdan |
+| 2026-12-08 | Privacy policy approach, design and tone approved; Phase A deployment approved once the privacy review items are addressed. GA4 env var to be set by Drezdan separately after the privacy page is live. | Drezdan |
+| 2026-12-08 | GA4 event and user data retention set to 14 months. | Drezdan |
+| 2026-12-08 | All external platforms configured: Search Console verified via DNS, Bing imported, GA4 production stream live, Bot Management set. GA4 env var stays unset. After Phase A deploys, Drezdan submits sitemaps, sets the GA4 variable and validates collection; then Phase B. | Drezdan |
+| 2026-12-08 | Vercel Bot Management configured. Search Console DNS verification pending propagation; Bing to be imported after Google verifies. | Drezdan |
+
+---
+
+## 14. Manual setup (Drezdan)
+
+Nothing here needs a secret in the repo. The GA4 measurement ID and verification tokens are public identifiers; store them as Vercel environment variables anyway so they are not hardcoded.
+
+**1. Vercel firewall (5 minutes)**
+Vercel > project > Firewall. Confirm Attack Mode is off and the **AI Bots** managed ruleset is **Allow** (off) or **Log**, not **Deny**. Deny would block OAI-SearchBot, Claude-SearchBot and PerplexityBot along with training bots. robots.txt now handles the training opt-out.
+
+**2. Google Search Console**
+1. search.google.com/search-console > Add property > **Domain** > `drezdandale.com`.
+2. Add the `TXT` record Google shows (`google-site-verification=...`) at your DNS provider for the root domain. Verify.
+3. Sitemaps > submit `https://www.drezdandale.com/sitemap.xml` (after Phase A is deployed).
+4. Settings > Search generative AI: leave on the default (included).
+5. Optional fallback if DNS is not possible: add a URL-prefix property for `https://www.drezdandale.com/`, choose the HTML tag method and put only the `content` value in the Vercel env var `GOOGLE_SITE_VERIFICATION`.
+
+**3. Bing Webmaster Tools**
+1. bing.com/webmasters > Import from Google Search Console (fastest), or add the site and verify by DNS or by setting `BING_SITE_VERIFICATION` to the `msvalidate.01` value.
+2. Submit the sitemap. Check the AI Performance report once data accrues.
+
+### Setup status (updated 2026-12-08)
+
+| Step | Status |
+|---|---|
+| Vercel firewall / Bot Management | Done (Drezdan) |
+| Search Console Domain property | Verified via DNS (2026-12-08) |
+| Bing Webmaster Tools | Imported from Search Console (2026-12-08) |
+| GA4 property and web stream | Done: `G-F7YES1N9PG`, enhanced measurement on |
+| GA4 data retention (event and user) | Set to 14 months (confirmed by Drezdan 2026-12-08), matching the privacy policy |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel | **Not set on purpose** until the privacy policy is live |
+| Privacy policy | Draft in the Phase A PR, awaiting review |
+| Sitemap submission (Google, Bing) | After Phase A is deployed |
+
+**Turning analytics on (only after the privacy page is in production):** Vercel > Settings > Environment Variables > add `NEXT_PUBLIC_GA_MEASUREMENT_ID` = `G-F7YES1N9PG`, environment **Production** only, then redeploy. The value is inlined at build time, so it takes effect only after a new deployment. To turn analytics off again, delete the variable and redeploy.
+
+**4. Google Analytics 4**
+1. analytics.google.com > Admin > Create property "Drezdan Analytics" (US, USD) > Web data stream for `https://www.drezdandale.com`. Keep Enhanced measurement on (page views, scrolls, outbound clicks); turn off "Form interactions" (the site sends its own `contact_form_submit`).
+2. Copy the Measurement ID (`G-XXXXXXX`). In Vercel > Settings > Environment Variables add `NEXT_PUBLIC_GA_MEASUREMENT_ID` for **Production only** (keeps previews out of the data). Redeploy.
+3. Admin > Data collection: leave Google signals **off**. Data retention: 14 months.
+4. Admin > Events: mark `contact_form_submit` and `calendly_click` as **key events**.
+5. Admin > Channel groups: copy the default group and add a channel **AI assistants** above Referral, with source matching regex `chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com`.
+6. Admin > Product links: link Search Console.
+7. Qualified leads: after a real conversation, log it in the benchmark spreadsheet (date, source, industry). Upgrade to a GA4 Measurement Protocol import later if volume justifies it.
+
+**5. GA4 admin settings to confirm before turning analytics on**
+
+The site code enforces the ad and signals settings on every page load, but the property settings should match so the privacy policy stays accurate. In GA4 > Admin (property column):
+
+| Setting | Where | Required value |
+|---|---|---|
+| Event data retention | Data collection and modification > Data retention | **14 months** (new properties default to 2 months; the privacy policy states 14) |
+| User data retention | Same screen | **14 months** |
+| Google signals | Data collection and modification > Data collection | **Off** |
+| Ads personalization | Same screen, "Advanced settings to allow for ads personalization" | **Off for all regions** |
+| Google Ads / other ads links | Product links | **None linked** |
+| Enhanced measurement: Form interactions | Data streams > web stream > Enhanced measurement | **Off** (the site sends its own `contact_form_submit`; Google's form events add nothing) |
+| Enhanced measurement: Site search | Same | Off (the site has no search) |
+| Data sharing settings | Account settings > Data sharing | Turn off anything not needed; "Google technical support" is fine to keep |
+
+**6. Privacy and consent**
+
+Privacy validation (2026-12-08, automated browser test against a production build with a test measurement ID; Google endpoints stubbed):
+
+| Check | Result |
+|---|---|
+| GA4 loads when configured and no privacy signal is present | Pass |
+| `allow_google_signals: false`, `allow_ad_personalization_signals: false` in config | Pass |
+| Consent defaults: `ad_storage`, `ad_user_data`, `ad_personalization` denied | Pass |
+| `contact_form_submit` carries only `topic`; name, company, email and message never appear in the data layer or any analytics request | Pass |
+| Global Privacy Control: GA4 never loads, zero requests across three pages | Pass |
+| Opt-out stops collection immediately on the current page (`ga-disable-<ID>`) and deletes `_ga` cookies | Pass |
+| No events after opt-out, across client-side navigation | Pass |
+| Opt-out persists after refresh and on a later visit (new session, same browser) | Pass |
+| Opting back in restores analytics on the next page load | Pass |
+
+Not testable here: real requests to Google (the sandbox cannot reach Google's servers). After go-live, confirm in GA4 > Reports > Realtime and with the browser's network panel that requests carry no form contents.
+
+Known limits, stated plainly:
+- The opt-out is per browser (localStorage). Clearing site data or using another browser or device resets it. The privacy page says "in this browser".
+- Page URLs are sent to GA4. The only query parameter the site uses is `?topic=` on `/contact`, which contains no personal data.
+
+International visitors:
+- **EU/EEA, UK and Switzerland:** GA4 sets analytics cookies, which under the ePrivacy Directive and UK PECR require prior opt-in consent. The current setup (analytics on by default, opt-out) is not sufficient for visitors from these regions. If the site begins to target or receive meaningful traffic from them, add a consent banner with Google Consent Mode v2 and default `analytics_storage` to denied for those regions (gtag supports a `region` parameter on the consent default), loading analytics only after consent.
+- **Canada (PIPEDA, Quebec Law 25):** Quebec requires privacy-protective defaults for tracking technologies; same banner approach if targeting Quebec.
+- **US states:** California and several other states treat GPC as an opt-out signal; the site honors it. Analytics as configured is not a "sale" or "sharing" for cross-context advertising, because ads features are off.
+- **Data transfers:** GA4 data is processed in the US by Google. Google offers the EU-US Data Privacy Framework and standard contractual clauses for EU transfers; this matters only once EU visitors are in scope.
+- Recommendation: stay with the current US-focused setup now; revisit when Search Console or GA4 shows material EU/UK traffic. This is a practical summary, not legal advice.

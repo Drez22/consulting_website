@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import Link from "next/link";
 import Arrow from "../../components/Arrow";
 import ClosingCta from "../../components/ClosingCta";
 import OpenOnHash from "../../components/OpenOnHash";
 import { collection, featured } from "../../content/work";
 
-export const metadata: Metadata = {
-  title: "Selected Work",
-  description:
-    "Enterprise engagements in decision intelligence, applied AI, data engineering and custom applications: the business problem, the solution and the value. Clients are anonymized.",
-};
+export const metadata: Metadata = pageMetadata("work");
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

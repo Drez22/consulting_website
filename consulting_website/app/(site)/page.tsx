@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { pageMetadata } from "../lib/metadata";
 import Arrow from "../components/Arrow";
 import AssessmentDiagram from "../components/AssessmentDiagram";
 import ClosingCta from "../components/ClosingCta";
@@ -11,6 +13,8 @@ import SectionHead from "../components/SectionHead";
 import { practices } from "../content/practices";
 import { formatEventDate, getRecentItems } from "../events/data";
 import { founderPhoto } from "../content/site";
+
+export const metadata: Metadata = pageMetadata("home");
 
 
 export default function Home() {

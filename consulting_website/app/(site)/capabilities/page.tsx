@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
 import Link from "next/link";
 import Arrow from "../../components/Arrow";
 import ClosingCta from "../../components/ClosingCta";
@@ -7,11 +8,7 @@ import PracticeBand from "../../components/PracticeBand";
 import SectionHead from "../../components/SectionHead";
 import { practices } from "../../content/practices";
 
-export const metadata: Metadata = {
-  title: "Capabilities",
-  description:
-    "Four interconnected practice areas and a seven-stage approach that takes business problems from discovery through enterprise deployment.",
-};
+export const metadata: Metadata = pageMetadata("capabilities");
 
 const models = [
   {

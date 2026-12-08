@@ -34,6 +34,9 @@ export default function SiteFooter() {
       </div>
       <div className="wrap pb-10 text-xs muted font-mono">
         &copy; <CurrentYear fallback={new Date().getFullYear()} /> {site.legalName}
+        <Link href="/privacy" className="link opacity-80 hover:opacity-100 ml-6">
+          Privacy
+        </Link>
       </div>
     </footer>
   );
