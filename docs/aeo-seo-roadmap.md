@@ -350,7 +350,7 @@ Notes: `logo.png` is a new raster export of the existing mark (Google's logo gui
 |---|---|---|
 | Nonperforming loan decision modeling | Financial Decision Intelligence Platform | Demonstrated |
 | Loan servicing automation | Intelligent Servicing Automation | Demonstrated (value stated as "designed to") |
-| Sales and origination analytics / marketing attribution | Marketing Attribution & Data Foundation | Demonstrated (design) |
+| Sales and origination analytics / marketing attribution | Marketing Attribution & Data Foundation | Demonstrated (implemented) |
 | Delinquency analysis | Credit Risk & Delinquency Modeling | Demonstrated |
 | Portfolio performance analytics | Automated month-end snapshots in the case study | Partly demonstrated |
 | Loan origination system integration | Attribution project connects LOS data | Partly demonstrated |
@@ -806,7 +806,7 @@ Evidence classification on the page: each lifecycle item is labelled **Client wo
 | In-house experience items | Confirmed. |
 | "Related experience" lines | Confirmed, except Borrower intelligence, which now has none. |
 | FAQ answers | Edited and confirmed by Drezdan in the draft copy doc. |
-| Open | `/work` still describes Marketing Attribution as "Designed" (solution and value). Drezdan to decide whether to update that copy now that it is implemented. |
+| `/work` Marketing Attribution | Solution updated to "Designed and implemented" (Drezdan, 2026-12-08). The value line stays "Designed to connect..." because no outcome is measured yet. |
 
 ### Phase C success measures (evaluate at 30, 60 and 90 days after deploy)
 

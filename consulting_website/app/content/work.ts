@@ -47,7 +47,7 @@ export const featured: Featured[] = [
     context:
       "Advertising, website, CRM and loan origination data sat in separate platforms, so no one could trace which marketing activity led to applications and funded loans.",
     solution:
-      "Designed a unified data foundation that connects advertising platforms, website analytics, the CRM and operational loan origination data, resolving customer identities across systems so marketing activity can be followed through to downstream outcomes.",
+      "Designed and implemented a unified data foundation that connects advertising platforms, website analytics, the CRM and operational loan origination data, resolving customer identities across systems so marketing activity can be followed through to downstream outcomes.",
     value:
       "Designed to connect advertising spend to customer acquisition and downstream business outcomes.",
     tags: ["Marketing Attribution", "Identity Resolution", "Data Engineering", "Cross-System Integration"],
